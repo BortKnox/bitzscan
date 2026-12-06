@@ -43,53 +43,26 @@
     }
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
+  html,body{margin:0;padding:0;height:100%;}
   body{
-    background:var(--page-bg);
+    background:var(--b-screen);
     color:var(--page-ink);
     font-family:"Barlow",system-ui,-apple-system,sans-serif;
-    min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;
-    padding:28px 14px 36px;
+    height:100dvh;
+    overflow:hidden;
   }
   button{font-family:inherit;cursor:pointer;min-height:36px;}
   input,select{font-family:inherit;}
-  .stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;}
+  .stage{width:100%;height:100%;}
 
-  /* ============ PHONE FRAME ============ */
-  .phone{
-    position:relative;
-    width:min(400px,94vw, calc((100vh - 120px) * 0.4819));
-    aspect-ratio:400/830;
-    background:#050506;
-    border-radius:52px;
-    padding:11px;
-    box-shadow:0 30px 60px -18px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.25), inset 0 0 0 2px #2c2c30;
-    flex:none;
-  }
-  @media (max-width:480px){
-    .phone{width:min(400px,94vw);}
-    body{padding-top:14px;}
-  }
-  .phone::before,.phone::after{
-    content:"";position:absolute;right:-3px;width:3px;border-radius:2px;background:#3a3a3f;
-  }
-  .phone::before{top:190px;height:86px;}
-  .phone::after{top:120px;height:52px;}
-  .side-l{position:absolute;left:-3px;top:150px;width:3px;height:64px;border-radius:2px;background:#3a3a3f;}
+  /* ============ SCREEN — full-bleed, fills the whole viewport ============ */
   .screen{
     position:relative;width:100%;height:100%;
-    border-radius:42px;overflow:hidden;
+    overflow:hidden;
     background:var(--b-screen);color:#f2f3f1;
     display:flex;flex-direction:column;
     isolation:isolate;
   }
-  .island{
-    position:absolute;top:9px;left:50%;transform:translateX(-50%);
-    width:104px;height:27px;border-radius:20px;background:#000;z-index:40;
-    display:flex;align-items:center;justify-content:flex-end;padding-right:9px;
-  }
-  .island::after{content:"";width:9px;height:9px;border-radius:50%;background:#1d2531;box-shadow:inset 0 0 2px #3d5a80;}
 
   /* status bar */
   .statusbar{
@@ -582,12 +555,6 @@
   .screen.sunlight .toast{background:#fff;color:#8a5a00;border-color:#000;}
   .screen.sunlight .toast.ok{color:#0a7a3d;}
 
-  /* outside-the-phone help text */
-  .caption{
-    margin:0;text-align:center;color:var(--page-muted);font-size:14px;max-width:430px;line-height:1.5;
-  }
-  .caption b{color:var(--page-ink);}
-
   @media (prefers-reduced-motion: reduce){
     .scanline,.hold-btn.holding::after,.chip .rec,.t-head .waves i,.hold-btn.holding .hold-mic{animation:none !important;}
     .words .w{animation:none;transition:opacity .1s, transform .1s;}
@@ -595,13 +562,9 @@
 </style>
 </head>
 <body>
-<main class="stage">
+<main class="stage" aria-label="BitzScan working scanner">
 
-  <div class="phone" aria-label="BitzScan working scanner">
-    <div class="side-l"></div>
     <div class="screen" id="screen">
-
-      <div class="island"></div>
 
       <div class="statusbar">
         <span id="clock">9:41</span>
@@ -848,9 +811,6 @@
       <input type="file" id="fileInput" accept="image/*" capture="environment" hidden />
 
     </div>
-  </div>
-
-  <p class="caption">A working scanner, not a simulation: <b>hold to talk</b> and the real camera and mic run together, the sharpest frame is picked on the phone, words fill the fields by matching what the yard actually says, and every entry saves to the phone <b>offline-first</b>. AI is <b>off unless you turn it on</b> in Settings with your own free Gemini key.</p>
 
 </main>
 <script>
