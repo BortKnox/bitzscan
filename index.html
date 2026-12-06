@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<link rel="manifest" href="data:application/octet-stream;base64,ewogICJuYW1lIjogIkJpdHpTY2FuIOKAlCBDb21tb2RvcmUgQml0eiBZYXJkIENhbSIsCiAgInNob3J0X25hbWUiOiAiQml0elNjYW4iLAogICJkZXNjcmlwdGlvbiI6ICJIb2xkIHRvIHRhbGssIHBob3RvZ3JhcGggdGhlIHBhcnQsIGZpbGwgdGhlIGZpZWxkcywgcXVldWUgb2ZmbGluZS4gWWFyZCBzY2FubmVyIGZvciBDb21tb2RvcmUgQml0ei4iLAogICJzdGFydF91cmwiOiAiLi4vaW5kZXguaHRtbCIsCiAgInNjb3BlIjogIi4uLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGQwZjEyIiwKICAidGhlbWVfY29sb3IiOiAiIzBkMGYxMiIsCiAgImljb25zIjogWwogICAgeyAic3JjIjogImljb24tMTkyLnBuZyIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IiB9LAogICAgeyAic3JjIjogImljb24tNTEyLnBuZyIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IiB9CiAgXQp9Cg==" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAJ90lEQVR4nO3dW2wcVx0G8G9mL95dX7K241xM4pCEkFAnjiocREyTtIGKRm2paEKBtlRpeQEhCo80QFuImhdAilqJtEBLI9pwKQqgtlBU1Ea5iKjkVtSI9BIgTWLHl8T22mt7d70zPDguuTj2rnfOzjnz/36SHz171v5/c86cOTPHgmbcLY2u320gdaxt7ZbfbbiUr41hsRPgbyjK/sEseppMucNQtg9j4VMxyhUE5R/CwqdSqA6CsoOz8MlLqoLg+UFZ+KSS10GwvTwYi59U87rGPEkTC5/84EVvUHIPwOInv3hReyUFgMVPfiu1BqcdABY/6aKUWpxWAFj8pJvp1mTRAWDxk66mU5tFBYDFT7ortkYLDgCLn0xRTK0WFAAWP5mm0JqdMgAsfjJVIbXr6VIIItNMGgCe/cl0U9XwNQPA4qegmKyWOQQi0SYMAM/+FDTXqmn2ACTaVQHg2Z+CaqLaZg9Aol0WAJ79KeiurHH2ACTaBwHg2Z+kuLTW2QOQaAwAiWYDHP6QPOM1zx6ARGMASDQGgERjAEg0ixfAJBl7ABKNASDRGAASjQEg0RgAEo0BINEYABKNASDRGAASjQEg0RgAEo0BINHCfjfADz1DDhq2n/O7GQCAiG0hEgKiIQsRG6iKWkhW2EjGbNTGLMypCmF+TQhNF3+umxlGXZznLa+IDIBOco6LnAMM5cYW5XYPAUB+0t9prApheUMYqxqjuLEpirZ5USQiJW+aLpLI5dA69QBeiNgW1jRFcdfHYti4NI6ZCfYQheJfKgByjovX/pvB1/7Sj7mPn8MXdvfi4Nms380yAgMQMKMO8PsTw1i9swfrnuvB0c6c303SGgMQYHvfz6L1mW5846/9GB4VN9ItCAMQcI4L/PRwGm07e/DvvskvriViAIQ41pnD6p3d+FfPqN9N0QoDIEhX2sH653twspchGMcACHMu7WDT7l5k8rwmABgAkY515vDQ6wN+N0MLDIBQTxwaxDsXOBRiAIQadYDv7mEvwAAI9oe3h9E+KHtqlAEQLO8CO/857HczfMXVoB578a463PaRWFG/M5B10Tfi4HQqjzfac3jtVAZ/fm8E5Zio+eM7I3iorUr9B2mKAdBAddRCdXRs3X/bvCi+/YlKnE7l8ei+ATzz5pDSzz7ckcVA1kV1VOZyag6BNDW/JoSnb03ihTtrEVb4X8q7wN8FrxxlADS3aVkcT21IKv2ME4KXRzAABnhgZQI3LqhQdvyTfQwAae57n1J3oXomJXcqlAEwxNqmKKoUXagOZuWuC2IADBGxLbTOjSo5djrHAJABZil62F1u+TMARknG1AyBZlTIvAcAMABG6c+oOVcnY3LLQO43N1BX2lFy3MaqkJLjmoABMMSoAxzqUHPH9vrZESXHNQEDYIgDZ8bW7Kjw8bkMAGnusQNqHl6ZXxPC0nq5ayIZAAP8+vgwXv1PRsmx726OQ+4cEAOgvRffHcHml/qUHNsCcN+KhJJjm0Ju36e5jsE8tu4fxI4jaWWf8aXmOK6bKbsEZH97TQxmXfRn/v9E2OunMnjpvRGMqpn1BDC2Icdj62rUfYAhGACP3f67C343oSA/Wl+DhUm58//jeA0g0N3NcTy4qtLvZmiBARDm9iUx/OLWpN/N0AYDIMj9LQns3liHeFjyxOfleA0gQH3cxvabZ+De5XG/m6IdBiDAYmELm1sS+MGaasyqZGc/EQYgoNY2RfHbz9dhDgt/UvzrBNTe97P45LPdeHjvADfEmAQDEGCn+vPYun8AS5/swtdf6Uf3kMI7a4ZiAATIu8CTR9JYsqMLj/9D3dIKEzEAgvRnHHzr1X7c86dejHDbVAAMgEi7jg/jpufPc0gEBkCsg2ez+NwLF8T3BAyAYAfPZvHVl/v8boavGADhdh0fxvY35F4Y80aYx6azQ4zjAqmMg1TWRe+Ig7e6RnG0M4cDZ7I4WIZ39z+yL4UvN8cxW+BNMwZAA7Y19nKqZAxoqglh5awI7rm4buft86P4+bEhPHEojayiPZNSGRdb9qTwtMBVovIib5il9WH8+NM1OPJAA1YpfH3JL98cwonz8u4YMwCGaG4IY8+9M7H6Q2reEO0Cyvcj0xEDYJBExMLLX6xDU42aRxmfe2u4LDtT6oQBMExtzMYP11UrOXbHYB5/U/T+IV0xAAb6yvKEsgfa952WtWMkA2Ag2wI2LC5uqrVQql7AqysGwFA3L1Sza+ShjpyS4+qKATCUqiHQ+WEHnYr2IdARA2ComXF1/7reEQaANFdToe5f18cAkO5UnqX7FO1FpiMGwFAqH2bJCHpGgAEw1LsX1K3bqYzIeXMcA2AoVTvGAEBllAEgjeUcF6+cVBeAeoUzTLqR800D5GdHh9A+mFdy7JAFfHiGnH0DGADDdKYdbN2vZsdIYGzXyGiIQyDSUCrj4pbfnFd6p/b6ObL2DGYADHG0M4c1v+rBsU61a3VuWqBmjZGu+Eyw5o53j+Kpo2nsOJJWumneuPUMAJWb4wIDWQepjIsLF98KcfhcDvtOZ8q6OrNlVgTNDbJKQta3LQNTdomcyP0t8jbN5jUAARh71HJzi7wtlBgAAgB8p60KyZi8cpD3jekqS+rC+GarzH2DGQDhIraFXXfUit06lQEQ7iefqUGrwjfO6Y4BEOz7N1SLHfqM4zSoQBaAR9dW4+Eb1LxgyyQMgDBVUQvP3laLjcvUvFfINAyAIBsWV2DHLUksELTceSoMgADLG8J4ZE01Ni2Td6NrKgxAQFkA1jRF8WBrFe5cFoPMSc6pMQABYgFYOTuCOz4aw30rElik6O1xQcIAGCwasrCiIYzWuVG0zYvgs4tiIvf5KgUDoBHbGrszGw0BkZCFyoiFupiN+oSN+riNOZU2FiZDWJQMY3FtGEvrQ4jYHNyUwnK3NMp5CxLRFdhfkmgMAInGAJBoDACJxgCQaAwAicYAkGgMAInGAJBoDACJxgCQaAwAicYAkGgMAInGAJBoDACJxgCQaAwAicYAkGi2ta2dT1WTSNa2dos9AInGAJBoDACJxgCQaDYwdjHgd0OIymm85tkDkGgMAIn2QQA4DCIpLq119gAk2mUBYC9AQXdljbMHINGuCgB7AQqqiWqbPQCJNmEA2AtQ0FyrptkDkGjXDAB7AQqKyWp50h6AISDTTVXDHAKRaFMGgL0AmaqQ2i2oB2AIyDSF1mzBQyCGgExRTK0WdQ3AEJDuiq3Roi+CGQLS1XRqc1qzQAwB6Wa6NTntaVCGgHRRSi2WdB+AISC/lVqDJd8IYwjIL17UnqfF625pdL08HtFEvDzperoUgr0BqeZ1jSkrWPYG5CVVJ1flZ2wGgUqhelRRtiELg0DFKNdwuuxjdgaBJlPu60hfL1oZBgL8nTzRbtaGoQg23WYK/wdCMceMqN5AEwAAAABJRU5ErkJggg==" />
 <meta name="theme-color" content="#0d0f12" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>BitzScan — Commodore Bitz Yard Cam</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --page-bg:#e9e7e1;
@@ -22,7 +21,8 @@
     --btn-bg:#ffffff;
     --btn-ink:#1c1e20;
     --btn-line:#c9c6bd;
-    /* brand colours — overwritten from the BRAND pack in JS at boot */
+    /* brand colours — pre-JS fallback only, overwritten from the BRAND pack
+       in JS at boot. Mine dup #1–3: these values MUST match the BRAND pack. */
     --b-orange:#ff7a1a;
     --b-amber:#ffb02e;
     --b-green:#35c26e;
@@ -43,6 +43,9 @@
     }
   }
   *{box-sizing:border-box;}
+  /* Standards 3.3: visible focus ring from the palette on every interactive element */
+  :focus-visible{outline:3px solid var(--b-amber);outline-offset:2px;}
+  .screen.sunlight :focus-visible{outline-color:#8a5a00;}
   html,body{margin:0;padding:0;height:100%;}
   body{
     background:var(--b-screen);
@@ -51,7 +54,7 @@
     height:100dvh;
     overflow:hidden;
   }
-  button{font-family:inherit;cursor:pointer;min-height:36px;}
+  button{font-family:inherit;cursor:pointer;min-height:44px;}
   input,select{font-family:inherit;}
   .stage{width:100%;height:100%;}
 
@@ -64,14 +67,6 @@
     isolation:isolate;
   }
 
-  /* status bar */
-  .statusbar{
-    height:42px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;
-    padding:0 26px 4px;font-size:13.5px;font-weight:600;letter-spacing:.02em;
-  }
-  .statusbar .sicons{display:flex;align-items:center;gap:6px;}
-  .statusbar svg{display:block;}
-
   /* offline strip */
   .offline-strip{
     flex:none;display:flex;align-items:center;justify-content:center;gap:7px;
@@ -82,6 +77,8 @@
   .offline-strip svg{flex:none;}
   .offline-strip.online{background:var(--b-green2);color:#08180f;}
   .offline-strip.hidden{display:none;}
+  /* wiring 7.2: persistent "saving is blocked" banner — never hidden once shown */
+  .offline-strip.blocked{background:#b42318;color:#fff;}
 
   /* app header */
   .appbar{
@@ -95,9 +92,9 @@
   }
   .appbar .ttl{line-height:1.05;min-width:0;flex:1 1 auto;}
   .appbar .ttl b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.04em;display:block;white-space:nowrap;}
-  .appbar .ttl span{font-size:8.6px;color:#9aa3ab;font-weight:600;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;display:block;}
+  .appbar .ttl span{font-size:11px;color:#9aa3ab;font-weight:600;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;display:block;}
   .sun-btn{
-    margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;padding:0;
+    margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;padding:0;
     border:1.5px solid #2e343c;background:#1b1f24;color:#ffd88a;
     display:flex;align-items:center;justify-content:center;
   }
@@ -106,121 +103,65 @@
   .entries-pill{
     flex:none;display:flex;align-items:center;gap:6px;
     background:#1b1f24;border:1px solid #2b3037;color:#e8eae8;
-    border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;min-height:36px;white-space:nowrap;
+    border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;min-height:44px;white-space:nowrap;
   }
   .entries-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--b-green);}
   .entries-pill:active{transform:scale(.97);}
-  .ai-on-chip{
-    flex:none;display:none;align-items:center;gap:5px;
-    background:rgba(53,194,110,.16);border:1px solid rgba(53,194,110,.6);color:#9fe8bb;
-    border-radius:999px;padding:0 9px;font-size:10.5px;font-weight:700;letter-spacing:.08em;min-height:26px;
-  }
-  .ai-on-chip.on{display:inline-flex;}
-
-  /* ============ CAMERA ============ */
+  /* ============ CAMERA — small aim strip, not the hero of the screen ============ */
   .camera{
-    position:relative;flex:1 1 auto;min-height:0;margin:0 10px;
-    border-radius:20px;overflow:hidden;background:#000;
+    position:relative;flex:none;height:128px;margin:0 10px;
+    border-radius:16px;overflow:hidden;background:#000;
+  }
+  @media (max-height:640px){ .camera{height:96px;} }
+  /* short phones: tighten the fixed blocks so the nav row always fits */
+  @media (max-height:720px){
+    .field{min-height:46px;}
+    .hold-btn{height:68px;}
+    .accept-btn{height:48px;margin-top:7px;}
+    .words{max-height:40px;}
   }
   .camera video{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;
   }
-  .camera img.keeper-view{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;
-  }
-  .camera .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:12;}
-  .camera .flash.go{animation:flashA .38s ease;}
-  @keyframes flashA{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
-  .cam-top{
-    position:absolute;top:10px;left:10px;right:10px;z-index:8;
-    display:flex;justify-content:space-between;gap:8px;pointer-events:none;
-  }
-  .chip{
-    display:inline-flex;align-items:center;gap:6px;
-    background:rgba(8,10,12,.68);backdrop-filter:blur(6px);
-    -webkit-backdrop-filter:blur(6px);
-    border:1px solid rgba(255,255,255,.16);
-    color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em;
-    padding:6px 9px;border-radius:999px;white-space:nowrap;
-  }
-  .chip .rec{width:7px;height:7px;border-radius:50%;background:#ff4438;animation:blink 1.3s infinite;}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  .chip.locked{border-color:rgba(53,194,110,.7);color:#b9f4d2;}
-  .chip.dead .rec{background:#8b9299;animation:none;}
-  /* spare frame thumbnail */
-  .spare-btn{
-    position:absolute;top:48px;right:10px;z-index:8;width:50px;min-height:0;padding:0;
-    border-radius:11px;border:2px solid rgba(255,255,255,.55);overflow:hidden;background:#000;
-    box-shadow:0 4px 12px rgba(0,0,0,.4);display:none;
-  }
-  .spare-btn.show{display:block;}
-  .spare-btn img{width:100%;height:36px;object-fit:cover;display:block;}
-  .spare-btn span{display:block;font-size:8.5px;font-weight:700;letter-spacing:.11em;color:#fff;background:rgba(8,10,12,.85);padding:3px 0;text-align:center;}
-  .spare-btn.active{border-color:var(--b-green);}
-  .spare-btn.active span{color:#b9f4d2;}
-  .spare-btn:active{transform:scale(.95);}
   /* focus frame */
   .focus{
-    position:absolute;left:9%;right:9%;top:13%;bottom:26%;z-index:5;pointer-events:none;
+    position:absolute;left:9%;right:9%;top:10%;bottom:22%;z-index:5;pointer-events:none;
     transition:opacity .4s;
   }
-  .focus i{position:absolute;width:30px;height:30px;border:3px solid rgba(255,255,255,.85);}
-  .focus i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0;}
-  .focus i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0;}
-  .focus i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 8px;}
-  .focus i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 8px 0;}
-  .focus.locked i{border-color:var(--b-green);}
   .focus .tag{
-    position:absolute;left:0;bottom:-24px;font-size:10px;font-weight:700;letter-spacing:.14em;
+    position:absolute;left:0;bottom:6px;font-size:11px;font-weight:700;letter-spacing:.14em;
     color:#fff;background:rgba(8,10,12,.65);padding:4px 8px;border-radius:6px;white-space:nowrap;
   }
-  .focus.locked .tag{color:#b9f4d2;}
-  .scanline{
-    position:absolute;left:6%;right:6%;top:12%;height:2px;z-index:4;
-    background:linear-gradient(90deg,transparent,var(--b-amber),transparent);
-    opacity:.85;animation:scanMove 3.4s ease-in-out infinite;pointer-events:none;
-  }
-  @keyframes scanMove{0%,100%{top:12%}50%{top:70%}}
-  .camera.locked .scanline{opacity:0;animation:none;}
-  .camera.nocam .scanline{display:none;}
   /* camera fallback overlay */
   .cam-fallback{
     position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:flex-start;
-    gap:9px;padding:50px 18px 104px;text-align:center;background:#101216;overflow-y:auto;
+    gap:9px;padding:20px 18px;text-align:center;background:#101216;overflow-y:auto;
   }
   .camera.nocam .cam-fallback{display:flex;}
-  .camera.nocam #sharpChip{display:none;}
+  .camera.nocam{flex:1 1 auto;height:auto;min-height:96px;}
   .camera.nocam .focus{display:none;}
-  .camera.nocam .spare-btn{display:none !important;}
-  .camera.nocam .transcript{display:none;}
-  .camera.nocam .cam-fallback{padding-bottom:16px;}
   .cam-fallback h4{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.05em;}
   .cam-fallback p{margin:0;color:#9aa3ab;font-size:13.5px;line-height:1.5;max-width:290px;}
   .cam-fallback .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
   .cam-fallback button{border-radius:12px;padding:0 16px;font-size:14px;font-weight:600;min-height:44px;}
 
-  /* transcript strip over camera */
+  /* transcript block under the aim strip — words stay here for review */
   .transcript{
-    position:absolute;left:8px;right:8px;bottom:8px;z-index:9;
-    background:rgba(7,9,11,.82);backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
+    flex:none;margin:8px 10px 0;
+    background:rgba(10,12,14,.94);
     border:1px solid rgba(255,255,255,.14);border-radius:14px;
     padding:8px 10px 9px;
   }
   .transcript .t-head{
     display:flex;align-items:center;gap:7px;margin-bottom:6px;
-    font-size:10px;font-weight:700;letter-spacing:.13em;color:#c8cdd2;text-transform:uppercase;
+    font-size:11px;font-weight:700;letter-spacing:.13em;color:#c8cdd2;text-transform:uppercase;
   }
-  .t-head .waves{display:inline-flex;gap:2px;align-items:flex-end;height:11px;}
-  .t-head .waves i{width:3px;background:var(--b-orange);border-radius:2px;height:5px;}
-  .listening .t-head .waves i{animation:wv 0.9s ease-in-out infinite;}
-  .t-head .waves i:nth-child(2){animation-delay:.15s}.t-head .waves i:nth-child(3){animation-delay:.3s}.t-head .waves i:nth-child(4){animation-delay:.45s}
-  @keyframes wv{0%,100%{height:4px}50%{height:11px}}
-  .t-head .counts{margin-left:auto;letter-spacing:.04em;text-transform:none;font-size:10.5px;color:#9aa3ab;font-weight:600;white-space:nowrap;}
-  .t-head .counts b.k{color:#7fe0a8;} .t-head .counts b.d{color:#8b9299;}
+  .t-head .counts{margin-left:auto;letter-spacing:.04em;text-transform:none;font-size:11px;color:#9aa3ab;font-weight:600;white-space:nowrap;}
+  .t-head .counts b.k{color:#7fe0a8;} .t-head .counts b.d{color:#8b9299;} .t-head .counts b.u{color:#ffd88a;}
   .words{display:flex;flex-wrap:wrap;gap:4px 5px;min-height:24px;max-height:52px;overflow-y:auto;align-content:flex-start;}
   .words .w{
-    font-size:14.5px;font-weight:500;color:#e8eae8;line-height:1.25;
+    font-size:16px;font-weight:500;color:#e8eae8;line-height:1.25;
     padding:1px 5px;border-radius:6px;
     animation:wordIn .18s ease both;
     transition:opacity .45s ease, transform .45s ease, background .3s, color .3s;
@@ -242,7 +183,7 @@
   .panel.ready{border-color:rgba(53,194,110,.75);box-shadow:0 0 0 1px rgba(53,194,110,.35), 0 0 22px rgba(53,194,110,.12);}
   .panel .p-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
   .panel .p-head h2{
-    margin:0;font-family:"Barlow Condensed",sans-serif;font-size:15.5px;font-weight:700;
+    margin:0;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;
     letter-spacing:.14em;color:#e8eae8;
   }
   .progress-dots{display:flex;gap:4px;margin-left:2px;}
@@ -250,7 +191,7 @@
   .progress-dots i.on{background:var(--b-green);}
   .progress-dots i.sug{background:var(--b-amber);}
   .status-pill{
-    margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.11em;
+    margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.11em;
     padding:5px 9px;border-radius:999px;background:#23282f;color:#aeb6bd;border:1px solid #30363e;
     display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
   }
@@ -267,9 +208,9 @@
     transition:border-color .35s, background .35s, transform .12s;
   }
   .field:active{transform:scale(.98);}
-  .field .flabel{font-size:9.5px;font-weight:700;letter-spacing:.15em;color:#8b9299;text-transform:uppercase;display:block;}
-  .field .fvalue{font-size:15.5px;font-weight:600;line-height:1.2;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px;}
-  .field .fvalue.empty{color:#5d646c;font-weight:500;font-size:13.5px;font-style:italic;}
+  .field .flabel{font-size:11px;font-weight:700;letter-spacing:.15em;color:#8b9299;text-transform:uppercase;display:block;}
+  .field .fvalue{font-size:17px;font-weight:600;line-height:1.2;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px;}
+  .field .fvalue.empty{color:#9aa3ab;font-weight:500;font-size:15px;font-style:italic;}
   .field .tick{
     position:absolute;top:7px;right:8px;width:16px;height:16px;border-radius:50%;
     background:var(--b-green);color:#0b2013;display:none;align-items:center;justify-content:center;
@@ -287,7 +228,7 @@
   .hold-wrap{flex:none;padding:10px 12px 8px;}
   .hold-btn{
     position:relative;width:100%;height:78px;border:0;border-radius:20px;
-    background:var(--b-orange);color:#fff;
+    background:var(--b-orange);color:#14100b; /* Standards 3b: near-black text on orange */
     display:flex;align-items:center;justify-content:center;gap:13px;
     box-shadow:0 8px 20px rgba(255,122,26,.35);
     touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
@@ -312,7 +253,26 @@
   @keyframes micRing{0%{box-shadow:0 0 0 0 rgba(255,68,56,.6)}100%{box-shadow:0 0 0 12px rgba(255,68,56,0)}}
   .hold-btn .hold-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left;}
   .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:700;letter-spacing:.07em;}
-  .hold-btn .hold-sub{font-size:12px;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.02em;}
+  .hold-btn .hold-sub{font-size:12px;font-weight:600;color:rgba(20,16,11,.82);letter-spacing:.02em;}
+  /* Standards 1.6: REAL input-level meter (AnalyserNode RMS) — replaces the cut fake waves */
+  .level{display:flex;align-items:center;gap:8px;margin-top:8px;}
+  .level[hidden]{display:none;}
+  .level-label{font-size:11px;font-weight:700;letter-spacing:.13em;color:#9aa3ab;white-space:nowrap;}
+  .level-bar{flex:1;height:8px;border-radius:4px;background:#23282f;overflow:hidden;}
+  .level-bar i{display:block;height:100%;width:0%;background:var(--b-green);}
+
+  /* ============ ACCEPT — the ONLY control that saves an entry ============ */
+  .accept-btn{
+    width:100%;height:54px;margin-top:9px;border:0;border-radius:16px;
+    background:var(--b-green2);color:#08180f;
+    font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;letter-spacing:.06em;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    transition:transform .12s ease, background .25s ease;
+  }
+  .accept-btn:active{transform:scale(.98);}
+  .accept-btn:disabled{background:#23282f;color:#69707a;cursor:default;}
+  .accept-btn:disabled:active{transform:none;}
+  .accept-hint{margin:6px 2px 0;font-size:12px;color:#9aa3ab;text-align:center;line-height:1.45;}
 
   /* slim nav row under the hold button */
   .navbar{
@@ -320,10 +280,23 @@
   }
   .navbar button{
     flex:1;background:#171b1f;border:1px solid #2b3037;color:#c8cdd2;
-    border-radius:11px;font-size:12.5px;font-weight:600;min-height:38px;
+    border-radius:11px;font-size:12.5px;font-weight:600;min-height:44px;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;
   }
   .navbar button:active{transform:scale(.97);}
+  /* quick AI on/off switch — main screen, one tap, thumb-reachable */
+  .navbar button.ai-toggle{flex:0 0 auto;gap:8px;padding:0 12px;}
+  .ai-track{
+    width:40px;height:22px;border-radius:999px;flex:none;position:relative;
+    background:#2c3138;border:1px solid #3a4048;transition:background .2s, border-color .2s;
+  }
+  .ai-knob{
+    position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;
+    background:#8b9299;transition:left .2s, background .2s;
+  }
+  .ai-toggle.on .ai-track{background:rgba(53,194,110,.35);border-color:rgba(53,194,110,.7);}
+  .ai-toggle.on .ai-knob{left:20px;background:var(--b-green);}
+  .ai-toggle-state{font-weight:700;letter-spacing:.05em;}
 
   /* ============ SHEETS / PAGES inside phone ============ */
   .sheet{
@@ -352,7 +325,10 @@
   .btn-primary{background:var(--b-green2);border:0;color:#08180f;font-weight:700;}
   .btn-ghost{background:#22262c;border:1.5px solid #333a42;color:#e8eae8;}
   .btn-amber{background:var(--b-amber);border:0;color:#241a02;font-weight:700;}
+  .btn-danger{background:#c22e24;border:0;color:#fff;font-weight:700;}
   .sheet .opt-title{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8b9299;text-transform:uppercase;margin:2px 0 10px;text-align:left;line-height:1.5;}
+  /* Standards 6c: the transcript line that produced the value, shown in the fix sheet */
+  .sheet .heard-line{font-size:12.5px;color:#9aa3ab;line-height:1.5;margin:0 0 10px;text-align:left;}
   .sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px;}
   .sheet .opts button{
     border-radius:14px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;
@@ -383,7 +359,7 @@
   @keyframes pageIn{from{transform:translateX(46px)}to{transform:translateX(0)}}
   .page .lp-head{display:flex;align-items:center;gap:10px;padding:10px 14px 12px;flex:none;}
   .back-btn{
-    width:40px;height:40px;border-radius:50%;border:1.5px solid #2e343c;background:#1b1f24;color:#fff;
+    width:44px;height:44px;border-radius:50%;border:1.5px solid #2e343c;background:#1b1f24;color:#fff;
     display:flex;align-items:center;justify-content:center;flex:none;padding:0;
   }
   .page h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;letter-spacing:.05em;}
@@ -394,7 +370,9 @@
   .lp-item .r1 b{font-size:16px;font-weight:700;}
   .lp-item .r1 .pr{margin-left:auto;color:#7fe0a8;font-weight:700;font-size:15.5px;white-space:nowrap;}
   .lp-item .r2{color:#9aa3ab;font-size:13px;margin-top:2px;line-height:1.45;}
-  .lp-item .r3{color:#6d757d;font-size:11px;font-weight:700;letter-spacing:.1em;margin-top:5px;text-transform:uppercase;}
+  .lp-item .r3{color:#9aa3ab;font-size:11px;font-weight:700;letter-spacing:.1em;margin-top:5px;text-transform:uppercase;}
+  /* Wiring 8.10: "Earlier — not yet exported" section heading */
+  .lp-section{font-size:11px;font-weight:700;letter-spacing:.14em;color:#9aa3ab;text-transform:uppercase;margin:8px 2px 0;}
   .lp-item .r3 .draft-tag{color:var(--b-amber);}
   .lp-item.fresh{border-color:rgba(53,194,110,.6);}
   .lp-item.freshdraft{border-color:rgba(255,176,46,.65);}
@@ -402,9 +380,10 @@
   .lp-item .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
   .lp-item .acts button{
     border-radius:10px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;
-    font-size:12.5px;font-weight:600;padding:0 11px;min-height:38px;
+    font-size:12.5px;font-weight:600;padding:0 11px;min-height:44px;
   }
   .lp-item .acts button.ai{border-color:rgba(255,176,46,.55);color:#ffd88a;}
+  .lp-item .acts button.ai:disabled{opacity:.45;border-color:#333a42;color:#8b9299;cursor:default;}
   .lp-item .acts button.danger{color:#ff9d94;border-color:rgba(255,68,56,.4);}
   .lp-item .note{font-size:12.5px;color:#ffd88a;margin-top:7px;line-height:1.45;}
   .empty-note{
@@ -439,15 +418,6 @@
   }
   .seg button.sel{border-color:rgba(53,194,110,.7);background:#1a2420;}
   .seg button small{display:block;color:#8b9299;font-size:11px;font-weight:600;margin-top:2px;}
-  .switch-row{display:flex;align-items:center;gap:10px;}
-  .switch-row .lab{flex:1;font-size:14px;font-weight:600;line-height:1.35;}
-  .switch-row .lab small{display:block;color:#8b9299;font-weight:500;font-size:12px;margin-top:2px;}
-  .switch{
-    flex:none;width:56px;height:32px;border-radius:999px;border:1.5px solid #333a42;background:#22262c;position:relative;padding:0;min-height:32px;
-  }
-  .switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#8b9299;transition:left .2s, background .2s;}
-  .switch[aria-checked="true"]{background:rgba(53,194,110,.25);border-color:rgba(53,194,110,.7);}
-  .switch[aria-checked="true"]::after{left:27px;background:var(--b-green);}
   .loc-group{margin-bottom:4px;}
   .loc-group .lg-head{display:flex;align-items:center;gap:8px;margin:4px 0 7px;}
   .loc-group .lg-head b{font-family:"Barlow Condensed",sans-serif;font-size:16px;letter-spacing:.07em;text-transform:uppercase;}
@@ -455,7 +425,7 @@
   .spot-row{display:flex;align-items:center;gap:6px;background:#16191d;border:1px solid #262b31;border-radius:11px;padding:5px 6px 5px 12px;margin-bottom:6px;}
   .spot-row .nm{flex:1;font-size:15px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .spot-row input{flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:8px;color:#f2f3f1;font-size:15px;padding:7px 9px;min-height:38px;}
-  .spot-row button{background:#22262c;border:1px solid #333a42;color:#c8cdd2;border-radius:8px;width:36px;height:36px;min-height:36px;padding:0;font-size:14px;flex:none;display:flex;align-items:center;justify-content:center;}
+  .spot-row button{background:#22262c;border:1px solid #333a42;color:#c8cdd2;border-radius:8px;width:44px;height:44px;min-height:44px;padding:0;font-size:14px;flex:none;display:flex;align-items:center;justify-content:center;}
   .spot-row button.del{color:#ff9d94;}
   .add-row{display:flex;gap:7px;margin:2px 0 12px;}
   .add-row input{flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:11px;color:#f2f3f1;font-size:15px;padding:9px 12px;min-height:44px;}
@@ -470,16 +440,16 @@
 
   /* ============ SUNLIGHT MODE — black on white, big text ============ */
   .screen.sunlight{background:#ffffff;color:#000000;}
-  .screen.sunlight .statusbar [fill="#fff"]{fill:#000;}
-  .screen.sunlight .statusbar [stroke="#fff"]{stroke:#000;}
   .screen.sunlight .appbar .ttl span{color:#444;}
   .screen.sunlight .entries-pill{background:#000;border-color:#000;color:#fff;}
   .screen.sunlight .sun-btn{background:#000;border-color:#000;color:var(--b-amber);}
-  .screen.sunlight .ai-on-chip{background:#d7f5e1;border-color:#0a7a3d;color:#0a7a3d;}
   .screen.sunlight .transcript{background:rgba(255,255,255,.95);border:2px solid #000;color:#000;}
   .screen.sunlight .t-head{color:#222;font-size:11px;}
   .screen.sunlight .t-head .counts{color:#444;}
-  .screen.sunlight .t-head .counts b.k{color:#0a7a3d;} .screen.sunlight .t-head .counts b.d{color:#555;}
+  .screen.sunlight .t-head .counts b.k{color:#0a7a3d;} .screen.sunlight .t-head .counts b.d{color:#555;} .screen.sunlight .t-head .counts b.u{color:#8a5a00;}
+  .screen.sunlight .level-label{color:#444;}
+  .screen.sunlight .level-bar{background:#ddd;}
+  .screen.sunlight .lp-section{color:#444;}
   .screen.sunlight .words .w{color:#000;font-size:17px;}
   .screen.sunlight .words .w.keep{background:#ffe1a8;color:#000;}
   .screen.sunlight .words .w.kept{background:#c9f2d8;color:#000;}
@@ -512,6 +482,14 @@
   .screen.sunlight .hold-btn.holding{background:var(--b-orange);color:#14100b;box-shadow:inset 0 3px 10px rgba(0,0,0,.25);}
   .screen.sunlight .hold-btn.holding .hold-sub{color:#3a2408;}
   .screen.sunlight .hold-btn.holding::after{border-color:rgba(0,0,0,.5);}
+  .screen.sunlight .accept-btn{background:#0a7a3d;color:#fff;}
+  .screen.sunlight .accept-btn:disabled{background:#fff;color:#777;border:2px solid #999;}
+  .screen.sunlight .accept-hint{color:#444;}
+  .screen.sunlight .ai-track{background:#fff;border-color:#000;}
+  .screen.sunlight .ai-knob{background:#666;}
+  .screen.sunlight .ai-toggle.on .ai-track{background:#d7f5e1;border-color:#0a7a3d;}
+  .screen.sunlight .ai-toggle.on .ai-knob{background:#0a7a3d;}
+  .screen.sunlight .lp-item .acts button.ai:disabled{border-color:#999;color:#777;}
   .screen.sunlight .navbar button{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .sheet{background:#fff;color:#000;border-top:2px solid #000;}
   .screen.sunlight .sheet .grab{background:#bbb;}
@@ -519,6 +497,7 @@
   .screen.sunlight .sheet .missing{color:#8a5a00;}
   .screen.sunlight .sheet .stockno{color:#555;}
   .screen.sunlight .sheet .opt-title{color:#444;}
+  .screen.sunlight .sheet .heard-line{color:#444;}
   .screen.sunlight .sheet .opts button{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .sheet .opts button.sel{border-color:#0a7a3d;background:#eefaf2;}
   .screen.sunlight .btn-ghost{background:#fff;border-color:#000;color:#000;}
@@ -540,10 +519,6 @@
   .screen.sunlight .seg button{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .seg button.sel{border-color:#0a7a3d;background:#eefaf2;}
   .screen.sunlight .seg button small{color:#444;}
-  .screen.sunlight .switch{background:#fff;border-color:#000;}
-  .screen.sunlight .switch::after{background:#666;}
-  .screen.sunlight .switch[aria-checked="true"]{background:#d7f5e1;border-color:#0a7a3d;}
-  .screen.sunlight .switch[aria-checked="true"]::after{background:#0a7a3d;}
   .screen.sunlight .spot-row button{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .key-status{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .key-status.set{background:#d7f5e1;color:#000;}
@@ -556,8 +531,10 @@
   .screen.sunlight .toast.ok{color:#0a7a3d;}
 
   @media (prefers-reduced-motion: reduce){
-    .scanline,.hold-btn.holding::after,.chip .rec,.t-head .waves i,.hold-btn.holding .hold-mic{animation:none !important;}
+    .hold-btn.holding::after,.hold-btn.holding .hold-mic{animation:none !important;}
     .words .w{animation:none;transition:opacity .1s, transform .1s;}
+    /* Standards 3.5: sheet/page/field-pulse motion off too (flash + scanline already cut) */
+    .sheet.open,.page.open,.field.pulse{animation:none !important;}
   }
 </style>
 </head>
@@ -566,44 +543,29 @@
 
     <div class="screen" id="screen">
 
-      <div class="statusbar">
-        <span id="clock">9:41</span>
-        <span class="sicons" aria-hidden="true">
-          <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
-          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3.5" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="14" height="8" rx="2" fill="#fff"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="#fff" opacity=".5"/></svg>
-        </span>
-      </div>
-
       <div class="offline-strip hidden" id="offlineStrip">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".5" fill="currentColor" stroke="none"/></svg>
         <span id="offlineText">Offline</span>
       </div>
 
+      <!-- wiring 7.2: shown at boot when IndexedDB is unavailable; saving is blocked -->
+      <div class="offline-strip blocked hidden" id="saveBlockedStrip">
+        <span>Saving is blocked in this browser — entries won't survive a reload</span>
+      </div>
+
       <div class="appbar">
         <div class="logo-mark" id="logoMark">B</div>
         <div class="ttl"><b id="appName">BITZSCAN</b><span id="appSub">COMMODORE BITZ · YARD CAM</span></div>
-        <span class="ai-on-chip" id="aiOnChip">AI ON</span>
         <button class="sun-btn" id="sunBtn" type="button" aria-label="Sunlight mode" aria-pressed="false">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>
         </button>
-        <button class="entries-pill" id="entriesPill" type="button" aria-label="Today's entries"><span class="dot"></span><span id="entriesCount">0/12 today</span></button>
+        <button class="entries-pill" id="entriesPill" type="button" aria-label="Today's entries"><span class="dot"></span><span id="entriesCount">0 today</span></button>
       </div>
 
       <!-- CAMERA -->
       <section class="camera" id="camera">
         <video id="camVideo" autoplay playsinline muted></video>
-        <img class="keeper-view" id="keeperView" alt="Captured photo of the part" />
-        <div class="scanline"></div>
-        <div class="cam-top">
-          <span class="chip dead" id="liveChip"><span class="rec"></span><span id="liveChipTxt">CAMERA OFF</span></span>
-          <span class="chip" id="sharpChip">BEST FRAME · —</span>
-        </div>
-        <button class="spare-btn" id="spareBtn" type="button" aria-label="Use the other photo">
-          <img id="spareImg" alt="" />
-          <span id="spareLabel">SPARE</span>
-        </button>
         <div class="focus" id="focusFrame">
-          <i></i><i></i><i></i><i></i>
           <span class="tag" id="focusTag">POINT AT THE PART</span>
         </div>
         <div class="cam-fallback" id="camFallback">
@@ -615,17 +577,16 @@
           </div>
           <button class="clear-link" id="permHelpBtn" type="button">How to fix permissions</button>
         </div>
-        <div class="flash" id="flash"></div>
-
-        <div class="transcript" id="transcript">
-          <div class="t-head">
-            <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span id="tLabel">Live · keeping yard words only</span>
-            <span class="counts">Kept <b class="k" id="keptCount">0</b> · Ditched <b class="d" id="ditchedCount">0</b></span>
-          </div>
-          <div class="words" id="words"><span class="placeholder">Hold the big button and talk the part in…</span></div>
-        </div>
       </section>
+
+      <!-- TRANSCRIPT — captured words stay here for review until Accept -->
+      <div class="transcript" id="transcript">
+        <div class="t-head">
+          <span id="tLabel">Live · yard words kept, the rest shown amber</span>
+          <span class="counts">Kept <b class="k" id="keptCount">0</b> · Unheard <b class="u" id="unheardCount">0</b> · Ditched <b class="d" id="ditchedCount">0</b></span>
+        </div>
+        <div class="words" id="words"><span class="placeholder">Hold the big button and talk the part in…</span></div>
+      </div>
 
       <!-- FIELDS -->
       <section class="panel" id="panel">
@@ -639,21 +600,31 @@
 
       <!-- THE ONE BIG HOLD BUTTON -->
       <div class="hold-wrap">
-        <button class="hold-btn" id="holdBtn" type="button" aria-label="Hold to talk — release to save">
+        <button class="hold-btn" id="holdBtn" type="button" aria-label="Hold to talk — release to review, nothing saves">
           <span class="hold-mic">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14100b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#14100b" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
           </span>
           <span class="hold-txt">
             <span class="hold-title" id="holdTitle">HOLD TO TALK</span>
-            <span class="hold-sub" id="holdSub">Hold — talk the part in · release — it saves</span>
+            <span class="hold-sub" id="holdSub">Hold to talk · release to review — nothing saves yet</span>
           </span>
         </button>
+        <!-- Standards 1.6: real mic level, shown only during a hold -->
+        <div class="level" id="levelMeter" hidden><span class="level-label">MIC LEVEL</span><span class="level-bar"><i id="levelFill"></i></span></div>
+        <button class="accept-btn" id="acceptBtn" type="button" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+          <span>ACCEPT — SAVE ENTRY</span>
+        </button>
+        <p class="accept-hint">Releasing the talk button never saves. Hold again to add words, tap a field to fix it — only Accept saves the entry and moves on.</p>
       </div>
 
       <div class="navbar">
         <button type="button" id="navYard">Yard map</button>
         <button type="button" id="navSettings">AI · Settings</button>
         <button type="button" id="navHelp">Install help</button>
+        <button type="button" id="aiToggle" class="ai-toggle on" role="switch" aria-checked="true" aria-label="AI on or off">
+          <span>AI</span><span class="ai-track"><span class="ai-knob"></span></span><span class="ai-toggle-state" id="aiToggleState">ON</span>
+        </button>
       </div>
 
       <!-- LIST PAGE -->
@@ -667,7 +638,7 @@
           <div id="lpItems" style="display:flex;flex-direction:column;gap:8px;"></div>
           <div class="card">
             <h4>EXPORT FOR THE DESK</h4>
-            <p>There is no server sync in this build — the queue clears when you export. Export downloads every entry on this phone (part, vehicle, price, location, stock number, transcript) for the desk.</p>
+            <p>There is no server sync in this build — the queue clears when you export. Export downloads every entry on this phone (part, vehicle, price, location, stock number, transcript) for the desk. CSV is metadata only — photos are in the JSON export.</p>
             <div class="foot-actions">
               <button class="btn-primary" id="exportJsonBtn" type="button">Export JSON</button>
               <button class="btn-ghost" id="exportCsvBtn" type="button">Export CSV</button>
@@ -720,22 +691,16 @@
           <div class="card">
             <h4>MODEL</h4>
             <div class="seg" id="modelSeg">
-              <button type="button" data-model="lite">Flash-Lite — free workhorse<small id="liteModelId">gemini-3.5-flash-lite · ~500 calls/day free</small></button>
-              <button type="button" data-model="flash">Flash — better quality<small id="flashModelId">gemini-3.6-flash · ~20 calls/day free</small></button>
+              <button type="button" data-model="lite">Flash-Lite — free workhorse<small id="liteModelId"></small></button>
+              <button type="button" data-model="flash">Flash — better quality<small id="flashModelId"></small></button>
             </div>
             <input type="text" id="modelCustom" placeholder="Or type any model ID" aria-label="Custom model ID" />
-            <p style="margin-bottom:0;">Free tier, checked December 2026: Flash-Lite about <b>15 requests/min, 500/day</b>; Flash about <b>5 requests/min, 20/day</b>. Cost on the free tier: <b>$0</b>. Google no longer guarantees these numbers and they vary per project — limits are per Google Cloud project, not per key, and daily counts reset at <b>midnight Pacific</b>. Check your own AI Studio rate-limit page.</p>
+            <p style="margin-bottom:0;" id="freeTierNote"></p>
             <p style="margin-bottom:0;"><b id="aiUseLine">AI calls today: 0</b></p>
           </div>
           <div class="card">
-            <div class="switch-row">
-              <span class="lab">AI for this session<small>When on, entries you pick can be AI-filled. AI never runs on its own — every fill and transcription is still a tap you make. An “AI ON” badge shows on the scanner while this is on.</small></span>
-              <button class="switch" id="aiSessionSwitch" type="button" role="switch" aria-checked="false" aria-label="AI for this session"></button>
-            </div>
-          </div>
-          <div class="card">
             <h4>HOW AI IS USED HERE</h4>
-            <p style="margin-bottom:0;">Tap <b>AI fill</b> on an entry and BitzScan sends that entry's photo and words to Gemini, which may <b>suggest</b> a part name and condition — suggestions land amber and you confirm them with a tap. AI never sets fitment, location or price: those stay voice, tap and yard. <b>Transcribe with AI</b> sends the recorded voice note when the phone couldn't turn speech into text itself. With no key set, or AI off, <b>no call to Google happens at all</b>.</p>
+            <p style="margin-bottom:0;">Tap <b>AI fill</b> on an entry and BitzScan sends that entry's photo and words to Gemini, which may <b>suggest</b> a part name and condition — suggestions land amber and you confirm them with a tap. AI never sets fitment, location or price: those stay voice, tap and yard. <b>Transcribe with AI</b> sends the recorded voice note when the phone couldn't turn speech into text itself. With no key set, <b>no call to Google happens at all</b> — AI only runs when you tap an AI button on an entry you pick. The <b>AI switch</b> at the bottom of the main screen turns AI off or on in one tap: off disables the AI buttons and blocks every AI call, key or no key.</p>
           </div>
           <div class="card">
             <h4>YARD DETAILS</h4>
@@ -759,11 +724,15 @@
           <div class="card">
             <h4>CAMERA OR MIC BLOCKED?</h4>
             <p>1. Tap the lock / tune icon in the browser address bar.<br />2. Site settings → Camera and Microphone → Allow.<br />3. Come back here and tap “Try camera again”.</p>
-            <p style="margin-bottom:0;">Still stuck? Use “Use a photo instead” on the camera screen — the entry saves with that photo and you fill the fields by tap and type. The hold button still records your voice where the mic is allowed.</p>
+            <p style="margin-bottom:0;">Still stuck? Use “Use a photo instead” on the camera screen — the photo loads into the entry and you fill the fields by tap and type, then tap Accept to save it. If the camera fails but the mic is allowed, BitzScan switches to voice-only: hold the button and talk, let go to review your words, then tap Accept — it saves with your voice and no photo.</p>
           </div>
           <div class="card">
             <h4>OFFLINE IS NORMAL</h4>
-            <p style="margin-bottom:0;">Yards have dead spots. Every scan saves on the phone the moment you let go — signal or no signal — and waits in the queue until you export it for the desk from Today's entries.</p>
+            <p style="margin-bottom:0;">Yards have dead spots. Releasing the talk button never saves — your words and photo stay on screen for review, and the entry saves on the phone the moment you tap Accept, signal or no signal. It then waits in the queue until you export it for the desk from Today's entries.</p>
+          </div>
+          <div class="card">
+            <h4>CLEARING BROWSER DATA DELETES SCANS</h4>
+            <p style="margin-bottom:0;">Scans live only on this phone. Clearing Safari's website data (or this browser's site data) deletes them — export for the desk first.</p>
           </div>
         </div>
       </div>
@@ -784,6 +753,7 @@
         </div>
         <div class="row">
           <button class="btn-ghost" id="viewListBtn" type="button">View list</button>
+          <button class="btn-primary" id="retrySaveBtn" type="button" hidden>Retry save</button>
           <button class="btn-primary" id="nextPartBtn" type="button">Next part →</button>
         </div>
       </div>
@@ -792,6 +762,7 @@
       <div class="sheet" id="editSheet" role="dialog" aria-label="Fix a field">
         <div class="grab"></div>
         <p class="opt-title" id="editTitle">Fix field</p>
+        <p class="heard-line" id="editHeard" hidden></p>
         <div class="opts" id="editOpts"></div>
         <div class="type-row">
           <input type="text" id="editTypeInput" placeholder="…or type it" aria-label="Type the value instead" />
@@ -807,6 +778,19 @@
         <button class="clear-link" id="editClear" type="button">Clear this field</button>
       </div>
 
+      <!-- CONFIRM SHEET — in-page replacement for the native confirm dialog:
+           dialogs are silently blocked in sandboxed frames, which would
+           leave every guarded delete dead. Same guard, working UI. -->
+      <div class="sheet" id="confirmSheet" role="alertdialog" aria-label="Confirm delete">
+        <div class="grab"></div>
+        <h3>ARE YOU SURE?</h3>
+        <p class="summary" id="confirmMsg"></p>
+        <div class="row" style="margin-top:16px;">
+          <button class="btn-ghost" id="confirmNo" type="button">Cancel</button>
+          <button class="btn-danger" id="confirmYes" type="button">Delete</button>
+        </div>
+      </div>
+
       <div class="toast" id="toast" role="status"></div>
       <input type="file" id="fileInput" accept="image/*" capture="environment" hidden />
 
@@ -816,6 +800,13 @@
 <script>
 (function(){
 "use strict";
+
+/* R5b — install/offline shell: register the service worker only when the
+   page is served over http/https (never file://) and the browser supports it. */
+if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){ /* offline shell is best-effort */ });
+}
+
 var $ = function(id){ return document.getElementById(id); };
 
 /* =====================================================================
@@ -832,7 +823,6 @@ var BRAND = {
   stockPrefix: "CB",
   stockStart: 2843,
   currency: "$",
-  dayGoal: 12,
   colors: {
     orange: "#ff7a1a",
     amber:  "#ffb02e",
@@ -845,11 +835,14 @@ var BRAND = {
   }
 };
 
-/* Gemini model names live in ONE place too. */
+/* Gemini model names live in ONE place too. Mine dup #8: the free-tier
+   limits also live here — every limit string on the Settings page renders
+   from these numbers, never from a hard-coded copy. */
 var AI_MODELS = {
   lite:  "gemini-3.5-flash-lite",
   flash: "gemini-3.6-flash",
-  dailyFree: { lite: 500, flash: 20 }
+  dailyFree: { lite: 500, flash: 20 },
+  rpmFree: { lite: 15, flash: 5 }
 };
 
 /* ---------- apply the brand pack ---------- */
@@ -871,27 +864,68 @@ var AI_MODELS = {
   var yd = document.createElement("span");
   yd.textContent = BRAND.yardName + " · " + BRAND.address + " · " + BRAND.phone;
   $("yardDetails").appendChild(yd);
-  $("liteModelId").textContent = AI_MODELS.lite + " · ~500 calls/day free";
-  $("flashModelId").textContent = AI_MODELS.flash + " · ~20 calls/day free";
+  $("liteModelId").textContent = AI_MODELS.lite + " · ~" + AI_MODELS.dailyFree.lite + " calls/day free";
+  $("flashModelId").textContent = AI_MODELS.flash + " · ~" + AI_MODELS.dailyFree.flash + " calls/day free";
+  /* Mine dup #8: the free-tier note renders from AI_MODELS too */
+  $("freeTierNote").innerHTML = "Free tier, checked December 2026: Flash-Lite about <b>" + AI_MODELS.rpmFree.lite + " requests/min, " + AI_MODELS.dailyFree.lite + "/day</b>; Flash about <b>" + AI_MODELS.rpmFree.flash + " requests/min, " + AI_MODELS.dailyFree.flash + "/day</b>. Cost on the free tier: <b>$0</b>. Google no longer guarantees these numbers and they vary per project — limits are per Google Cloud project, not per key, and daily counts reset at <b>midnight Pacific</b>. Check your own AI Studio rate-limit page.";
 })();
 
 /* ---------- field vocabulary (fill WITHOUT vision) ---------- */
 var FIELD_ORDER = ["part","vehicle","fitment","condition","location","price"];
 var FIELD_NAMES = {part:"Part", vehicle:"Vehicle", fitment:"Fitment", condition:"Condition", location:"Location", price:"Price"};
-var PART_OPTIONS = ["Alternator","Headlight","Starter motor","Radiator","Gearbox","Door","Mirror","Wheel — alloy"];
-var VEHICLE_MODELS = ["VT Commodore","VX Commodore","VY Commodore","VZ Commodore","VE Commodore","VF Commodore"];
+/* R5a (F-03 / Decision 6): vocabulary expanded from the 8-part / 6-model stubs.
+   Source: the yard's own Deluxe site file (commodore-bitz.html — 18 parts pages,
+   112 guides) for 72 families; the rest from the game-plan target list and the
+   common wreckers shelf. 131 part families. Matcher logic untouched — entries
+   are matched whole-word, longest phrase wins; anything unmatched stays "unheard". */
+var PART_OPTIONS = ["Air conditioning compressor","Air filter","Air suspension compressor","Airbag",
+  "Alternator","Axle","Ball joint","Battery","Bonnet","Boot lid","Brake booster","Brake caliper",
+  "Brake disc","Brake hose","Brake master cylinder","Brake pad","Brake rotor","Bumper","Bumper bar",
+  "Camshaft","Carpet","Catalytic converter","CD player","Centre console","Clutch","Clutch kit",
+  "Coil pack","Coil spring","Condenser","Control arm","Coolant reservoir","Crank angle sensor",
+  "Crankshaft position sensor","CV joint","Dash pad","Dashboard","Diff","Differential","Door",
+  "Door card","Door glass","Door handle","Door lock","Door mirror","Driveshaft","ECU","Engine",
+  "Engine loom","Engine mount","Exhaust","Exhaust manifold","Exhaust pipe","Fan belt",
+  "Fan belt idler","Fender","Flywheel","Fog light","Fuel injector","Fuel pump","Fuel tank","Fuse box",
+  "Gear stick","Gearbox","Glovebox","Grille","Guard","Handbrake","Head unit","Headlight",
+  "Heater core","Hood","Horn","Ignition coil","Ignition switch","Indicator","Instrument cluster",
+  "Intake manifold","Interior trim","Key","LSD diff","Mirror","Muffler","Oil pump","Pedal box",
+  "Piston","Power steering pump","Power steering rack","Quarter glass","Radiator","Radiator fan",
+  "Radiator hose","Rear vision mirror","Roof rack","Seat","Seat belt","Shock absorber","Sill panel",
+  "Spark plug","Speedometer","Spoiler","Starter motor","Steering column","Steering rack",
+  "Steering wheel","Strut","Sunroof","Suspension strut","Sway bar","Tail light","Tailgate",
+  "Tailshaft","Thermo fan","Throttle body","Timing cover","Tow bar","Transmission","Turbocharger",
+  "Tyre","Ute tub","Valve cover","Washer bottle","Water pump","Wheel","Wheel — alloy",
+  "Wheel bearing","Window motor","Window regulator","Windscreen","Wiper blade","Wiper motor",
+  "Wiring loom"];
+/* R5a (F-03 / Decision 6): all Commodore generations VB–ZB (16) plus the
+   recognisable variants HSV, Calais, Caprice, Statesman (4) — 20 entries.
+   Variants are listed AFTER the base models on purpose: the matcher takes the
+   last model code it finds, so a spoken variant word ("ve calais") wins over
+   the bare model code, while a bare code ("ve") still lands on its Commodore. */
+var VEHICLE_MODELS = ["VB Commodore","VC Commodore","VH Commodore","VK Commodore",
+  "VL Commodore","VN Commodore","VP Commodore","VR Commodore","VS Commodore",
+  "VT Commodore","VX Commodore","VY Commodore","VZ Commodore","VE Commodore",
+  "VF Commodore","ZB Commodore","HSV Commodore","Calais","Caprice","Statesman"];
 var VEHICLE_REFINEMENTS = ["V6","V8","Sedan","Wagon","Ute"];
 var FITMENT_OPTIONS = ["Left","Right","Front","Rear","Pair","N/A"];
 var CONDITION_OPTIONS = ["Good","Fair","Damaged","For parts only"];
-var PRICE_OPTIONS = ["$25","$60","$90","$150","$220","$350","No price yet"];
+/* Mine dup #5: "No price yet" is a named constant — one source, shared with
+   the options array below, the voice matcher, and the price-type guard. */
+var NO_PRICE_YET = "No price yet";
+var PRICE_OPTIONS = ["$25","$60","$90","$150","$220","$350",NO_PRICE_YET];
 var FILLER = ["um","uh","uhh","er","okay","ok","so","this","is","a","an","the","it","its","it's","off","of","from","in","on","at","and","then","just","like","yeah","right","well","we","got","get","came","come","put","one","that","there","here","for","to","with","as","by","be","was","are","i","you","he","she","they","them","him","her","my","your","our","me","bucks","dollar","dollars","mate","look","see","now","bit","bits"];
 var QUEUE_CAP = 500;
 
 /* ---------- tiny localStorage helpers ---------- */
+/* F-07/F-08 + wiring 7.3: if localStorage is unwritable, settings fall back
+   to memory and the user is warned — the stock counter is seeded from IDB. */
+var lsWritable = true;
+try{ localStorage.setItem("bitzscan.__probe", "1"); localStorage.removeItem("bitzscan.__probe"); }catch(e){ lsWritable = false; }
 function lsGet(k, dflt){ try{ var v = localStorage.getItem(k); return v===null ? dflt : JSON.parse(v); }catch(e){ return dflt; } }
-function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ lsWritable = false; } }
 function lsGetRaw(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-function lsSetRaw(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function lsSetRaw(k, v){ try{ localStorage.setItem(k, v); }catch(e){ lsWritable = false; } }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
 function uuid(){
   if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -966,6 +1000,19 @@ function allLocationNames(){
   locations.forEach(function(g){ g.spots.forEach(function(s){ out.push(s); }); });
   return out;
 }
+/* wiring 5.7: duplicate-name check across the whole yard map, case-insensitive.
+   exceptGroup/exceptSpot lets a rename ignore the name being renamed.
+   Returns the existing name that clashes, or null. */
+function locationNameTaken(name, exceptGroup, exceptSpot){
+  var want = name.toLowerCase();
+  for(var gi=0; gi<locations.length; gi++){
+    if(locations[gi].group.toLowerCase() === want && gi !== exceptGroup) return locations[gi].group;
+    for(var si=0; si<locations[gi].spots.length; si++){
+      if(locations[gi].spots[si].toLowerCase() === want && !(gi === exceptGroup && si === exceptSpot)) return locations[gi].spots[si];
+    }
+  }
+  return null;
+}
 function recentLocations(){
   var rec = lsGet("bitzscan.recentLocations", []);
   var valid = allLocationNames();
@@ -985,17 +1032,19 @@ var state = {
   holding:false,
   holdStartedAt:0,
   heardSpeech:false,
-  kept:0, ditched:0,
+  kept:0, ditched:0, unheardCount:0, /* F-04: unheard words have their own count */
   transcriptWords:[], /* {word, kind:'kept'|'unheard'} */
   unheard:[],
   sunlight:false,
   online: navigator.onLine !== false,
   queueCount:0,
   todayCount:0,
-  aiSession:false,
   lastEntryId:null,
-  useSpare:false,
-  blurry:false
+  entryActive:false, /* true while an entry is being built across holds — cleared only by Accept / Next part */
+  aiOn:true, /* quick AI switch on the main screen — off disables every AI button and blocks every AI call */
+  blurry:false,
+  idbBlocked:false, /* wiring 7.2: true when IndexedDB is unavailable — saves never claimed */
+  persistRequested:false /* Standards 5.7: navigator.storage.persist() asked once, on first save */
 };
 
 /* ---------- toast ---------- */
@@ -1044,8 +1093,10 @@ function renderProgress(){
   }
   var complete = isComplete();
   $("panel").classList.toggle("ready", complete);
-  if(complete) setStatus("ready", "READY — LET GO TO SAVE");
+  if(complete) setStatus("ready", "READY — TAP ACCEPT TO SAVE");
   else if(state.holding) setStatus("listening", "LISTENING");
+  else if(state.entryActive) setStatus("", "REVIEW — NOT SAVED");
+  updateAcceptBtn();
 }
 function setField(key, value, st, pulse){
   if(!value){ delete fields[key]; }
@@ -1057,12 +1108,17 @@ function setField(key, value, st, pulse){
   }
   if(key === "location" && value && st !== "suggested") noteLocationUsed(value);
 }
-function isComplete(){
-  /* complete = all six fields green. "No price yet" is a filled price
-     value, so five green + price set to "No price yet" lands here too. */
+function isCompleteFor(fieldsMap){
+  /* Mine dup #4: ONE complete rule — all six fields present, filled state.
+     The live panel (via isComplete), buildEntry, and every saved-entry edit
+     all go through here. NO_PRICE_YET is a filled price value, so five
+     green + price set to NO_PRICE_YET lands here too. */
   return FIELD_ORDER.every(function(k){
-    return !!(fields[k] && fields[k].value && fields[k].state === "filled");
+    return !!(fieldsMap[k] && fieldsMap[k].value && fieldsMap[k].state === "filled");
   });
+}
+function isComplete(){
+  return isCompleteFor(fields);
 }
 function missingFields(){
   return FIELD_ORDER.filter(function(k){ return !(fields[k] && fields[k].value && fields[k].state === "filled"); });
@@ -1075,8 +1131,8 @@ function setStatus(mode, text){
 function setHoldUI(on){
   $("holdBtn").classList.toggle("holding", on);
   $("holdTitle").textContent = on ? "LISTENING…" : "HOLD TO TALK";
-  $("holdSub").textContent = on ? "Mic's live · frame locks itself · release to save" : "Hold — talk the part in · release — it saves";
-  $("holdBtn").setAttribute("aria-label", on ? "Listening — release to save" : "Hold to talk — release to save");
+  $("holdSub").textContent = on ? "Mic live · release stops — words stay for review" : "Hold to talk · release to review — nothing saves yet";
+  $("holdBtn").setAttribute("aria-label", on ? "Listening — release to stop, nothing saves" : "Hold to talk — release to review, nothing saves");
 }
 
 /* =====================================================================
@@ -1102,8 +1158,9 @@ function normalizeNumbers(text){
   return out.join(" ");
 }
 function parseSpokenPrice(text){
-  /* prefer a number tied to dollars/bucks or a $ sign; then any number
-     >= 10; then the last number. Guards against "V6" / "this one". */
+  /* F-06: prefer a number tied to dollars/bucks or a $ sign; then any number
+     >= 10. A bare number < 10 is NEVER a price (guards "V6" / "bay 3" /
+     "this one") and there is no last-number fallback. */
   var m = text.match(/\$\s*(\d{1,5})/);
   if(m) return "$" + parseInt(m[1],10);
   m = text.match(/(\d{1,5})\s*(?:dollars|bucks)/);
@@ -1111,13 +1168,16 @@ function parseSpokenPrice(text){
   var nums = text.match(/\d{1,5}/g);
   if(!nums) return null;
   for(var i=nums.length-1;i>=0;i--){ if(parseInt(nums[i],10) >= 10) return "$" + parseInt(nums[i],10); }
-  return "$" + parseInt(nums[nums.length-1],10);
+  return null;
 }
 function findPhrase(text, phrases){
-  /* phrases: [{say:'bay 3', value:'Bay 3'}] — longest say wins */
+  /* F-05: whole-word/token match, not substring — a phrase only counts when
+     it appears as whole words in the padded text, so "door" never matches
+     inside "indoor" and "bay" never matches inside "bay 3" fragments.
+     phrases: [{say:'bay 3', value:'Bay 3'}] — longest say wins */
   var best = null;
   phrases.forEach(function(p){
-    var idx = text.indexOf(p.say);
+    var idx = text.indexOf(" " + p.say + " ");
     if(idx >= 0 && (!best || p.say.length > best.say.length)) best = p;
   });
   return best;
@@ -1132,7 +1192,7 @@ function matchTranscript(rawText, paint){
     return { say: n.toLowerCase().replace(/—/g," ").replace(/\s+/g," ").trim(), value: n };
   }).sort(function(a,b){ return b.say.length - a.say.length; });
   var loc = findPhrase(consumed, locPhrases);
-  if(loc){ setField("location", loc.value, "filled", true); consumed = consumed.replace(loc.say, " "); }
+  if(loc){ setField("location", loc.value, "filled", true); consumed = consumed.replace(" " + loc.say + " ", " "); }
 
   /* vehicle: model code + optional refinements */
   var veh = null;
@@ -1160,16 +1220,19 @@ function matchTranscript(rawText, paint){
     .concat([{say:"passenger side", value:"Left"},{say:"driver side", value:"Right"},{say:"a pair", value:"Pair"}]));
   if(fit) setField("fitment", fit.value, "filled", true);
 
-  /* condition */
+  /* condition — F-06 negation first: "not working" / "not good" /
+     "isn't working" (cleaned to "isn t working") must NOT set Good, so
+     negated condition words are stripped before the keywords are read */
+  var condText = consumed.replace(/\b(?:not|isn t|no)\s+(working|good|tested|fair)\b/g, " ");
   var cond = null;
-  if(/for parts/.test(consumed)) cond = "For parts only";
-  else if(/damaged|cracked|broken|smashed/.test(consumed)) cond = "Damaged";
-  else if(/\bfair\b|worn|average/.test(consumed)) cond = "Fair";
-  else if(/\bgood\b|tested|working/.test(consumed)) cond = "Good";
+  if(/for parts/.test(condText)) cond = "For parts only";
+  else if(/damaged|cracked|broken|smashed/.test(condText)) cond = "Damaged";
+  else if(/\bfair\b|worn|average/.test(condText)) cond = "Fair";
+  else if(/\bgood\b|tested|working/.test(condText)) cond = "Good";
   if(cond) setField("condition", cond, "filled", true);
 
   /* price */
-  if(/no price/.test(consumed)) setField("price", "No price yet", "filled", true);
+  if(/no price/.test(consumed)) setField("price", NO_PRICE_YET, "filled", true);
   else {
     var priceText = consumed
       .replace(/\b(vt|vx|vy|vz|ve|vf)\b/g, " ")
@@ -1195,9 +1258,11 @@ function paintWords(rawText){
     span.textContent = tok;
     var isVocab = false;
     if(clean){
-      var vocabText = (PART_OPTIONS.join(" ") + " " + VEHICLE_MODELS.join(" ") + " " + VEHICLE_REFINEMENTS.join(" ") + " " +
-        FITMENT_OPTIONS.join(" ") + " " + CONDITION_OPTIONS.join(" ") + " " + allLocationNames().join(" ") + " commodore hundred").toLowerCase();
-      if(vocabText.indexOf(clean) >= 0 || /^\$?\d+$/.test(clean) || Object.prototype.hasOwnProperty.call(NUM_WORDS, clean)) isVocab = true;
+      /* F-05: whole-token match, not substring — the spoken token must be a
+         whole vocabulary word, so "door" never counts inside "indoor" */
+      var vocabWords = (PART_OPTIONS.join(" ") + " " + VEHICLE_MODELS.join(" ") + " " + VEHICLE_REFINEMENTS.join(" ") + " " +
+        FITMENT_OPTIONS.join(" ") + " " + CONDITION_OPTIONS.join(" ") + " " + allLocationNames().join(" ") + " commodore hundred").toLowerCase().split(/\s+/);
+      if(vocabWords.indexOf(clean) >= 0 || /^\$?\d+$/.test(clean) || Object.prototype.hasOwnProperty.call(NUM_WORDS, clean)) isVocab = true;
     }
     if(!clean || FILLER.indexOf(clean) >= 0){
       span.className = "w ditch";
@@ -1208,14 +1273,17 @@ function paintWords(rawText){
       state.kept++;
       state.transcriptWords.push({word:tok, kind:"kept"});
     } else {
+      /* F-04/D-05: unheard words get their own count — Kept counts kept
+         words only, so the unheard branch never increments state.kept */
       span.className = "w unheard";
-      state.kept++;
+      state.unheardCount++;
       state.unheard.push(tok);
       state.transcriptWords.push({word:tok, kind:"unheard"});
     }
     wordsEl.appendChild(span);
   });
   $("keptCount").textContent = state.kept;
+  $("unheardCount").textContent = state.unheardCount;
   $("ditchedCount").textContent = state.ditched;
   wordsEl.scrollTop = wordsEl.scrollHeight;
 }
@@ -1237,8 +1305,8 @@ function clearInterim(){
   for(var i=0;i<old.length;i++) old[i].remove();
 }
 function resetTranscript(placeholderText){
-  state.kept = 0; state.ditched = 0; state.transcriptWords = []; state.unheard = [];
-  $("keptCount").textContent = "0"; $("ditchedCount").textContent = "0";
+  state.kept = 0; state.ditched = 0; state.unheardCount = 0; state.transcriptWords = []; state.unheard = [];
+  $("keptCount").textContent = "0"; $("unheardCount").textContent = "0"; $("ditchedCount").textContent = "0";
   $("words").innerHTML = "";
   var ph = document.createElement("span");
   ph.className = "placeholder"; ph.textContent = placeholderText;
@@ -1251,7 +1319,11 @@ function resetTranscript(placeholderText){
 var stream = null, camOK = false, micOK = false;
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 var recognition = null, recorder = null, audioChunks = [], audioMime = "";
-var frameTimer = null, frames = [], prevThumb = null;
+var frameTimer = null, frames = [], prevThumb = null, topFrames = []; /* Standards 4.3: top-3 encoded candidates — see scoreFrame */
+/* The capture being reviewed: sharpest frame (picked silently), spare frame
+   and voice from the holds so far. Held in memory ONLY — it reaches storage
+   when the operator taps Accept, and nowhere else. */
+var pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
 var wakeLock = null;
 var thumbCanvas = document.createElement("canvas"); thumbCanvas.width = 160; thumbCanvas.height = 90;
 var capCanvas = document.createElement("canvas"); capCanvas.width = 640; capCanvas.height = 360;
@@ -1262,7 +1334,22 @@ function requestWakeLock(){
     wakeLock = wl;
   }).catch(function(){});
 }
+/* Standards 1.8/1.9: the transcript label reflects the EFFECTIVE speech-to-text
+   state — recognition present AND online — not capability alone. */
+function updateSttLabel(){
+  if(!SR) $("tLabel").textContent = "Recording · no live speech-to-text on this phone";
+  else if(!state.online) $("tLabel").textContent = "Recording · speech-to-text needs signal — voice is saved, use Transcribe with AI later";
+  /* D-10: honest wording — unheard words are shown amber, not hidden */
+  else $("tLabel").textContent = "Live · yard words kept, the rest shown amber";
+}
 document.addEventListener("visibilitychange", function(){
+  /* Standards 1.11: lock / background mid-hold ends the hold cleanly and
+     saves what exists — the recorder never keeps running unseen */
+  if(document.visibilityState === "hidden" && state.holding){
+    endHold();
+    toast("Phone locked / app hidden — hold ended. Your words are still on screen — tap Accept to save the entry.");
+    return;
+  }
   if(document.visibilityState === "visible" && camOK) requestWakeLock();
 });
 
@@ -1283,13 +1370,19 @@ function startCamera(){
   }
   navigator.mediaDevices.getUserMedia({
     video: { facingMode:"environment", width:{ideal:1280}, height:{ideal:720} },
-    audio: true
+    audio: { channelCount: 1 } /* Standards 1.6: mono audio (verified iOS guidance) */
   }).then(function(s){
     stream = s; camOK = true; micOK = s.getAudioTracks().length > 0;
     video.srcObject = s;
     video.play().catch(function(){});
     onCamReady();
-  }).catch(function(){
+  }).catch(function(err){
+    /* F-01: a permission denial is NOT a mic failure — do not re-prompt with
+       a video-only retry; tell the yard how to re-enable it instead */
+    if(err && err.name === "NotAllowedError"){
+      camFail("Camera/mic permission was denied — allow it in the browser's site settings, then tap Retry camera.");
+      return;
+    }
     /* audio may be the blocker — retry video-only so the yard can still scan */
     navigator.mediaDevices.getUserMedia({
       video: { facingMode:"environment", width:{ideal:1280}, height:{ideal:720} },
@@ -1301,30 +1394,88 @@ function startCamera(){
       onCamReady();
       toast("Camera is on, but the mic was blocked — fields fill by tap and type, and holds won't record voice.");
     }).catch(function(){
-      camFail(null);
+      /* Wiring 2.4: camera failed — try audio-only. If the mic is allowed,
+         a hold still records voice + speech recognition with no photo. */
+      navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 }, video: false }).then(function(s){
+        stream = s; camOK = false; micOK = s.getAudioTracks().length > 0;
+        $("camera").classList.add("nocam");
+        $("fallbackText").textContent = "Camera unavailable — voice-only mode: hold the button and talk; on Accept the entry saves with your voice and no photo.";
+        $("focusTag").textContent = "VOICE ONLY — NO CAMERA";
+        toast("Camera unavailable — voice-only mode: hold to record your voice.");
+      }).catch(function(){
+        camFail(null);
+      });
     });
   });
 }
 function onCamReady(){
   $("camera").classList.remove("nocam");
-  var chip = $("liveChip");
-  chip.classList.remove("dead");
-  $("liveChipTxt").textContent = "LIVE CAMERA";
   $("focusTag").textContent = "POINT AT THE PART";
   requestWakeLock();
+  /* if a camera track dies mid-session, drop to the no-camera panel so the
+     aim strip never shows a dead feed as if it were live */
+  if(stream){
+    stream.getVideoTracks().forEach(function(t){
+      t.onended = function(){
+        camOK = false;
+        $("camera").classList.add("nocam");
+        $("fallbackText").textContent = "The camera stopped — tap Try camera again, or use a photo instead.";
+        $("focusTag").textContent = "CAMERA OFF";
+      };
+    });
+  }
 }
 function camFail(msg){
   camOK = false;
   $("camera").classList.add("nocam");
-  var chip = $("liveChip");
-  chip.classList.add("dead");
-  $("liveChipTxt").textContent = "CAMERA OFF";
   if(msg) $("fallbackText").textContent = msg;
   $("focusTag").textContent = "NO CAMERA";
 }
 function stopStream(){
   if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
   camOK = false;
+}
+
+/* Standards 1.6: REAL input-level indicator — AnalyserNode RMS on the live
+   mic stream, one bar. If it cannot start, the hold still works and the
+   mic-ring + LISTENING pill are the only feedback (no fake measurement). */
+var levelCtx = null, levelAnalyser = null, levelSource = null, levelRaf = 0;
+function startLevelMeter(){
+  stopLevelMeter();
+  if(!stream || !micOK) return;
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    levelCtx = new AC();
+    if(levelCtx.resume) levelCtx.resume().catch(function(){});
+    levelSource = levelCtx.createMediaStreamSource(stream);
+    levelAnalyser = levelCtx.createAnalyser();
+    levelAnalyser.fftSize = 256;
+    levelSource.connect(levelAnalyser);
+    $("levelMeter").hidden = false;
+    var buf = new Uint8Array(levelAnalyser.fftSize);
+    var tick = function(){
+      if(!levelAnalyser) return;
+      levelAnalyser.getByteTimeDomainData(buf);
+      var sum = 0;
+      for(var i=0;i<buf.length;i++){ var v = (buf[i] - 128) / 128; sum += v * v; }
+      var rms = Math.sqrt(sum / buf.length);
+      $("levelFill").style.width = Math.min(100, Math.round(rms * 400)) + "%";
+      levelRaf = requestAnimationFrame(tick);
+    };
+    levelRaf = requestAnimationFrame(tick);
+  }catch(e){ stopLevelMeter(); }
+}
+function stopLevelMeter(){
+  if(levelRaf) cancelAnimationFrame(levelRaf);
+  levelRaf = 0;
+  if(levelSource){ try{ levelSource.disconnect(); }catch(e){} levelSource = null; }
+  levelAnalyser = null;
+  if(levelCtx){ try{ levelCtx.close(); }catch(e){} levelCtx = null; }
+  var fill = $("levelFill");
+  if(fill) fill.style.width = "0%";
+  var meter = $("levelMeter");
+  if(meter) meter.hidden = true;
 }
 
 /* ---------- best-frame scoring on-device ---------- */
@@ -1365,22 +1516,31 @@ function scoreFrame(){
     still = Math.max(0.25, 1 - diff/60);
   }
   prevThumb = gray;
-  var cctx = capCanvas.getContext("2d");
-  cctx.drawImage(video, 0, 0, 640, 360);
-  frames.push({
-    t: Date.now() - state.holdStartedAt,
-    score: sharp * exposure * still,
-    sharp: sharp,
-    dataUrl: capCanvas.toDataURL("image/jpeg", 0.82)
-  });
+  var t = Date.now() - state.holdStartedAt;
+  var score = sharp * exposure * still;
+  frames.push({ t: t, score: score, sharp: sharp });
+  /* Standards 4.3: encode to a data URL ONLY when a frame becomes a new
+     best (or new spare) — never every frame. The buffer keeps light score
+     records; the top-3 candidates carry the encoded image. pickFrames
+     encodes nothing — it just picks from these. */
+  if(t >= 180 && (topFrames.length < 3 || score > topFrames[topFrames.length - 1].score)){
+    var cctx = capCanvas.getContext("2d");
+    cctx.drawImage(video, 0, 0, 640, 360);
+    topFrames.push({ t: t, score: score, sharp: sharp, dataUrl: capCanvas.toDataURL("image/jpeg", 0.82) });
+    topFrames.sort(function(a,b){ return b.score - a.score; });
+    topFrames = topFrames.slice(0, 3);
+  }
   /* rolling ~2.5s buffer */
   var cutoff = Date.now() - state.holdStartedAt - 2500;
   while(frames.length && frames[0].t < cutoff) frames.shift();
-  updateBestChip();
+  topFrames = topFrames.filter(function(f){ return f.t >= cutoff; });
+  /* silent by design: scoring never touches the screen — no chip, no
+     number, no thumbnail. The operator just gets the sharpest photo. */
 }
 function pickFrames(){
-  var usable = frames.filter(function(f){ return f.t >= 180 && f.t <= (Date.now() - state.holdStartedAt) - 150; });
-  if(!usable.length) usable = frames.slice();
+  var end = Date.now() - state.holdStartedAt;
+  var usable = topFrames.filter(function(f){ return f.t >= 180 && f.t <= end - 150; });
+  if(!usable.length) usable = topFrames.slice();
   if(!usable.length) return { keeper:null, spare:null, sharpPct:0 };
   var sorted = usable.slice().sort(function(a,b){ return b.score - a.score; });
   var keeper = sorted[0];
@@ -1392,29 +1552,14 @@ function pickFrames(){
   var sharpPct = Math.max(5, Math.min(99, Math.round(keeper.sharp / 12)));
   return { keeper:keeper, spare:spare, sharpPct:sharpPct };
 }
-function updateBestChip(){
-  if(!frames.length) return;
-  var p = pickFrames();
-  if(p.keeper){
-    $("sharpChip").textContent = "BEST FRAME · " + p.sharpPct + "% SHARP";
-    if(p.sharpPct >= 55){
-      $("camera").classList.add("locked");
-      $("focusFrame").classList.add("locked");
-      $("focusTag").textContent = "PART LOCKED · BEST FRAME";
-      $("sharpChip").classList.add("locked");
-    }
-    if(p.spare){
-      $("spareImg").src = p.spare.dataUrl;
-      $("spareBtn").classList.add("show");
-    }
-  }
-}
 function dataUrlToBlob(dataUrl){
   return fetch(dataUrl).then(function(r){ return r.blob(); });
 }
 
 /* =====================================================================
-   HOLD — press binds camera + mic; release saves. Always.
+   HOLD — press binds camera + mic; release STOPS and holds the capture
+   on screen for review. Release never saves and never advances: only the
+   Accept button saves the entry (see acceptEntry).
    ===================================================================== */
 function anyOverlayOpen(){
   return document.querySelector(".sheet.open") || document.querySelector(".page.open");
@@ -1426,23 +1571,27 @@ function startHold(e){
   state.holding = true;
   state.holdStartedAt = Date.now();
   state.heardSpeech = false;
-  state.useSpare = false;
-  state.blurry = false;
-  frames = []; prevThumb = null;
+  frames = []; prevThumb = null; topFrames = [];
   audioChunks = [];
-  FIELD_ORDER.forEach(function(k){ delete fields[k]; renderField(k); });
-  resetTranscript(SR ? "Listening…" : "Voice recorded — tap Transcribe or type it");
-  $("tLabel").textContent = SR ? "Live · keeping yard words only" : "Recording · no live speech-to-text on this phone";
+  if(!state.entryActive){
+    /* First hold of a new entry. A clean panel just gets its transcript
+       armed — but work the operator already put in by tap (fields filled
+       before ever holding) is NEVER wiped by opening the mic: a hold only
+       ever adds to what's on screen. Later holds keep everything too. */
+    state.entryActive = true;
+    state.blurry = false;
+    pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
+    var hasWork = FIELD_ORDER.some(function(k){ return fields[k] && fields[k].value; }) ||
+      state.transcriptWords.some(function(w){ return w.kind === "kept"; });
+    if(!hasWork){
+      FIELD_ORDER.forEach(function(k){ delete fields[k]; renderField(k); });
+      resetTranscript(SR ? "Listening…" : "Voice recorded — kept with the entry when you tap Accept; or type the fields.");
+    }
+  }
+  updateSttLabel();
   setHoldUI(true);
   setStatus("listening", "LISTENING");
-  $("camera").classList.remove("locked");
-  $("focusFrame").classList.remove("locked");
-  $("focusTag").textContent = camOK ? "FINDING PART…" : "NO CAMERA — VOICE + TAP";
-  $("sharpChip").classList.remove("locked");
-  $("sharpChip").textContent = "BEST FRAME · —";
-  $("spareBtn").classList.remove("show","active");
-  $("spareLabel").textContent = "SPARE";
-  $("keeperView").style.display = "none";
+  $("focusTag").textContent = camOK ? "HOLDING — KEEP IT STEADY" : "NO CAMERA — VOICE + TAP";
   if(navigator.vibrate) navigator.vibrate(30);
   requestWakeLock();
 
@@ -1458,6 +1607,8 @@ function startHold(e){
       recorder.start(250);
     }catch(err){ recorder = null; }
   }
+  /* Standards 1.6: real mic level for the duration of the hold */
+  startLevelMeter();
 
   /* live speech-to-text where the browser supports it — display + match only */
   if(SR){
@@ -1478,7 +1629,15 @@ function startHold(e){
           }
         }
       };
-      recognition.onerror = function(){ /* recorder still has the audio */ };
+      /* Standards 1.8/1.9: recognition errors are surfaced, not swallowed —
+         toast + transcript label to the no-STT state. The audio recorder
+         still has the voice, so the entry is not lost. */
+      recognition.onerror = function(ev){
+        var code = (ev && ev.error) ? ev.error : "error";
+        if(code === "aborted") return;
+        toast("Speech-to-text stopped (" + code + ") — voice still recorded; use Transcribe with AI in Today's entries, or type it.");
+        $("tLabel").textContent = "Recording · speech-to-text stopped — voice is saved";
+      };
       recognition.start();
     }catch(err){ recognition = null; }
   }
@@ -1487,78 +1646,289 @@ function endHold(){
   if(!state.holding) return;
   state.holding = false;
   if(frameTimer){ clearInterval(frameTimer); frameTimer = null; }
-  if(recognition){ try{ recognition.onresult = null; recognition.stop(); }catch(e){} recognition = null; }
+  stopLevelMeter();
+  if(recognition){ try{ recognition.onresult = null; recognition.onerror = null; recognition.stop(); }catch(e){} recognition = null; }
   clearInterim();
   var audioPromise = new Promise(function(res){
     if(recorder && recorder.state !== "inactive"){
       recorder.onstop = function(){
-        res(audioChunks.length ? new Blob(audioChunks, { type: audioMime || recorder.mimeType || "audio/webm" }) : null);
+        res(audioChunks.length ? new Blob(audioChunks, { type: audioMime || recorder.mimeType || "" }) : null);
       };
       try{ recorder.stop(); }catch(e){ res(null); }
     }else res(null);
   });
   setHoldUI(false);
+  $("focusTag").textContent = camOK ? "POINT AT THE PART" : "NO CAMERA";
   var heldMs = Date.now() - state.holdStartedAt;
-  if(heldMs >= 800 && !state.heardSpeech && SR){
-    toast("No voice heard — tap a field to re-say, or type it.");
-    $("tLabel").textContent = "No voice heard — tap a field to re-say";
-  }
+  var noVoice = heldMs >= 800 && !state.heardSpeech && SR;
+  if(noVoice) toast("No voice heard — tap a field to re-say, or type it.");
+  /* The sharpest frame of this hold is picked silently and held in memory
+     as the entry's photo. NOTHING is written to storage here: the photo,
+     the voice and every word stay on screen for review, the operator can
+     hold again to add or correct, tap a field to fix it — and only the
+     Accept button saves the entry and moves the flow forward. */
   var picked = pickFrames();
-  var keeperUrl = picked.keeper ? picked.keeper.dataUrl : null;
-  var spareUrl = picked.spare ? picked.spare.dataUrl : null;
-  if(state.useSpare && spareUrl){ var tmp = keeperUrl; keeperUrl = spareUrl; spareUrl = tmp; }
-  state.blurry = !!(picked.keeper && picked.sharpPct < 35);
   if(picked.keeper){
-    $("sharpChip").textContent = "BEST FRAME · " + picked.sharpPct + "% SHARP";
-    var fl = $("flash"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+    pendingCapture.keeperUrl = picked.keeper.dataUrl;
+    if(picked.spare) pendingCapture.spareUrl = picked.spare.dataUrl;
+    pendingCapture.sharpPct = picked.sharpPct;
+    state.blurry = picked.sharpPct < 35;
   }
   audioPromise.then(function(audioBlob){
-    saveEntry(keeperUrl, spareUrl, audioBlob, picked.sharpPct);
+    if(audioBlob) pendingCapture.audioBlob = audioBlob;
+    updateAcceptBtn();
+    if(state.entryActive){
+      setStatus("", "REVIEW — NOT SAVED");
+      $("tLabel").textContent = noVoice
+        ? "No voice heard — tap a field to re-say, or hold again"
+        : "Paused — hold again to add or fix words, tap a field to correct it, Accept saves the entry";
+    }
   });
 }
 
-/* ---------- stock numbers: minted on-device, gaps are fine ---------- */
-function mintStockNo(){
-  var next = lsGet("bitzscan.stockNext", BRAND.stockStart);
-  lsSet("bitzscan.stockNext", next + 1);
-  return BRAND.stockPrefix + "-" + next;
+/* ---------- ACCEPT — the one explicit save-and-advance control ---------- */
+function updateAcceptBtn(){
+  var has = !!(pendingCapture.keeperUrl || pendingCapture.audioBlob ||
+    FIELD_ORDER.some(function(k){ return fields[k] && fields[k].value; }) ||
+    state.transcriptWords.some(function(w){ return w.kind === "kept"; }));
+  var btn = $("acceptBtn");
+  if(btn) btn.disabled = !has;
+}
+function acceptEntry(){
+  var pc = pendingCapture;
+  var data = liveSaveData();
+  var has = !!(pc.keeperUrl || pc.audioBlob ||
+    data.transcript.some(function(w){ return w.kind === "kept"; }) ||
+    FIELD_ORDER.some(function(k){ return data.snapshot[k] && data.snapshot[k].value; }));
+  if(!has) return;
+  pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
+  state.entryActive = false;
+  /* The panel clears for the next entry now: the saved sheet (or the NOT
+     SAVED retry sheet, which keeps the data in pendingSave) carries this
+     entry's summary from here. */
+  FIELD_ORDER.forEach(function(k){ delete fields[k]; renderField(k); });
+  resetTranscript("Hold the big button and talk the part in…");
+  setStatus("", "IDLE");
+  updateAcceptBtn();
+  saveEntry(pc.keeperUrl, pc.spareUrl, pc.audioBlob, pc.sharpPct, null, data);
 }
 
-/* ---------- save: instant, offline-first, same tick ---------- */
-function saveEntry(keeperUrl, spareUrl, audioBlob, sharpPct){
-  var stockNo = mintStockNo();
-  var complete = isComplete();
+/* ---------- stock numbers: peek first, commit ONLY after a write succeeds (F-07/F-08) ----------
+   mintStockNo() is gone on purpose: the old version incremented localStorage
+   before any write, so a failed save still burned a number. */
+var stockNextMem = null; /* wiring 7.3: in-memory counter when localStorage is unwritable */
+function stockNextRaw(){
+  if(!lsWritable) return stockNextMem !== null ? stockNextMem : BRAND.stockStart;
+  return lsGet("bitzscan.stockNext", BRAND.stockStart);
+}
+function peekStockNo(){ return BRAND.stockPrefix + "-" + stockNextRaw(); }
+function peekStockNum(){ return stockNextRaw(); }
+function commitStockNo(num){
+  /* F-07: advance the counter only after the first entry write resolved */
+  if(lsWritable) lsSet("bitzscan.stockNext", num + 1);
+  else stockNextMem = num + 1;
+}
+function parseStockNum(stockNo){
+  if(!stockNo) return 0;
+  var n = parseInt(String(stockNo).replace(/^\D+/, ""), 10);
+  return isNaN(n) ? 0 : n;
+}
+function reconcileStockNext(){
+  /* F-07/F-08 + wiring 7.4: stockNext = max(stockNext, max stored stock number + 1) */
+  return idbAll("entries").then(function(all){
+    var max = 0;
+    all.forEach(function(e){ max = Math.max(max, parseStockNum(e.stockNo)); });
+    var next = Math.max(stockNextRaw(), max + 1);
+    if(lsWritable) lsSet("bitzscan.stockNext", next);
+    else stockNextMem = next;
+    return next;
+  }).catch(function(){ return stockNextRaw(); });
+}
+
+/* ---------- save: atomic, guarded, and honest about failure (F-24) ---------- */
+var pendingSave = null; /* F-24: entry data kept in memory when a save fails, for Retry */
+
+function liveSaveData(){
   var snapshot = {};
   FIELD_ORDER.forEach(function(k){ if(fields[k]) snapshot[k] = { value: fields[k].value, state: fields[k].state }; });
-  var entry = {
-    id: uuid(),
-    stockNo: stockNo,
-    createdAt: Date.now(),
-    fields: snapshot,
-    status: complete ? "complete" : "draft",
+  return {
+    snapshot: snapshot,
     transcript: state.transcriptWords.slice(),
     unheard: state.unheard.slice(),
-    sharpPct: sharpPct || 0,
-    blurry: state.blurry,
+    sharpPct: 0,
+    blurry: state.blurry
+  };
+}
+function buildEntry(stockNo, data, provisionalId){
+  var complete = isCompleteFor(data.snapshot);
+  return {
+    id: provisionalId || uuid(),
+    stockNo: stockNo,
+    createdAt: Date.now(),
+    fields: data.snapshot,
+    status: complete ? "complete" : "draft",
+    transcript: data.transcript,
+    unheard: data.unheard,
+    sharpPct: data.sharpPct || 0,
+    blurry: data.blurry,
     exported: false,
     aiNote: ""
   };
+}
+function persistEntry(entry){
+  /* Standards 5.7: ask once, on first save, for persistent storage so the
+     browser is less likely to evict scans under storage pressure */
+  if(!state.persistRequested){
+    state.persistRequested = true;
+    if(navigator.storage && navigator.storage.persist){
+      navigator.storage.persist().catch(function(){});
+    }
+  }
+  /* standards 5.3: the entry is COMPLETE (blobs attached) before this first
+     put — one entry put + one queue put, no bare entry followed by re-puts */
+  return idbPut("entries", entry).then(function(){
+    /* Standards 5.10: the entry id IS the idempotency key — no sync endpoint
+       in v1, but the key exists in queue rows + export for the future proxy */
+    return idbPut("queue", { id: entry.id, entryId: entry.id, idempotencyKey: entry.id, kind: "awaiting-export", createdAt: entry.createdAt });
+  });
+}
+function pruneExportedBlobs(all){
+  /* F-16: at the cap, strip blobs off the oldest EXPORTED entries first to
+     free device space (the entries themselves stay as desk records) */
   var jobs = [];
-  jobs.push(idbPut("entries", entry));
-  jobs.push(idbPut("queue", { id: entry.id, entryId: entry.id, kind: "awaiting-export", createdAt: entry.createdAt }));
-  if(keeperUrl) jobs.push(dataUrlToBlob(keeperUrl).then(function(b){ entry.photoBlob = b; return idbPut("entries", entry); }));
-  if(spareUrl) jobs.push(dataUrlToBlob(spareUrl).then(function(b){ entry.spareBlob = b; return idbPut("entries", entry); }));
-  if(audioBlob) jobs.push(Promise.resolve().then(function(){ entry.audioBlob = audioBlob; entry.audioMime = audioBlob.type; return idbPut("entries", entry); }));
-  Promise.all(jobs).catch(function(){ /* in-memory copy below still shows; storage errors surface via meter */ }).then(function(){
-    state.lastEntryId = entry.id;
-    state.todayCount++;
-    state.queueCount++;
-    renderCounts();
-    renderOfflineStrip();
-    showSavedSheet(entry);
-    refreshList();
-    setStatus(complete ? "ready" : "", complete ? "SAVED" : "DRAFT SAVED");
-    $("tLabel").textContent = "Saved — hold the button for the next part";
+  all.filter(function(e){ return e.exported && (e.photoBlob || e.spareBlob || e.audioBlob); })
+    .sort(function(a,b){ return a.createdAt - b.createdAt; })
+    .forEach(function(e){
+      e.photoBlob = null; e.spareBlob = null; e.audioBlob = null; e.audioMime = "";
+      jobs.push(idbPut("entries", e));
+    });
+  return Promise.all(jobs);
+}
+function saveEntry(keeperUrl, spareUrl, audioBlob, sharpPct, provisionalId, savedData){
+  var data = savedData || liveSaveData();
+  data.sharpPct = sharpPct || data.sharpPct || 0;
+  /* F-24 / wiring 7.2: IndexedDB blocked — never claim a save succeeded */
+  if(state.idbBlocked){
+    showNotSavedSheet({ keeperUrl: keeperUrl, spareUrl: spareUrl, audioBlob: audioBlob, sharpPct: sharpPct, provisionalId: provisionalId, data: data },
+      "Saving is blocked in this browser");
+    return;
+  }
+  /* F-23/F-22: empty-entry guard — no keeper photo, no audio, no kept word
+     and no field set by any means: discard, mint no number. A field filled
+     by tap/type counts — an operator who built the whole entry by hand and
+     tapped Accept gets a real save, never a silent discard. */
+  var keptWords = data.transcript.filter(function(w){ return w.kind === "kept"; }).length;
+  var hasField = FIELD_ORDER.some(function(k){ return data.snapshot[k] && data.snapshot[k].value; });
+  if(!keeperUrl && !audioBlob && keptWords < 1 && !hasField){
+    if(provisionalId) idbDel("entries", provisionalId).catch(function(){});
+    return;
+  }
+  idbAll("entries").then(function(all){
+    /* F-16: the cap is on the QUEUE (unexported entries) — exporting for the
+       desk frees it again. At the cap, prune exported blobs first, then block. */
+    var unexported = all.filter(function(e){ return !e.exported; }).length;
+    if(unexported >= QUEUE_CAP){
+      return pruneExportedBlobs(all).then(function(){
+        showNotSavedSheet({ keeperUrl: keeperUrl, spareUrl: spareUrl, audioBlob: audioBlob, sharpPct: sharpPct, provisionalId: provisionalId, data: data },
+          "Queue full — export for the desk first");
+        toast("Queue full — export for the desk first");
+      });
+    }
+    /* wiring 7.4: the minted number must not collide with an existing entry */
+    var max = 0;
+    all.forEach(function(e){ max = Math.max(max, parseStockNum(e.stockNo)); });
+    var num = Math.max(peekStockNum(), max + 1);
+    var stockNo = BRAND.stockPrefix + "-" + num;
+    var entry = buildEntry(stockNo, data, provisionalId);
+    /* standards 5.3: assemble the COMPLETE entry (blobs included) BEFORE the first put */
+    var blobJobs = [];
+    if(keeperUrl) blobJobs.push(dataUrlToBlob(keeperUrl).then(function(b){ entry.photoBlob = b; }));
+    if(spareUrl) blobJobs.push(dataUrlToBlob(spareUrl).then(function(b){ entry.spareBlob = b; }));
+    if(audioBlob) blobJobs.push(Promise.resolve().then(function(){ entry.audioBlob = audioBlob; entry.audioMime = audioBlob.type; }));
+    return Promise.all(blobJobs).then(function(){
+      return persistEntry(entry);
+    }).then(function(){
+      /* F-07: only now, after the write resolved, does the number advance */
+      commitStockNo(num);
+      pendingSave = null;
+      state.lastEntryId = entry.id;
+      state.todayCount++;
+      state.queueCount++;
+      renderCounts();
+      renderOfflineStrip();
+      showSavedSheet(entry);
+      refreshList();
+      var complete = entry.status === "complete";
+      setStatus(complete ? "ready" : "", complete ? "SAVED" : "DRAFT SAVED");
+      $("tLabel").textContent = "Saved — hold the button for the next part";
+    });
+  }).catch(function(){
+    /* F-24: ANY failure lands here — no saved sheet, no counters, no stock
+       number shown as saved. The data stays in memory for Retry. */
+    showNotSavedSheet({ keeperUrl: keeperUrl, spareUrl: spareUrl, audioBlob: audioBlob, sharpPct: sharpPct, provisionalId: provisionalId, data: data },
+      "Save failed");
+  });
+}
+/* F-24: the loud NOT SAVED state — keep this phone, tell the desk. The entry
+   data is held in pendingSave; Retry re-runs saveEntry with the same data. */
+function showNotSavedSheet(retryData, reason){
+  pendingSave = retryData || null;
+  var snap = (retryData && retryData.data && retryData.data.snapshot) || {};
+  $("savedTitle").textContent = "NOT SAVED — KEEP THIS PHONE, TELL THE DESK";
+  $("savedTick").classList.add("draft");
+  $("savedSummary").textContent = (snap.part ? snap.part.value : "Unnamed part") +
+    (snap.vehicle ? " — " + snap.vehicle.value : "");
+  var missEl = $("savedMissing");
+  missEl.hidden = false;
+  missEl.textContent = (reason ? reason + " — " : "") +
+    "Nothing was saved and no stock number was used. Your photo, voice and words are still on this phone — tap Retry save, or tell the desk.";
+  $("savedStock").textContent = "NO STOCK NUMBER — NOT SAVED";
+  $("savedPhotoRow").hidden = true;
+  $("retrySaveBtn").hidden = false;
+  $("viewListBtn").style.display = "none";
+  openSheet($("savedSheet"));
+}
+$("retrySaveBtn").addEventListener("click", function(){
+  if(!pendingSave) return;
+  var p = pendingSave;
+  pendingSave = null;
+  closeSheets();
+  if(p.file){ saveFileEntry(p.file, p.data); return; }
+  saveEntry(p.keeperUrl, p.spareUrl, p.audioBlob, p.sharpPct, p.provisionalId, p.data);
+});
+/* file-input fallback path (camera unavailable): same atomic rules as a hold —
+   peek, assemble complete, persist, commit only on success (F-07, F-24, 5.3) */
+function saveFileEntry(file, savedData){
+  var data = savedData || liveSaveData();
+  if(state.idbBlocked){
+    showNotSavedSheet({ file: file, data: data }, "Saving is blocked in this browser");
+    return;
+  }
+  idbAll("entries").then(function(all){
+    var unexported = all.filter(function(e){ return !e.exported; }).length;
+    if(unexported >= QUEUE_CAP){
+      return pruneExportedBlobs(all).then(function(){
+        showNotSavedSheet({ file: file, data: data }, "Queue full — export for the desk first");
+        toast("Queue full — export for the desk first");
+      });
+    }
+    var max = 0;
+    all.forEach(function(e){ max = Math.max(max, parseStockNum(e.stockNo)); });
+    var num = Math.max(peekStockNum(), max + 1);
+    var entry = buildEntry(BRAND.stockPrefix + "-" + num, data, null);
+    entry.photoBlob = file;
+    return persistEntry(entry).then(function(){
+      commitStockNo(num);
+      pendingSave = null;
+      state.lastEntryId = entry.id;
+      state.todayCount++; state.queueCount++;
+      renderCounts(); renderOfflineStrip();
+      showSavedSheet(entry);
+      refreshList();
+      toast("Photo saved as " + entry.stockNo + " — tap the fields to finish it.", true);
+    });
+  }).catch(function(){
+    showNotSavedSheet({ file: file, data: data }, "Photo save failed");
   });
 }
 function summaryText(f){
@@ -1567,6 +1937,10 @@ function summaryText(f){
   return bits.join(" · ") || "Unnamed part";
 }
 function showSavedSheet(entry){
+  /* F-24: this runs ONLY after the IndexedDB writes resolved — a saved sheet
+     is never shown for a failed save. Reset the NOT SAVED state first. */
+  $("retrySaveBtn").hidden = true;
+  $("viewListBtn").style.display = "";
   var complete = entry.status === "complete";
   var missing = FIELD_ORDER.filter(function(k){ return !(entry.fields[k] && entry.fields[k].value && entry.fields[k].state === "filled"); });
   $("savedTitle").textContent = complete ? "ENTRY SAVED" : "SAVED AS DRAFT";
@@ -1589,7 +1963,7 @@ function showSavedSheet(entry){
 
 /* ---------- counts, tally, offline strip ---------- */
 function renderCounts(){
-  $("entriesCount").textContent = state.todayCount + "/" + BRAND.dayGoal + " today";
+  $("entriesCount").textContent = state.todayCount + " today";
   $("lpSub").textContent = state.todayCount + (state.todayCount === 1 ? " part" : " parts");
 }
 function renderOfflineStrip(){
@@ -1597,17 +1971,13 @@ function renderOfflineStrip(){
   if(!state.online){
     strip.classList.remove("hidden","online");
     $("offlineText").textContent = "Offline · " + state.queueCount + " scans queued — saving as normal";
-  }else if(state.queueCount > 0){
-    strip.classList.remove("hidden");
-    strip.classList.add("online");
-    $("offlineText").textContent = "Back online · " + state.queueCount + " ready";
   }else{
     strip.classList.add("hidden");
     strip.classList.remove("online");
   }
 }
-window.addEventListener("online", function(){ state.online = true; renderOfflineStrip(); });
-window.addEventListener("offline", function(){ state.online = false; renderOfflineStrip(); });
+window.addEventListener("online", function(){ state.online = true; renderOfflineStrip(); updateSttLabel(); });
+window.addEventListener("offline", function(){ state.online = false; renderOfflineStrip(); updateSttLabel(); });
 
 /* ---------- sheets & pages ---------- */
 function openSheet(sh){
@@ -1618,9 +1988,43 @@ function openSheet(sh){
 function closeSheets(keepScrim){
   $("savedSheet").classList.remove("open");
   $("editSheet").classList.remove("open");
+  $("confirmSheet").classList.remove("open");
+  /* a dismissed confirm sheet (scrim tap) counts as "no" */
+  if(!keepScrim && confirmResolve){
+    var cr = confirmResolve; confirmResolve = null; cr(false);
+  }
   if(!keepScrim) $("scrim").classList.remove("on");
+  /* F-30: the list edit is closing (not just being swapped for another
+     sheet) — restore the live panel fields stashed by openEditSheetForEntry,
+     same sandbox pattern aiTranscribeEntry uses */
+  if(!keepScrim && panelStash){
+    FIELD_ORDER.forEach(function(k){
+      if(panelStash[k]) fields[k] = { value: panelStash[k].value, state: panelStash[k].state };
+      else delete fields[k];
+      renderField(k);
+    });
+    panelStash = null;
+  }
 }
 $("scrim").addEventListener("click", function(){ closeSheets(); });
+/* F-29 guard, in-page: askConfirm(message, actionLabel) -> Promise<boolean>.
+   Replaces the native confirm dialog, which sandboxed frames block silently. */
+var confirmResolve = null;
+function settleConfirm(ok){
+  var r = confirmResolve; confirmResolve = null;
+  closeSheets();
+  if(r) r(ok);
+}
+function askConfirm(msg, label){
+  return new Promise(function(resolve){
+    confirmResolve = resolve;
+    $("confirmMsg").textContent = msg;
+    $("confirmYes").textContent = label || "Delete";
+    openSheet($("confirmSheet"));
+  });
+}
+$("confirmYes").addEventListener("click", function(){ settleConfirm(true); });
+$("confirmNo").addEventListener("click", function(){ settleConfirm(false); });
 function openPage(page){
   closeSheets();
   document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("open"); });
@@ -1639,12 +2043,11 @@ $("nextPartBtn").addEventListener("click", function(){
   FIELD_ORDER.forEach(function(k){ delete fields[k]; renderField(k); });
   resetTranscript("Hold the big button and talk the part in…");
   setStatus("", "IDLE");
-  $("tLabel").textContent = "Live · keeping yard words only";
-  $("camera").classList.remove("locked");
-  $("focusFrame").classList.remove("locked");
+  updateSttLabel();
   $("focusTag").textContent = camOK ? "POINT AT THE PART" : "NO CAMERA";
-  $("sharpChip").textContent = "BEST FRAME · —";
-  $("spareBtn").classList.remove("show","active");
+  state.entryActive = false;
+  pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
+  updateAcceptBtn();
   window.scrollTo(0,0);
 });
 $("navYard").addEventListener("click", function(){ renderYard(); openPage($("yardPage")); });
@@ -1656,32 +2059,45 @@ $("swapPhotoBtn").addEventListener("click", function(){
   if(!state.lastEntryId) return;
   swapEntryPhoto(state.lastEntryId).then(function(){ closeSheets(); toast("Photo swapped — the other frame is now the keeper.", true); refreshList(); });
 });
-$("retakeBtn").addEventListener("click", function(){ closeSheets(); $("fileInput").click(); });
-$("filePhotoBtn").addEventListener("click", function(){ $("fileInput").click(); });
+/* F-21/D-01: retake replaces the photo on the just-saved entry — same stock
+   number, no new entry. The old photo is replaced, not kept as spare. */
+var retakeForLast = false;
+function retakeEntryPhoto(id, file){
+  return idbGet("entries", id).then(function(e){
+    if(!e) return saveFileEntry(file);
+    e.photoBlob = file;
+    return idbPut("entries", e).then(function(){
+      refreshList();
+      toast("Photo retaken on " + e.stockNo + " — same stock number.", true);
+    });
+  }).catch(function(){
+    toast("Retake didn't save — the old photo is still on the entry.");
+  });
+}
+$("retakeBtn").addEventListener("click", function(){ retakeForLast = true; closeSheets(); $("fileInput").click(); });
+$("filePhotoBtn").addEventListener("click", function(){ retakeForLast = false; $("fileInput").click(); });
 $("fileInput").addEventListener("change", function(){
   var file = this.files && this.files[0];
   this.value = "";
   if(!file) return;
-  /* file-input fallback: build a draft entry around the chosen photo */
-  FIELD_ORDER.forEach(function(k){ /* keep whatever is currently in the fields */ });
-  var entry = {
-    id: uuid(), stockNo: mintStockNo(), createdAt: Date.now(),
-    fields: {}, status: "draft", transcript: state.transcriptWords.slice(),
-    unheard: state.unheard.slice(), sharpPct: 0, blurry: false,
-    exported: false, aiNote: "", photoBlob: file
+  var isRetake = retakeForLast; retakeForLast = false;
+  /* F-21/D-01: retake on the just-saved entry replaces its photo; the
+     camera-fallback path (no entry yet) still creates a new entry */
+  if(isRetake && state.lastEntryId){ retakeEntryPhoto(state.lastEntryId, file); return; }
+  /* A chosen photo joins the entry being built — same rule as the mic:
+     nothing saves until the operator taps Accept. */
+  var reader = new FileReader();
+  reader.onload = function(){
+    pendingCapture.keeperUrl = String(reader.result);
+    pendingCapture.spareUrl = null;
+    pendingCapture.sharpPct = 0;
+    state.entryActive = true;
+    updateAcceptBtn();
+    setStatus("", "REVIEW — NOT SAVED");
+    toast("Photo loaded — fill the fields by tap or talk, then tap Accept to save the entry.", true);
   };
-  FIELD_ORDER.forEach(function(k){ if(fields[k]) entry.fields[k] = { value: fields[k].value, state: fields[k].state }; });
-  entry.status = isComplete() ? "complete" : "draft";
-  idbPut("entries", entry).then(function(){
-    return idbPut("queue", { id: entry.id, entryId: entry.id, kind: "awaiting-export", createdAt: entry.createdAt });
-  }).then(function(){
-    state.lastEntryId = entry.id;
-    state.todayCount++; state.queueCount++;
-    renderCounts(); renderOfflineStrip();
-    showSavedSheet(entry);
-    refreshList();
-    toast("Photo saved as " + entry.stockNo + " — tap the fields to finish it.", true);
-  });
+  reader.onerror = function(){ toast("That photo couldn't be read — try another one."); };
+  reader.readAsDataURL(file);
 });
 function swapEntryPhoto(id){
   return idbGet("entries", id).then(function(e){
@@ -1690,19 +2106,7 @@ function swapEntryPhoto(id){
     return idbPut("entries", e);
   });
 }
-/* spare button during a hold: the OTHER frame becomes the keeper on save */
-$("spareBtn").addEventListener("click", function(){
-  if(state.holding){
-    state.useSpare = !state.useSpare;
-    $("spareBtn").classList.toggle("active", state.useSpare);
-    $("spareLabel").textContent = state.useSpare ? "IN USE" : "SPARE";
-    var fl = $("flash"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
-  }else if(state.lastEntryId){
-    swapEntryPhoto(state.lastEntryId).then(function(){ toast("Photo swapped on the last entry.", true); refreshList(); });
-  }
-});
-
-/* ---------- hold button wiring ---------- */
+/* ---------- hold + accept button wiring ---------- */
 var holdBtn = $("holdBtn");
 holdBtn.addEventListener("pointerdown", function(e){
   try{ holdBtn.setPointerCapture(e.pointerId); }catch(err){}
@@ -1711,6 +2115,8 @@ holdBtn.addEventListener("pointerdown", function(e){
 holdBtn.addEventListener("pointerup", endHold);
 holdBtn.addEventListener("pointercancel", endHold);
 holdBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+/* Accept is the ONLY path from the review state into storage */
+$("acceptBtn").addEventListener("click", acceptEntry);
 
 /* ---------- sunlight ---------- */
 $("sunBtn").addEventListener("click", function(){
@@ -1719,19 +2125,35 @@ $("sunBtn").addEventListener("click", function(){
   this.setAttribute("aria-pressed", state.sunlight ? "true" : "false");
 });
 
-/* ---------- clock ---------- */
-function tickClock(){
-  var d = new Date(), h = d.getHours() % 12; if(h === 0) h = 12;
-  var m = d.getMinutes();
-  $("clock").textContent = h + ":" + (m < 10 ? "0" : "") + m;
+/* ---------- quick AI on/off — main screen, one tap, thumb-reachable ----------
+   Off means BOTH: the AI fill / Transcribe buttons on entries render
+   disabled, and geminiCall itself refuses — no AI call can happen while
+   the switch is off. The choice persists like the other settings. */
+state.aiOn = lsGet("bitzscan.aiOn", true) !== false;
+function renderAiToggle(){
+  var t = $("aiToggle");
+  t.classList.toggle("on", state.aiOn);
+  t.setAttribute("aria-checked", state.aiOn ? "true" : "false");
+  $("aiToggleState").textContent = state.aiOn ? "ON" : "OFF";
 }
-tickClock(); setInterval(tickClock, 20000);
+$("aiToggle").addEventListener("click", function(){
+  state.aiOn = !state.aiOn;
+  lsSet("bitzscan.aiOn", state.aiOn);
+  renderAiToggle();
+  refreshList(); /* re-render the entry rows so their AI buttons enable/disable now */
+  toast(state.aiOn
+    ? "AI is ON — the AI buttons on entries are live."
+    : "AI is OFF — the AI buttons are disabled and no AI call can be made.", state.aiOn);
+});
+renderAiToggle();
 
 /* =====================================================================
    FIELD-FIX SHEET — tap a field, pick / type / re-say. Keyboard last.
    ===================================================================== */
 var editingKey = null;
 var editingEntryId = null; /* when set, edits apply to a saved entry (from the list) */
+var editingTranscript = ""; /* transcript line shown in the fix sheet for this value */
+var panelStash = null; /* F-30: live panel fields stashed while a list entry is edited */
 function onFieldTap(key){
   if(fields[key] && fields[key].state === "suggested"){
     /* one tap confirms an AI suggestion */
@@ -1739,16 +2161,23 @@ function onFieldTap(key){
     toast(FIELD_NAMES[key] + " confirmed: " + fields[key].value, true);
     return;
   }
-  editingKey = key; editingEntryId = null;
+  editingKey = key; editingEntryId = null; editingTranscript = "";
   openEditSheet(key, fields[key] ? fields[key].value : null);
 }
 function openEditSheet(key, currentValue){
   $("editTitle").textContent = "Fix · " + FIELD_NAMES[key] + (currentValue ? " — now: " + currentValue : " — not set yet");
+  /* Standards 6c: the transcript line that produced the value — the saved
+     entry's line for a list edit, the live hold's words otherwise */
+  var heard = editingTranscript || state.transcriptWords.map(function(w){ return w.word; }).join(" ");
+  var hl = $("editHeard");
+  if(heard){ hl.hidden = false; hl.textContent = "Heard: “" + heard + "”"; }
+  else hl.hidden = true;
   $("editTypeInput").value = "";
   $("editTypeInput").placeholder = key === "price" ? "…or type it, e.g. 120" : "…or type it";
   var box = $("editOpts");
   box.innerHTML = "";
   var opts = [];
+  var locRest = []; /* Standards 6c: full location list, behind the toggle */
   if(key === "part") opts = PART_OPTIONS.slice();
   else if(key === "vehicle") opts = VEHICLE_MODELS.slice();
   else if(key === "fitment") opts = FITMENT_OPTIONS.slice();
@@ -1758,31 +2187,64 @@ function openEditSheet(key, currentValue){
     var rec = recentLocations();
     var last = lsGet("bitzscan.lastLocation", null);
     var seen = {};
-    if(last) { opts.push("Same as last part — " + last); seen[last] = 1; }
+    /* wiring 5.3: only offer "Same as last part" if the location still
+       exists in the live map — a deleted/renamed one is dropped, not offered */
+    if(last && allLocationNames().indexOf(last) >= 0) { opts.push("Same as last part — " + last); seen[last] = 1; }
     rec.forEach(function(r){ if(!seen[r]){ opts.push(r); seen[r] = 1; } });
-    allLocationNames().forEach(function(n){ if(!seen[n]){ opts.push(n); seen[n] = 1; } });
-    opts.push("+ New location");
+    /* Standards 6c: recents stay visible up top; the rest of the yard hides
+       behind the "All locations" toggle below */
+    locRest = allLocationNames().filter(function(n){ return !seen[n]; });
+  }
+  /* Standards 6c: recents sit under their own heading */
+  if(key === "location" && opts.length){
+    var rh = document.createElement("p");
+    rh.className = "opt-title"; rh.textContent = "Recent"; rh.style.margin = "0 0 8px";
+    box.appendChild(rh);
   }
   opts.forEach(function(opt){
     var b = document.createElement("button");
     b.type = "button"; b.textContent = opt;
     if(currentValue && opt === currentValue) b.classList.add("sel");
-    if(opt === "+ New location") b.classList.add("wide");
     b.addEventListener("click", function(){
-      if(key === "location" && opt === "+ New location"){
-        var inp = $("editTypeInput");
-        inp.placeholder = "Type the new location name";
-        inp.focus();
-        inp.dataset.newLocation = "1";
-        toast("Type the new location, then tap Set — it joins the yard map.");
-        return;
-      }
       var val = opt;
       if(key === "location" && opt.indexOf("Same as last part — ") === 0) val = opt.replace("Same as last part — ", "");
       applyFieldEdit(key, val);
     });
     box.appendChild(b);
   });
+  if(key === "location"){
+    /* Standards 6c: "All locations" toggle — collapsed by default */
+    if(locRest.length){
+      var tog = document.createElement("button");
+      tog.type = "button"; tog.classList.add("wide");
+      var expanded = [], showAll = false;
+      var setTog = function(){ tog.textContent = showAll ? "Hide all locations ▴" : "All locations (" + locRest.length + ") ▾"; };
+      setTog();
+      tog.addEventListener("click", function(){
+        showAll = !showAll; setTog();
+        expanded.forEach(function(b){ b.style.display = showAll ? "" : "none"; });
+      });
+      box.appendChild(tog);
+      locRest.forEach(function(n){
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = n; b.style.display = "none";
+        if(currentValue && n === currentValue) b.classList.add("sel");
+        b.addEventListener("click", function(){ applyFieldEdit(key, n); });
+        box.appendChild(b);
+        expanded.push(b);
+      });
+    }
+    var nb = document.createElement("button");
+    nb.type = "button"; nb.textContent = "+ New location"; nb.classList.add("wide");
+    nb.addEventListener("click", function(){
+      var inp = $("editTypeInput");
+      inp.placeholder = "Type the new location name";
+      inp.focus();
+      inp.dataset.newLocation = "1";
+      toast("Type the new location, then tap Set — it joins the yard map.");
+    });
+    box.appendChild(nb);
+  }
   if(key === "vehicle"){
     var refTitle = document.createElement("p");
     refTitle.className = "opt-title"; refTitle.textContent = "Refine — tap to add";
@@ -1803,7 +2265,10 @@ function openEditSheet(key, currentValue){
   openSheet($("editSheet"));
 }
 function currentEditValue(key){
-  if(editingEntryId) return null; /* handled by caller via entry */
+  /* F-25: when editing a saved entry from the list, openEditSheetForEntry
+     has already loaded that entry's fields into the live panel, so the
+     panel value IS the saved entry's value — return it, so vehicle
+     refine (V6/V8/Sedan/Wagon/Ute) works on saved entries too. */
   return fields[key] ? fields[key].value : null;
 }
 function applyFieldEdit(key, val){
@@ -1813,15 +2278,18 @@ function applyFieldEdit(key, val){
       if(!e) return;
       e.fields[key] = { value: val, state: "filled" };
       if(key === "location") noteLocationUsed(val);
-      e.status = FIELD_ORDER.every(function(k){ return e.fields[k] && e.fields[k].value && e.fields[k].state === "filled"; }) ? "complete" : "draft";
+      e.status = isCompleteFor(e.fields) ? "complete" : "draft";
       idbPut("entries", e).then(function(){ refreshList(); });
     });
   }else{
     if(key === "location"){
       var isNew = $("editTypeInput").dataset.newLocation === "1";
-      if(isNew && allLocationNames().indexOf(val) < 0){
+      if(isNew && !locationNameTaken(val)){
+        /* F-11: a new typed location lands in group 0, and the toast names
+           the group so the yard knows where it went */
         locations[0].spots.push(val);
         saveLocations();
+        toast("Added to " + locations[0].group + " — move it in Yard Map if needed.", true);
       }
       delete $("editTypeInput").dataset.newLocation;
     }
@@ -1833,7 +2301,7 @@ $("editTypeBtn").addEventListener("click", function(){
   if(!editingKey) return;
   var v = $("editTypeInput").value.trim();
   if(!v) return;
-  if(editingKey === "price" && v !== "No price yet" && v.charAt(0) !== BRAND.currency && /^\d+$/.test(v)) v = BRAND.currency + v;
+  if(editingKey === "price" && v !== NO_PRICE_YET && v.charAt(0) !== BRAND.currency && /^\d+$/.test(v)) v = BRAND.currency + v;
   applyFieldEdit(editingKey, v);
 });
 $("editSkip").addEventListener("click", function(){ closeSheets(); });
@@ -1876,7 +2344,7 @@ $("editResay").addEventListener("click", function(){
   }catch(e){ setStatus("", "IDLE"); }
 });
 function onFieldTapResume(key){
-  editingKey = key; editingEntryId = null;
+  editingKey = key; editingEntryId = null; editingTranscript = "";
   openEditSheet(key, fields[key] ? fields[key].value : null);
   setTimeout(function(){ $("editTypeInput").focus(); }, 350);
 }
@@ -1891,12 +2359,19 @@ function blobUrl(blob, id){
   urlCache[id] = URL.createObjectURL(blob);
   return urlCache[id];
 }
+function revokeUrlCache(){
+  /* F-28: object URLs are cached per row — revoke them when the list is
+     rebuilt so discarded rows don't leak blob URLs */
+  Object.keys(urlCache).forEach(function(k){ URL.revokeObjectURL(urlCache[k]); });
+  urlCache = {};
+}
 function isToday(ts){
   var a = new Date(ts), b = new Date();
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 function refreshList(){
   return idbAll("entries").then(function(all){
+    revokeUrlCache(); /* F-28: rows are rebuilt below — drop the old URLs first */
     all.sort(function(a,b){ return b.createdAt - a.createdAt; });
     var todays = all.filter(function(e){ return isToday(e.createdAt); });
     state.todayCount = todays.length;
@@ -1907,11 +2382,21 @@ function refreshList(){
     if(!todays.length){
       var empty = document.createElement("div");
       empty.className = "empty-note";
-      empty.textContent = "No parts scanned yet today. Point the camera at a part, hold the big button, talk it in, let go — it lands here.";
+      empty.textContent = "No parts scanned yet today. Point the camera at a part, hold the big button, talk it in, let go to review it, then tap Accept — it lands here.";
       wrap.appendChild(empty);
-      return;
+    }else{
+      todays.forEach(function(e, idx){ wrap.appendChild(entryRow(e, idx === 0)); });
     }
-    todays.forEach(function(e, idx){ wrap.appendChild(entryRow(e, idx === 0)); });
+    /* Wiring 8.10: unexported entries from earlier days exist in the queue
+       and the export but were invisible in the UI — show them below today */
+    var earlier = all.filter(function(e){ return !isToday(e.createdAt) && !e.exported; });
+    if(earlier.length){
+      var head = document.createElement("div");
+      head.className = "lp-section";
+      head.textContent = "Earlier — not yet exported (" + earlier.length + ")";
+      wrap.appendChild(head);
+      earlier.forEach(function(e){ wrap.appendChild(entryRow(e, false)); });
+    }
   }).catch(function(){ /* IndexedDB unavailable — list stays empty, saves still attempted */ });
 }
 function entryRow(e, fresh){
@@ -1933,6 +2418,12 @@ function entryRow(e, fresh){
     var tag = document.createElement("span"); tag.className = "draft-tag";
     tag.textContent = "DRAFT — " + missing.length + " TO FIX";
     r3.appendChild(tag);
+  }
+  /* F-10: exported entries stay visible in Today's entries, marked Exported */
+  if(e.exported){
+    var xt = document.createElement("span"); xt.className = "draft-tag";
+    xt.textContent = (complete ? " · " : "") + "EXPORTED";
+    r3.appendChild(xt);
   }
   if(e.blurry){
     var bt = document.createElement("span"); bt.className = "draft-tag";
@@ -1970,7 +2461,7 @@ function entryRow(e, fresh){
         idbGet("entries", e.id).then(function(en){
           if(!en) return;
           en.fields[k] = { value: f.value, state: "filled" };
-          en.status = FIELD_ORDER.every(function(kk){ return en.fields[kk] && en.fields[kk].value && en.fields[kk].state === "filled"; }) ? "complete" : "draft";
+          en.status = isCompleteFor(en.fields) ? "complete" : "draft";
           idbPut("entries", en).then(refreshList);
         });
       });
@@ -1982,23 +2473,62 @@ function entryRow(e, fresh){
     sw.addEventListener("click", function(){ swapEntryPhoto(e.id).then(refreshList); });
     acts.appendChild(sw);
   }
+  /* Wiring 3.4: local playback of the recorded voice — object URL via the
+     existing blobUrl helper. Costs nothing; makes the no-STT/no-key path real. */
+  if(e.audioBlob){
+    var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.textContent = "▶ Play voice";
+    var playingAudio = null;
+    playBtn.addEventListener("click", function(){
+      if(playingAudio){
+        playingAudio.pause(); playingAudio = null;
+        playBtn.textContent = "▶ Play voice";
+        return;
+      }
+      var url = blobUrl(e.audioBlob, e.id + "-audio");
+      if(!url){ toast("Voice note isn't available to play."); return; }
+      playingAudio = new Audio(url);
+      playingAudio.onended = function(){ playingAudio = null; playBtn.textContent = "▶ Play voice"; };
+      playingAudio.onerror = function(){ playingAudio = null; playBtn.textContent = "▶ Play voice"; toast("That voice note wouldn't play on this phone."); };
+      playBtn.textContent = "■ Stop voice";
+      playingAudio.play().catch(function(){ playingAudio = null; playBtn.textContent = "▶ Play voice"; toast("That voice note wouldn't play on this phone."); });
+    });
+    acts.appendChild(playBtn);
+  }
   var aiBtn = document.createElement("button"); aiBtn.type = "button"; aiBtn.className = "ai"; aiBtn.textContent = "AI fill";
+  aiBtn.disabled = !state.aiOn;
+  if(!state.aiOn) aiBtn.title = "AI is off — flip the AI switch on the main screen";
   aiBtn.addEventListener("click", function(){ aiFillEntry(e.id, aiBtn); });
   acts.appendChild(aiBtn);
   if(e.audioBlob){
     var trBtn = document.createElement("button"); trBtn.type = "button"; trBtn.className = "ai"; trBtn.textContent = "Transcribe with AI";
+    trBtn.disabled = !state.aiOn;
+    if(!state.aiOn) trBtn.title = "AI is off — flip the AI switch on the main screen";
     trBtn.addEventListener("click", function(){ aiTranscribeEntry(e.id, trBtn); });
     acts.appendChild(trBtn);
   }
   var del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Delete";
   del.addEventListener("click", function(){
-    idbDel("entries", e.id).then(function(){ return idbDel("queue", e.id); }).then(refreshList);
+    /* F-29: confirm before delete — no undo system, the confirm is the guard.
+       In-page sheet (askConfirm), not the native dialog: native dialogs are
+       blocked in sandboxed frames, which would silently kill this delete. */
+    askConfirm("Delete this entry (" + e.stockNo + ")? This can't be undone.", "Delete entry").then(function(ok){
+      if(!ok) return;
+      idbDel("entries", e.id).then(function(){ return idbDel("queue", e.id); }).then(refreshList);
+    });
   });
   acts.appendChild(del);
   div.appendChild(acts);
   return div;
 }
 function openEditSheetForEntry(key, entry){
+  /* F-30: stash the live panel fields before loading the entry's fields in —
+     closeSheets restores them when the list edit closes */
+  panelStash = {};
+  FIELD_ORDER.forEach(function(k){
+    if(fields[k]) panelStash[k] = { value: fields[k].value, state: fields[k].state };
+  });
+  /* Standards 6c: the fix sheet shows the transcript line that produced the value */
+  editingTranscript = (entry.transcript || []).map(function(w){ return w.word; }).join(" ");
   /* load the entry's fields into the scanner panel so the sheet edits in context */
   FIELD_ORDER.forEach(function(k){
     if(entry.fields[k]) fields[k] = { value: entry.fields[k].value, state: entry.fields[k].state };
@@ -2026,7 +2556,7 @@ function renderMeter(count){
   }else el.textContent = txt;
 }
 function entryForExport(e){
-  var o = { stockNo: e.stockNo, capturedAt: new Date(e.createdAt).toISOString(), status: e.status };
+  var o = { stockNo: e.stockNo, capturedAt: new Date(e.createdAt).toISOString(), status: e.status, idempotencyKey: e.id };
   FIELD_ORDER.forEach(function(k){ o[k] = e.fields[k] ? e.fields[k].value : ""; });
   o.transcript = (e.transcript || []).map(function(w){ return w.word; }).join(" ");
   o.unheard = (e.unheard || []).join(" ");
@@ -2035,6 +2565,25 @@ function entryForExport(e){
   o.hasPhoto = !!e.photoBlob;
   o.hasAudio = !!e.audioBlob;
   return o;
+}
+function blobToDataUrl(blob){
+  /* F-09/D-06: blob -> "data:<mime>;base64,..." for embedding in the JSON export */
+  return blobToBase64(blob).then(function(b64){
+    return "data:" + (blob.type || "application/octet-stream") + ";base64," + b64;
+  });
+}
+function entryForExportAsync(e){
+  /* F-09/D-06: the JSON export is the complete desk record — keeper photo
+     (+ spare + voice) embedded as data URLs. CSV stays metadata-only. */
+  var o = entryForExport(e);
+  var jobs = [];
+  if(e.photoBlob) jobs.push(blobToDataUrl(e.photoBlob).then(function(u){ o.photoDataUrl = u; }));
+  if(e.spareBlob) jobs.push(blobToDataUrl(e.spareBlob).then(function(u){ o.sparePhotoDataUrl = u; }));
+  if(e.audioBlob){
+    o.audioMime = e.audioMime || e.audioBlob.type || "";
+    jobs.push(blobToDataUrl(e.audioBlob).then(function(u){ o.audioDataUrl = u; }));
+  }
+  return Promise.all(jobs).then(function(){ return o; });
 }
 function download(name, content, type){
   var blob = new Blob([content], { type: type });
@@ -2051,28 +2600,45 @@ function markAllExported(all){
   });
   return Promise.all(jobs);
 }
-$("exportJsonBtn").addEventListener("click", function(){
+/* F-10: the queue is cleared only AFTER the download blob is built and the
+   click dispatched — never on export attempt. Zero entries: toast, no download. */
+function exportEntries(kind){
   idbAll("entries").then(function(all){
+    if(!all.length){ toast("Nothing to export yet — scan a part first"); return false; }
     all.sort(function(a,b){ return a.createdAt - b.createdAt; });
-    download("bitzscan-entries.json", JSON.stringify({ yard: BRAND.yardName, exportedAt: new Date().toISOString(), entries: all.map(entryForExport) }, null, 2), "application/json");
-    return markAllExported(all);
-  }).then(function(){ refreshList(); toast("Exported — the queue is clear.", true); });
-});
-$("exportCsvBtn").addEventListener("click", function(){
-  idbAll("entries").then(function(all){
-    all.sort(function(a,b){ return a.createdAt - b.createdAt; });
-    var cols = ["stockNo","capturedAt","status","part","vehicle","fitment","condition","location","price","transcript","unheard","photoSharpPct","photoBlurry","hasPhoto","hasAudio"];
-    var esc = function(v){ return '"' + String(v === undefined ? "" : v).replace(/"/g,'""') + '"'; };
-    var lines = [cols.join(",")];
-    all.map(entryForExport).forEach(function(o){ lines.push(cols.map(function(c){ return esc(o[c]); }).join(",")); });
-    download("bitzscan-entries.csv", lines.join("\n"), "text/csv");
-    return markAllExported(all);
-  }).then(function(){ refreshList(); toast("Exported — the queue is clear.", true); });
-});
+    if(kind === "json"){
+      /* F-09/D-06: JSON carries the photos + audio as data URLs (async build) */
+      return Promise.all(all.map(entryForExportAsync)).then(function(exportedEntries){
+        download("bitzscan-entries.json", JSON.stringify({ yard: BRAND.yardName, exportedAt: new Date().toISOString(), entries: exportedEntries }, null, 2), "application/json");
+        return markAllExported(all).then(function(){ return true; });
+      });
+    }else{
+      var cols = ["stockNo","capturedAt","status","idempotencyKey","part","vehicle","fitment","condition","location","price","transcript","unheard","photoSharpPct","photoBlurry","hasPhoto","hasAudio"];
+      var esc = function(v){ return '"' + String(v === undefined ? "" : v).replace(/"/g,'""') + '"'; };
+      var lines = [cols.join(",")];
+      all.map(entryForExport).forEach(function(o){ lines.push(cols.map(function(c){ return esc(o[c]); }).join(",")); });
+      download("bitzscan-entries.csv", lines.join("\n"), "text/csv");
+      /* blob built, click dispatched — only now mark exported */
+      return markAllExported(all).then(function(){ return true; });
+    }
+  }).then(function(done){
+    if(!done) return;
+    refreshList();
+    toast("Exported — entries stay in Today's list, marked Exported.", true);
+  }).catch(function(){
+    toast("Export didn't complete — nothing was marked exported. Try again.");
+  });
+}
+$("exportJsonBtn").addEventListener("click", function(){ exportEntries("json"); });
+$("exportCsvBtn").addEventListener("click", function(){ exportEntries("csv"); });
 
 /* =====================================================================
-   YARD MAP EDITOR — groups + spots, all data, rename/reorder/delete
+   YARD MAP EDITOR — groups + spots, all data, rename/delete
    ===================================================================== */
+/* Standards 6a: glyph buttons (✎/✕) replaced with the SVG icon set used
+   elsewhere in the file (same 24×24 stroke style as the back button) */
+var ICON_PENCIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>';
+var ICON_X = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 function renderYard(){
   var wrap = $("yardGroups");
   wrap.innerHTML = "";
@@ -2083,9 +2649,16 @@ function renderYard(){
     var b = document.createElement("b"); b.textContent = g.group;
     var del = document.createElement("button"); del.type = "button"; del.textContent = "Delete group";
     del.addEventListener("click", function(){
-      locations.splice(gi, 1);
-      if(!locations.length) locations.push({ group:"Locations", spots:[] });
-      saveLocations(); renderYard();
+      /* F-29: confirm before delete (in-page sheet — see askConfirm) */
+      askConfirm("Delete group “" + g.group + "” and its " + g.spots.length + " spot" + (g.spots.length === 1 ? "" : "s") + "? Saved entries keep their old location names.", "Delete group").then(function(ok){
+        if(!ok) return;
+        var gone = g.group;
+        locations.splice(gi, 1);
+        if(!locations.length) locations.push({ group:"Locations", spots:[] });
+        saveLocations(); renderYard();
+        /* F-12: no silent drift — saved entries keep the old name */
+        toast("Deleted group “" + gone + "” and its spots — saved entries keep their old location names.");
+      });
     });
     head.appendChild(b); head.appendChild(del);
     card.appendChild(head);
@@ -2093,38 +2666,41 @@ function renderYard(){
       var row = document.createElement("div"); row.className = "spot-row";
       var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = spot;
       row.appendChild(nm);
-      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.setAttribute("aria-label", "Move " + spot + " up");
-      up.addEventListener("click", function(){
-        if(si === 0) return;
-        var t = g.spots[si-1]; g.spots[si-1] = g.spots[si]; g.spots[si] = t;
-        saveLocations(); renderYard();
-      });
-      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.setAttribute("aria-label", "Move " + spot + " down");
-      dn.addEventListener("click", function(){
-        if(si >= g.spots.length - 1) return;
-        var t = g.spots[si+1]; g.spots[si+1] = g.spots[si]; g.spots[si] = t;
-        saveLocations(); renderYard();
-      });
-      var ren = document.createElement("button"); ren.type = "button"; ren.textContent = "✎"; ren.setAttribute("aria-label", "Rename " + spot);
+      var ren = document.createElement("button"); ren.type = "button"; ren.innerHTML = ICON_PENCIL; ren.setAttribute("aria-label", "Rename " + spot);
       ren.addEventListener("click", function(){
         var input = document.createElement("input");
         input.type = "text"; input.value = spot; input.setAttribute("aria-label", "New name for " + spot);
         row.replaceChild(input, nm);
         input.focus(); input.select();
+        var done = false;
         var commit = function(){
+          if(done) return; done = true;
           var v = input.value.trim();
-          if(v){ g.spots[si] = v; saveLocations(); }
+          if(v && v !== spot){
+            /* wiring 5.7: reject a duplicate name, naming the clash */
+            var clash = locationNameTaken(v, gi, si);
+            if(clash){ toast("“" + v + "” already exists as “" + clash + "” — rename kept the old name."); renderYard(); return; }
+            g.spots[si] = v; saveLocations();
+            /* F-12: no silent drift — saved entries keep the old name */
+            toast("Renamed “" + spot + "” to “" + v + "” — saved entries still show “" + spot + "”.", true);
+          }
           renderYard();
         };
         input.addEventListener("blur", commit);
         input.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); commit(); } });
       });
-      var delS = document.createElement("button"); delS.type = "button"; delS.className = "del"; delS.textContent = "✕"; delS.setAttribute("aria-label", "Delete " + spot);
+      var delS = document.createElement("button"); delS.type = "button"; delS.className = "del"; delS.innerHTML = ICON_X; delS.setAttribute("aria-label", "Delete " + spot);
       delS.addEventListener("click", function(){
-        g.spots.splice(si, 1);
-        saveLocations(); renderYard();
+        /* F-29: confirm before delete (in-page sheet — see askConfirm) */
+        askConfirm("Delete “" + spot + "”? Saved entries still show “" + spot + "”.", "Delete spot").then(function(ok){
+          if(!ok) return;
+          g.spots.splice(si, 1);
+          saveLocations(); renderYard();
+          /* F-12: no silent drift — saved entries keep the old name */
+          toast("Deleted “" + spot + "” — saved entries still show “" + spot + "”.");
+        });
       });
-      row.appendChild(up); row.appendChild(dn); row.appendChild(ren); row.appendChild(delS);
+      row.appendChild(ren); row.appendChild(delS);
       card.appendChild(row);
     });
     var addRow = document.createElement("div"); addRow.className = "add-row"; addRow.style.marginBottom = "0";
@@ -2135,6 +2711,9 @@ function renderYard(){
     var doAdd = function(){
       var v = inp.value.trim();
       if(!v) return;
+      /* wiring 5.7: reject a duplicate spot name, naming the clash */
+      var clash = locationNameTaken(v);
+      if(clash){ toast("“" + v + "” already exists as “" + clash + "” — pick a different name."); return; }
       g.spots.push(v); saveLocations(); renderYard();
     };
     addBtn.addEventListener("click", doAdd);
@@ -2147,6 +2726,9 @@ function renderYard(){
 $("addGroupBtn").addEventListener("click", function(){
   var v = $("newGroupName").value.trim();
   if(!v) return;
+  /* wiring 5.7: reject a duplicate group name, naming the clash */
+  var clash = locationNameTaken(v);
+  if(clash){ toast("“" + v + "” already exists as “" + clash + "” — pick a different name."); return; }
   locations.push({ group: v, spots: [] });
   $("newGroupName").value = "";
   saveLocations(); renderYard();
@@ -2178,13 +2760,25 @@ function currentModel(){
   var sel = lsGetRaw("bitzscan.modelSel") || "lite";
   return AI_MODELS[sel] || AI_MODELS.lite;
 }
+function isCustomModel(){
+  var custom = lsGetRaw("bitzscan.modelCustom");
+  return !!(custom && custom.trim());
+}
 function dailyLimitForModel(){
   var m = currentModel();
   if(m === AI_MODELS.flash) return AI_MODELS.dailyFree.flash;
   return AI_MODELS.dailyFree.lite;
 }
 function renderAiCounter(){
-  var n = aiUseToday(), lim = dailyLimitForModel();
+  /* F-15: a custom model has no known free-tier limit — show "limit unknown"
+     instead of the Lite 500. Display-only; Google's 429 is the enforcement. */
+  var n = aiUseToday();
+  if(isCustomModel()){
+    $("aiUseLine").textContent = "AI calls today: " + n + " (limit unknown for this model — Google enforces it)";
+    $("aiCounterSub").textContent = getKey() ? ("AI calls today: " + n + " · limit unknown") : "AI off — no key";
+    return;
+  }
+  var lim = dailyLimitForModel();
   $("aiUseLine").textContent = "AI calls today: " + n + " of ~" + lim + " free (resets midnight Pacific)";
   $("aiCounterSub").textContent = getKey() ? ("AI calls today: " + n + "/" + lim) : "AI off — no key";
 }
@@ -2200,7 +2794,6 @@ function renderSettings(){
     b.classList.toggle("sel", b.getAttribute("data-model") === sel && !lsGetRaw("bitzscan.modelCustom"));
   });
   $("modelCustom").value = lsGetRaw("bitzscan.modelCustom") || "";
-  $("aiSessionSwitch").setAttribute("aria-checked", state.aiSession ? "true" : "false");
   renderAiCounter();
 }
 $("saveKeyBtn").addEventListener("click", function(){
@@ -2213,8 +2806,6 @@ $("saveKeyBtn").addEventListener("click", function(){
 });
 $("clearKeyBtn").addEventListener("click", function(){
   lsDel("bitzscan.geminiKey");
-  state.aiSession = false;
-  $("aiOnChip").classList.remove("on");
   renderSettings();
   toast("Key cleared from this phone.");
 });
@@ -2230,17 +2821,6 @@ $("modelCustom").addEventListener("change", function(){
   if(v) lsSetRaw("bitzscan.modelCustom", v); else lsDel("bitzscan.modelCustom");
   renderSettings();
 });
-$("aiSessionSwitch").addEventListener("click", function(){
-  if(!state.aiSession && !getKey()){
-    toast("Add your free Gemini key first — AI can't run without it.");
-    return;
-  }
-  state.aiSession = !state.aiSession;
-  this.setAttribute("aria-checked", state.aiSession ? "true" : "false");
-  $("aiOnChip").classList.toggle("on", state.aiSession);
-  if(state.aiSession) toast("AI is ON for this session — it still only fills entries you tap.", true);
-});
-
 /* ---------- the actual Gemini calls (explicit taps only) ---------- */
 function blobToBase64(blob){
   return new Promise(function(res, rej){
@@ -2251,7 +2831,14 @@ function blobToBase64(blob){
   });
 }
 function shrinkForAI(blob){
-  /* JPEG ≤500KB, EXIF stripped by re-encoding through canvas */
+  /* JPEG ≤500KB, EXIF stripped by re-encoding through canvas. If the
+     re-encode fails, the AI call FAILS with a clear error — the original
+     blob (EXIF intact) is never sent to Google. */
+  function prepFail(){
+    var e = new Error("photo-prep-failed");
+    e.photoPrep = true;
+    return e;
+  }
   return createImageBitmap(blob).then(function(bmp){
     var scale = Math.min(1, 1024 / Math.max(bmp.width, bmp.height));
     var w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
@@ -2259,17 +2846,29 @@ function shrinkForAI(blob){
     c.getContext("2d").drawImage(bmp, 0, 0, w, h);
     return new Promise(function(res){ c.toBlob(res, "image/jpeg", 0.8); });
   }).then(function(b){
-    if(b && b.size <= 500 * 1024) return b;
-    if(!b) return blob;
+    if(!b) throw prepFail();
+    if(b.size <= 500 * 1024) return b;
     return createImageBitmap(b).then(function(bmp){
       var c = document.createElement("canvas");
       c.width = Math.round(bmp.width * 0.6); c.height = Math.round(bmp.height * 0.6);
       c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
       return new Promise(function(res){ c.toBlob(res, "image/jpeg", 0.65); });
+    }).then(function(b2){
+      if(!b2) throw prepFail();
+      return b2;
     });
-  }).catch(function(){ return blob; });
+  }).catch(function(err){
+    if(err && err.photoPrep) throw err;
+    throw prepFail();
+  });
 }
 function geminiCall(parts, btn){
+  /* the main-screen AI switch is a hard gate, checked before the key:
+     while AI is off, no call to Google can happen from anywhere */
+  if(!state.aiOn){
+    toast("AI is off — flip the AI switch at the bottom of the main screen to use AI.");
+    return Promise.reject(new Error("ai-off"));
+  }
   var key = getKey();
   if(!key){
     toast("No Gemini key set — add your yard's free key in AI · Settings first.");
@@ -2280,10 +2879,9 @@ function geminiCall(parts, btn){
   var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
   var body = JSON.stringify({
     contents: [{ parts: parts }],
-    generationConfig: { temperature: 0 }
+    generationConfig: { responseMimeType: "application/json" }
   });
   function attempt(retried){
-    bumpAiUse();
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
     return fetch(url, { method:"POST", headers:{ "Content-Type":"application/json", "x-goog-api-key": key }, body: body, signal: ctrl ? ctrl.signal : undefined })
@@ -2307,9 +2905,14 @@ function geminiCall(parts, btn){
         throw err;
       });
   }
+  /* F-26: remember the button's own label — restored on success AND failure */
+  var origLabel = btn ? btn.textContent : "";
   if(btn){ btn.disabled = true; btn.textContent = "Asking Gemini…"; }
   return attempt(false).then(function(json){
-    if(btn){ btn.disabled = false; }
+    /* F-15: bump once per user-initiated call, after terminal success —
+       retries inside attempt() never count extra */
+    bumpAiUse();
+    if(btn){ btn.disabled = false; btn.textContent = origLabel; }
     var cand = json && json.candidates && json.candidates[0];
     var txt = "";
     if(cand && cand.content && cand.content.parts){
@@ -2317,14 +2920,18 @@ function geminiCall(parts, btn){
     }
     return txt;
   }).catch(function(err){
-    if(btn){ btn.disabled = false; btn.textContent = "AI fill"; }
+    /* F-15: bump once per user-initiated call, after terminal failure too —
+       the call was made, so it counts; retries never count extra */
+    bumpAiUse();
+    if(btn){ btn.disabled = false; btn.textContent = origLabel; }
     throw err;
   });
 }
 function aiErrorToast(err, entryId, noteText){
-  if(err && err.message === "no-key") return;
+  if(err && (err.message === "no-key" || err.message === "ai-off")) return;
   var msg;
-  if(err && err.status === 429) msg = "AI limit reached for today — keep scanning by hand, try again after midnight Pacific";
+  if(err && err.photoPrep) msg = "AI couldn't prepare the photo (re-encode failed) — nothing was sent, the entry is untouched.";
+  else if(err && err.status === 429) msg = "AI limit reached for today — keep scanning by hand, try again after midnight Pacific";
   else if(err && err.status === 400) msg = "Gemini rejected that request (400) — the entry is untouched.";
   else msg = "AI didn't answer — the entry stays as-is, photo and words intact.";
   toast(msg);
@@ -2411,7 +3018,7 @@ function aiTranscribeEntry(id, btn){
         });
         en.transcript = txt.split(/\s+/).filter(Boolean).map(function(w){ return { word: w, kind: "kept" }; });
         en.aiNote = "Transcribed with AI: “" + txt + "” — fields filled from those words where they matched.";
-        en.status = FIELD_ORDER.every(function(k){ return en.fields[k] && en.fields[k].value && en.fields[k].state === "filled"; }) ? "complete" : "draft";
+        en.status = isCompleteFor(en.fields) ? "complete" : "draft";
         idbPut("entries", en).then(function(){
           refreshList();
           toast("Transcribed — check the entry's fields.", true);
@@ -2424,9 +3031,45 @@ function aiTranscribeEntry(id, btn){
 /* =====================================================================
    BOOT
    ===================================================================== */
+/* =====================================================================
+   BOOT — IDB check, stock reconcile, recover unfinished holds
+   ===================================================================== */
+function bootChecks(){
+  /* wiring 7.2: if IndexedDB is unavailable, show a persistent banner and
+     never claim a save succeeded (saveEntry checks state.idbBlocked) */
+  if(!("indexedDB" in window)){
+    state.idbBlocked = true;
+    $("saveBlockedStrip").classList.remove("hidden");
+    return Promise.resolve();
+  }
+  /* F-07/F-08: reconcile the stock counter from the IDB max before any save */
+  return reconcileStockNext().then(function(){
+    return idbAll("entries");
+  }).then(function(all){
+    /* F-18: recover any un-finalised ("in-progress") hold as a draft */
+    var recovered = [];
+    all.forEach(function(e){
+      if(e.status === "in-progress"){
+        e.status = "draft";
+        recovered.push(idbPut("entries", e).then(function(){
+          return idbPut("queue", { id: e.id, entryId: e.id, idempotencyKey: e.id, kind: "awaiting-export", createdAt: e.createdAt });
+        }));
+      }
+    });
+    if(recovered.length){
+      return Promise.all(recovered).then(function(){
+        refreshList();
+        toast("Recovered " + recovered.length + " unfinished hold" + (recovered.length === 1 ? "" : "s") + " as draft" + (recovered.length === 1 ? "" : "s") + " — check Today's entries.", true);
+      });
+    }
+  }).catch(function(){ /* list/save attempts surface their own errors */ });
+}
 FIELD_ORDER.forEach(function(k){ renderField(k); });
 resetTranscript("Hold the big button and talk the part in…");
+updateSttLabel(); /* Standards 1.8/1.9: effective STT state from boot */
 renderCounts();
+bootChecks();
+if(!lsWritable) toast("Settings won't persist in this browser — stock numbers still work, seeded from your saved entries.");
 refreshList();
 startCamera();
 renderOfflineStrip();
