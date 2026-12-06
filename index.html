@@ -1,0 +1,2476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="manifest" href="data:application/octet-stream;base64,ewogICJuYW1lIjogIkJpdHpTY2FuIOKAlCBDb21tb2RvcmUgQml0eiBZYXJkIENhbSIsCiAgInNob3J0X25hbWUiOiAiQml0elNjYW4iLAogICJkZXNjcmlwdGlvbiI6ICJIb2xkIHRvIHRhbGssIHBob3RvZ3JhcGggdGhlIHBhcnQsIGZpbGwgdGhlIGZpZWxkcywgcXVldWUgb2ZmbGluZS4gWWFyZCBzY2FubmVyIGZvciBDb21tb2RvcmUgQml0ei4iLAogICJzdGFydF91cmwiOiAiLi4vaW5kZXguaHRtbCIsCiAgInNjb3BlIjogIi4uLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGQwZjEyIiwKICAidGhlbWVfY29sb3IiOiAiIzBkMGYxMiIsCiAgImljb25zIjogWwogICAgeyAic3JjIjogImljb24tMTkyLnBuZyIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IiB9LAogICAgeyAic3JjIjogImljb24tNTEyLnBuZyIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55IiB9CiAgXQp9Cg==" />
+<meta name="theme-color" content="#0d0f12" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>BitzScan — Commodore Bitz Yard Cam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --page-bg:#e9e7e1;
+    --page-ink:#1c1e20;
+    --page-muted:#6d6a63;
+    --page-line:#d4d1c9;
+    --btn-bg:#ffffff;
+    --btn-ink:#1c1e20;
+    --btn-line:#c9c6bd;
+    /* brand colours — overwritten from the BRAND pack in JS at boot */
+    --b-orange:#ff7a1a;
+    --b-amber:#ffb02e;
+    --b-green:#35c26e;
+    --b-green2:#2fbf71;
+    --b-screen:#0d0f12;
+    --b-panel:#14171b;
+    --b-field:#1c2025;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --page-bg:#101012;
+      --page-ink:#ececea;
+      --page-muted:#9b9b96;
+      --page-line:#2a2a2e;
+      --btn-bg:#1b1b1f;
+      --btn-ink:#ececea;
+      --btn-line:#34343a;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    color:var(--page-ink);
+    font-family:"Barlow",system-ui,-apple-system,sans-serif;
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:28px 14px 36px;
+  }
+  button{font-family:inherit;cursor:pointer;min-height:36px;}
+  input,select{font-family:inherit;}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;}
+
+  /* ============ PHONE FRAME ============ */
+  .phone{
+    position:relative;
+    width:min(400px,94vw, calc((100vh - 120px) * 0.4819));
+    aspect-ratio:400/830;
+    background:#050506;
+    border-radius:52px;
+    padding:11px;
+    box-shadow:0 30px 60px -18px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.25), inset 0 0 0 2px #2c2c30;
+    flex:none;
+  }
+  @media (max-width:480px){
+    .phone{width:min(400px,94vw);}
+    body{padding-top:14px;}
+  }
+  .phone::before,.phone::after{
+    content:"";position:absolute;right:-3px;width:3px;border-radius:2px;background:#3a3a3f;
+  }
+  .phone::before{top:190px;height:86px;}
+  .phone::after{top:120px;height:52px;}
+  .side-l{position:absolute;left:-3px;top:150px;width:3px;height:64px;border-radius:2px;background:#3a3a3f;}
+  .screen{
+    position:relative;width:100%;height:100%;
+    border-radius:42px;overflow:hidden;
+    background:var(--b-screen);color:#f2f3f1;
+    display:flex;flex-direction:column;
+    isolation:isolate;
+  }
+  .island{
+    position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:104px;height:27px;border-radius:20px;background:#000;z-index:40;
+    display:flex;align-items:center;justify-content:flex-end;padding-right:9px;
+  }
+  .island::after{content:"";width:9px;height:9px;border-radius:50%;background:#1d2531;box-shadow:inset 0 0 2px #3d5a80;}
+
+  /* status bar */
+  .statusbar{
+    height:42px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 26px 4px;font-size:13.5px;font-weight:600;letter-spacing:.02em;
+  }
+  .statusbar .sicons{display:flex;align-items:center;gap:6px;}
+  .statusbar svg{display:block;}
+
+  /* offline strip */
+  .offline-strip{
+    flex:none;display:flex;align-items:center;justify-content:center;gap:7px;
+    background:var(--b-amber);color:#1c1503;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    padding:7px 10px;text-align:center;
+  }
+  .offline-strip svg{flex:none;}
+  .offline-strip.online{background:var(--b-green2);color:#08180f;}
+  .offline-strip.hidden{display:none;}
+
+  /* app header */
+  .appbar{
+    flex:none;display:flex;align-items:center;gap:8px;
+    padding:7px 12px 9px;
+  }
+  .logo-mark{
+    width:30px;height:30px;border-radius:8px;background:var(--b-orange);color:#14100b;
+    display:flex;align-items:center;justify-content:center;flex:none;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;
+  }
+  .appbar .ttl{line-height:1.05;min-width:0;flex:1 1 auto;}
+  .appbar .ttl b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.04em;display:block;white-space:nowrap;}
+  .appbar .ttl span{font-size:8.6px;color:#9aa3ab;font-weight:600;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;display:block;}
+  .sun-btn{
+    margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;padding:0;
+    border:1.5px solid #2e343c;background:#1b1f24;color:#ffd88a;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sun-btn:active{transform:scale(.94);}
+  .sun-btn[aria-pressed="true"]{background:var(--b-amber);border-color:var(--b-amber);color:#14100b;}
+  .entries-pill{
+    flex:none;display:flex;align-items:center;gap:6px;
+    background:#1b1f24;border:1px solid #2b3037;color:#e8eae8;
+    border-radius:999px;padding:0 9px;font-size:12px;font-weight:600;min-height:36px;white-space:nowrap;
+  }
+  .entries-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--b-green);}
+  .entries-pill:active{transform:scale(.97);}
+  .ai-on-chip{
+    flex:none;display:none;align-items:center;gap:5px;
+    background:rgba(53,194,110,.16);border:1px solid rgba(53,194,110,.6);color:#9fe8bb;
+    border-radius:999px;padding:0 9px;font-size:10.5px;font-weight:700;letter-spacing:.08em;min-height:26px;
+  }
+  .ai-on-chip.on{display:inline-flex;}
+
+  /* ============ CAMERA ============ */
+  .camera{
+    position:relative;flex:1 1 auto;min-height:0;margin:0 10px;
+    border-radius:20px;overflow:hidden;background:#000;
+  }
+  .camera video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;
+  }
+  .camera img.keeper-view{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;
+  }
+  .camera .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:12;}
+  .camera .flash.go{animation:flashA .38s ease;}
+  @keyframes flashA{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
+  .cam-top{
+    position:absolute;top:10px;left:10px;right:10px;z-index:8;
+    display:flex;justify-content:space-between;gap:8px;pointer-events:none;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(8,10,12,.68);backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.16);
+    color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em;
+    padding:6px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .chip .rec{width:7px;height:7px;border-radius:50%;background:#ff4438;animation:blink 1.3s infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .chip.locked{border-color:rgba(53,194,110,.7);color:#b9f4d2;}
+  .chip.dead .rec{background:#8b9299;animation:none;}
+  /* spare frame thumbnail */
+  .spare-btn{
+    position:absolute;top:48px;right:10px;z-index:8;width:50px;min-height:0;padding:0;
+    border-radius:11px;border:2px solid rgba(255,255,255,.55);overflow:hidden;background:#000;
+    box-shadow:0 4px 12px rgba(0,0,0,.4);display:none;
+  }
+  .spare-btn.show{display:block;}
+  .spare-btn img{width:100%;height:36px;object-fit:cover;display:block;}
+  .spare-btn span{display:block;font-size:8.5px;font-weight:700;letter-spacing:.11em;color:#fff;background:rgba(8,10,12,.85);padding:3px 0;text-align:center;}
+  .spare-btn.active{border-color:var(--b-green);}
+  .spare-btn.active span{color:#b9f4d2;}
+  .spare-btn:active{transform:scale(.95);}
+  /* focus frame */
+  .focus{
+    position:absolute;left:9%;right:9%;top:13%;bottom:26%;z-index:5;pointer-events:none;
+    transition:opacity .4s;
+  }
+  .focus i{position:absolute;width:30px;height:30px;border:3px solid rgba(255,255,255,.85);}
+  .focus i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:8px 0 0 0;}
+  .focus i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 8px 0 0;}
+  .focus i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 8px;}
+  .focus i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 8px 0;}
+  .focus.locked i{border-color:var(--b-green);}
+  .focus .tag{
+    position:absolute;left:0;bottom:-24px;font-size:10px;font-weight:700;letter-spacing:.14em;
+    color:#fff;background:rgba(8,10,12,.65);padding:4px 8px;border-radius:6px;white-space:nowrap;
+  }
+  .focus.locked .tag{color:#b9f4d2;}
+  .scanline{
+    position:absolute;left:6%;right:6%;top:12%;height:2px;z-index:4;
+    background:linear-gradient(90deg,transparent,var(--b-amber),transparent);
+    opacity:.85;animation:scanMove 3.4s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes scanMove{0%,100%{top:12%}50%{top:70%}}
+  .camera.locked .scanline{opacity:0;animation:none;}
+  .camera.nocam .scanline{display:none;}
+  /* camera fallback overlay */
+  .cam-fallback{
+    position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:flex-start;
+    gap:9px;padding:50px 18px 104px;text-align:center;background:#101216;overflow-y:auto;
+  }
+  .camera.nocam .cam-fallback{display:flex;}
+  .camera.nocam #sharpChip{display:none;}
+  .camera.nocam .focus{display:none;}
+  .camera.nocam .spare-btn{display:none !important;}
+  .camera.nocam .transcript{display:none;}
+  .camera.nocam .cam-fallback{padding-bottom:16px;}
+  .cam-fallback h4{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.05em;}
+  .cam-fallback p{margin:0;color:#9aa3ab;font-size:13.5px;line-height:1.5;max-width:290px;}
+  .cam-fallback .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+  .cam-fallback button{border-radius:12px;padding:0 16px;font-size:14px;font-weight:600;min-height:44px;}
+
+  /* transcript strip over camera */
+  .transcript{
+    position:absolute;left:8px;right:8px;bottom:8px;z-index:9;
+    background:rgba(7,9,11,.82);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.14);border-radius:14px;
+    padding:8px 10px 9px;
+  }
+  .transcript .t-head{
+    display:flex;align-items:center;gap:7px;margin-bottom:6px;
+    font-size:10px;font-weight:700;letter-spacing:.13em;color:#c8cdd2;text-transform:uppercase;
+  }
+  .t-head .waves{display:inline-flex;gap:2px;align-items:flex-end;height:11px;}
+  .t-head .waves i{width:3px;background:var(--b-orange);border-radius:2px;height:5px;}
+  .listening .t-head .waves i{animation:wv 0.9s ease-in-out infinite;}
+  .t-head .waves i:nth-child(2){animation-delay:.15s}.t-head .waves i:nth-child(3){animation-delay:.3s}.t-head .waves i:nth-child(4){animation-delay:.45s}
+  @keyframes wv{0%,100%{height:4px}50%{height:11px}}
+  .t-head .counts{margin-left:auto;letter-spacing:.04em;text-transform:none;font-size:10.5px;color:#9aa3ab;font-weight:600;white-space:nowrap;}
+  .t-head .counts b.k{color:#7fe0a8;} .t-head .counts b.d{color:#8b9299;}
+  .words{display:flex;flex-wrap:wrap;gap:4px 5px;min-height:24px;max-height:52px;overflow-y:auto;align-content:flex-start;}
+  .words .w{
+    font-size:14.5px;font-weight:500;color:#e8eae8;line-height:1.25;
+    padding:1px 5px;border-radius:6px;
+    animation:wordIn .18s ease both;
+    transition:opacity .45s ease, transform .45s ease, background .3s, color .3s;
+    white-space:nowrap;
+  }
+  @keyframes wordIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .words .w.ditch{opacity:.45;color:#7c838a;text-decoration:line-through;}
+  .words .w.keep{background:rgba(255,176,46,.22);color:#ffd88a;font-weight:600;}
+  .words .w.kept{background:rgba(53,194,110,.2);color:#9fe8bb;font-weight:600;}
+  .words .w.unheard{background:rgba(255,176,46,.13);color:#ffd88a;border:1px dashed rgba(255,176,46,.55);font-weight:600;}
+  .words .w.interim{opacity:.55;font-style:italic;}
+  .words .placeholder{font-size:13px;color:#7c838a;font-style:italic;padding:2px 2px;}
+
+  /* ============ FIELDS ============ */
+  .panel{
+    flex:none;margin:10px 10px 0;background:var(--b-panel);border:1px solid #24282e;border-radius:18px;
+    padding:10px 11px 11px;transition:border-color .5s, box-shadow .5s;
+  }
+  .panel.ready{border-color:rgba(53,194,110,.75);box-shadow:0 0 0 1px rgba(53,194,110,.35), 0 0 22px rgba(53,194,110,.12);}
+  .panel .p-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+  .panel .p-head h2{
+    margin:0;font-family:"Barlow Condensed",sans-serif;font-size:15.5px;font-weight:700;
+    letter-spacing:.14em;color:#e8eae8;
+  }
+  .progress-dots{display:flex;gap:4px;margin-left:2px;}
+  .progress-dots i{width:7px;height:7px;border-radius:50%;background:#2c3138;transition:background .3s;}
+  .progress-dots i.on{background:var(--b-green);}
+  .progress-dots i.sug{background:var(--b-amber);}
+  .status-pill{
+    margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.11em;
+    padding:5px 9px;border-radius:999px;background:#23282f;color:#aeb6bd;border:1px solid #30363e;
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .status-pill .sd{width:7px;height:7px;border-radius:50%;background:#8b9299;}
+  .status-pill.listening{color:#ffd88a;border-color:rgba(255,176,46,.5);}
+  .status-pill.listening .sd{background:#ff4438;animation:blink 1.1s infinite;}
+  .status-pill.ready{background:rgba(53,194,110,.16);color:#9fe8bb;border-color:rgba(53,194,110,.6);}
+  .status-pill.ready .sd{background:var(--b-green);animation:none;}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .field{
+    position:relative;text-align:left;width:100%;
+    background:var(--b-field);border:1.5px solid #2a2f36;border-radius:12px;
+    padding:7px 10px 8px;color:#f2f3f1;min-height:52px;
+    transition:border-color .35s, background .35s, transform .12s;
+  }
+  .field:active{transform:scale(.98);}
+  .field .flabel{font-size:9.5px;font-weight:700;letter-spacing:.15em;color:#8b9299;text-transform:uppercase;display:block;}
+  .field .fvalue{font-size:15.5px;font-weight:600;line-height:1.2;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px;}
+  .field .fvalue.empty{color:#5d646c;font-weight:500;font-size:13.5px;font-style:italic;}
+  .field .tick{
+    position:absolute;top:7px;right:8px;width:16px;height:16px;border-radius:50%;
+    background:var(--b-green);color:#0b2013;display:none;align-items:center;justify-content:center;
+  }
+  .field.filled{border-color:rgba(53,194,110,.65);background:#1a2420;}
+  .field.filled .tick{display:flex;}
+  .field.filled .flabel{color:#7fc79b;}
+  .field.suggested{border-color:rgba(255,176,46,.75);background:#26200f;}
+  .field.suggested .flabel{color:#ffd88a;}
+  .field.suggested .tick{display:flex;background:var(--b-amber);color:#241a02;}
+  .field.pulse{animation:fieldPulse .55s ease;}
+  @keyframes fieldPulse{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+
+  /* ============ THE ONE BIG HOLD BUTTON ============ */
+  .hold-wrap{flex:none;padding:10px 12px 8px;}
+  .hold-btn{
+    position:relative;width:100%;height:78px;border:0;border-radius:20px;
+    background:var(--b-orange);color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:13px;
+    box-shadow:0 8px 20px rgba(255,122,26,.35);
+    touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+    transition:transform .12s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .hold-btn::after{
+    content:"";position:absolute;inset:-6px;border-radius:26px;
+    border:2px solid rgba(255,122,26,.55);opacity:0;pointer-events:none;
+  }
+  .hold-btn.holding{
+    background:#e85d04;transform:scale(.982);
+    box-shadow:0 3px 10px rgba(255,122,26,.3), inset 0 3px 10px rgba(0,0,0,.28);
+  }
+  .hold-btn.holding::after{animation:ringPulse 1.6s ease-out infinite;}
+  @keyframes ringPulse{0%{transform:scale(.97);opacity:.9}100%{transform:scale(1.06);opacity:0}}
+  .hold-btn .hold-mic{
+    flex:none;width:46px;height:46px;border-radius:50%;
+    background:rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .hold-btn.holding .hold-mic{box-shadow:0 0 0 3px rgba(255,68,56,.0), 0 0 0 0 rgba(255,68,56,.65);animation:micRing 1.2s ease-out infinite;background:rgba(255,68,56,.35);}
+  @keyframes micRing{0%{box-shadow:0 0 0 0 rgba(255,68,56,.6)}100%{box-shadow:0 0 0 12px rgba(255,68,56,0)}}
+  .hold-btn .hold-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left;}
+  .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:700;letter-spacing:.07em;}
+  .hold-btn .hold-sub{font-size:12px;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.02em;}
+
+  /* slim nav row under the hold button */
+  .navbar{
+    flex:none;display:flex;gap:6px;padding:2px 12px 13px;
+  }
+  .navbar button{
+    flex:1;background:#171b1f;border:1px solid #2b3037;color:#c8cdd2;
+    border-radius:11px;font-size:12.5px;font-weight:600;min-height:38px;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;
+  }
+  .navbar button:active{transform:scale(.97);}
+
+  /* ============ SHEETS / PAGES inside phone ============ */
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;z-index:60;display:none;
+    background:#171b1f;border-top:1px solid #2e343c;border-radius:24px 24px 0 0;
+    padding:12px 20px 26px;max-height:86%;overflow-y:auto;
+    box-shadow:0 -14px 34px rgba(0,0,0,.5);
+  }
+  .sheet.open{display:block;animation:sheetUp .45s cubic-bezier(.32,.9,.3,1);}
+  @keyframes sheetUp{from{transform:translateY(46%)}to{transform:translateY(0)}}
+  .sheet .grab{width:40px;height:4.5px;border-radius:3px;background:#3a4048;margin:0 auto 14px;}
+  .sheet .big-tick{
+    width:56px;height:56px;border-radius:50%;background:var(--b-green2);color:#08180f;
+    display:flex;align-items:center;justify-content:center;margin:2px auto 10px;
+  }
+  .sheet .big-tick.draft{background:var(--b-amber);color:#241a02;}
+  .sheet h3{margin:0;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;letter-spacing:.05em;}
+  .sheet .summary{text-align:center;color:#c8cdd2;font-size:14.5px;margin:5px 0 2px;line-height:1.45;}
+  .sheet .missing{
+    text-align:center;color:#ffd88a;font-size:13.5px;font-weight:600;line-height:1.45;
+    margin:7px auto 0;max-width:300px;
+  }
+  .sheet .stockno{text-align:center;color:#8b9299;font-size:12px;font-weight:600;letter-spacing:.1em;margin:8px 0 16px;}
+  .sheet .row{display:flex;gap:9px;}
+  .sheet .row button{flex:1;border-radius:13px;font-size:15px;font-weight:600;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+  .btn-primary{background:var(--b-green2);border:0;color:#08180f;font-weight:700;}
+  .btn-ghost{background:#22262c;border:1.5px solid #333a42;color:#e8eae8;}
+  .btn-amber{background:var(--b-amber);border:0;color:#241a02;font-weight:700;}
+  .sheet .opt-title{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8b9299;text-transform:uppercase;margin:2px 0 10px;text-align:left;line-height:1.5;}
+  .sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px;}
+  .sheet .opts button{
+    border-radius:14px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;
+    font-size:15.5px;font-weight:600;padding:6px 10px;min-height:60px;line-height:1.2;
+  }
+  .sheet .opts button:active{transform:scale(.96);}
+  .sheet .opts button.wide{grid-column:1 / -1;}
+  .sheet .opts button.sel{border-color:rgba(53,194,110,.7);background:#1a2420;}
+  .type-row{display:flex;gap:8px;margin:0 0 13px;}
+  .type-row input{
+    flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:12px;color:#f2f3f1;
+    font-size:16px;padding:10px 12px;min-height:48px;
+  }
+  .type-row button{border-radius:12px;padding:0 16px;font-size:14.5px;font-weight:700;min-height:48px;}
+  .clear-link{
+    display:block;margin:11px auto 0;background:none;border:0;min-height:32px;
+    color:#8b9299;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;
+  }
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .35s;}
+  .scrim.on{opacity:1;pointer-events:auto;}
+
+  /* full pages (list / settings / yard map / help) */
+  .page{
+    position:absolute;inset:0;z-index:50;background:var(--b-screen);display:none;
+    flex-direction:column;padding-top:42px;
+  }
+  .page.open{display:flex;animation:pageIn .42s cubic-bezier(.32,.9,.3,1);}
+  @keyframes pageIn{from{transform:translateX(46px)}to{transform:translateX(0)}}
+  .page .lp-head{display:flex;align-items:center;gap:10px;padding:10px 14px 12px;flex:none;}
+  .back-btn{
+    width:40px;height:40px;border-radius:50%;border:1.5px solid #2e343c;background:#1b1f24;color:#fff;
+    display:flex;align-items:center;justify-content:center;flex:none;padding:0;
+  }
+  .page h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;letter-spacing:.05em;}
+  .page .lp-sub{color:#8b9299;font-size:12.5px;margin-left:auto;font-weight:600;text-align:right;}
+  .page .scroll{overflow-y:auto;padding:2px 12px 22px;display:flex;flex-direction:column;gap:8px;}
+  .lp-item{background:#16191d;border:1px solid #262b31;border-radius:14px;padding:11px 13px;}
+  .lp-item .r1{display:flex;align-items:baseline;gap:8px;}
+  .lp-item .r1 b{font-size:16px;font-weight:700;}
+  .lp-item .r1 .pr{margin-left:auto;color:#7fe0a8;font-weight:700;font-size:15.5px;white-space:nowrap;}
+  .lp-item .r2{color:#9aa3ab;font-size:13px;margin-top:2px;line-height:1.45;}
+  .lp-item .r3{color:#6d757d;font-size:11px;font-weight:700;letter-spacing:.1em;margin-top:5px;text-transform:uppercase;}
+  .lp-item .r3 .draft-tag{color:var(--b-amber);}
+  .lp-item.fresh{border-color:rgba(53,194,110,.6);}
+  .lp-item.freshdraft{border-color:rgba(255,176,46,.65);}
+  .lp-item .thumb{width:100%;height:110px;object-fit:cover;border-radius:9px;margin-top:9px;display:block;background:#000;}
+  .lp-item .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
+  .lp-item .acts button{
+    border-radius:10px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;
+    font-size:12.5px;font-weight:600;padding:0 11px;min-height:38px;
+  }
+  .lp-item .acts button.ai{border-color:rgba(255,176,46,.55);color:#ffd88a;}
+  .lp-item .acts button.danger{color:#ff9d94;border-color:rgba(255,68,56,.4);}
+  .lp-item .note{font-size:12.5px;color:#ffd88a;margin-top:7px;line-height:1.45;}
+  .empty-note{
+    text-align:center;color:#8b9299;font-size:14px;line-height:1.55;padding:26px 18px;
+    border:1.5px dashed #2b3037;border-radius:14px;
+  }
+  .page .foot-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .page .foot-actions button{flex:1;border-radius:12px;font-size:14px;font-weight:700;min-height:46px;padding:0 10px;}
+  .meter{font-size:12px;color:#8b9299;line-height:1.5;}
+  .meter .bar{height:7px;border-radius:4px;background:#23282f;overflow:hidden;margin-top:5px;}
+  .meter .bar i{display:block;height:100%;background:var(--b-green);width:0%;}
+  .meter.warn .bar i{background:var(--b-amber);}
+
+  /* settings + yard forms */
+  .card{background:#16191d;border:1px solid #262b31;border-radius:14px;padding:13px 14px;}
+  .card h4{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:16.5px;letter-spacing:.06em;}
+  .card p{margin:0 0 8px;color:#9aa3ab;font-size:13px;line-height:1.55;}
+  .card p b{color:#e8eae8;}
+  .card .row{display:flex;gap:8px;flex-wrap:wrap;}
+  .card .row button{border-radius:11px;font-size:13.5px;font-weight:600;padding:0 14px;min-height:42px;}
+  .card input[type="password"],.card input[type="text"]{
+    width:100%;background:#101216;border:1.5px solid #333a42;border-radius:11px;color:#f2f3f1;
+    font-size:15px;padding:10px 12px;min-height:46px;margin:0 0 9px;
+  }
+  .key-status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.05em;
+    padding:5px 10px;border-radius:999px;background:#23282f;color:#aeb6bd;border:1px solid #30363e;}
+  .key-status.set{background:rgba(53,194,110,.16);color:#9fe8bb;border-color:rgba(53,194,110,.6);}
+  .seg{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 9px;}
+  .seg button{
+    flex:1;border-radius:11px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;
+    font-size:13px;font-weight:600;padding:8px 9px;min-height:48px;line-height:1.3;text-align:left;
+  }
+  .seg button.sel{border-color:rgba(53,194,110,.7);background:#1a2420;}
+  .seg button small{display:block;color:#8b9299;font-size:11px;font-weight:600;margin-top:2px;}
+  .switch-row{display:flex;align-items:center;gap:10px;}
+  .switch-row .lab{flex:1;font-size:14px;font-weight:600;line-height:1.35;}
+  .switch-row .lab small{display:block;color:#8b9299;font-weight:500;font-size:12px;margin-top:2px;}
+  .switch{
+    flex:none;width:56px;height:32px;border-radius:999px;border:1.5px solid #333a42;background:#22262c;position:relative;padding:0;min-height:32px;
+  }
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#8b9299;transition:left .2s, background .2s;}
+  .switch[aria-checked="true"]{background:rgba(53,194,110,.25);border-color:rgba(53,194,110,.7);}
+  .switch[aria-checked="true"]::after{left:27px;background:var(--b-green);}
+  .loc-group{margin-bottom:4px;}
+  .loc-group .lg-head{display:flex;align-items:center;gap:8px;margin:4px 0 7px;}
+  .loc-group .lg-head b{font-family:"Barlow Condensed",sans-serif;font-size:16px;letter-spacing:.07em;text-transform:uppercase;}
+  .loc-group .lg-head button{margin-left:auto;background:none;border:0;color:#ff9d94;font-size:12.5px;font-weight:600;min-height:32px;padding:0 4px;}
+  .spot-row{display:flex;align-items:center;gap:6px;background:#16191d;border:1px solid #262b31;border-radius:11px;padding:5px 6px 5px 12px;margin-bottom:6px;}
+  .spot-row .nm{flex:1;font-size:15px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .spot-row input{flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:8px;color:#f2f3f1;font-size:15px;padding:7px 9px;min-height:38px;}
+  .spot-row button{background:#22262c;border:1px solid #333a42;color:#c8cdd2;border-radius:8px;width:36px;height:36px;min-height:36px;padding:0;font-size:14px;flex:none;display:flex;align-items:center;justify-content:center;}
+  .spot-row button.del{color:#ff9d94;}
+  .add-row{display:flex;gap:7px;margin:2px 0 12px;}
+  .add-row input{flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:11px;color:#f2f3f1;font-size:15px;padding:9px 12px;min-height:44px;}
+  .add-row button{border-radius:11px;padding:0 15px;font-size:14px;font-weight:700;min-height:44px;}
+  .toast{
+    position:absolute;left:14px;right:14px;bottom:14px;z-index:70;display:none;
+    background:#22262c;border:1.5px solid var(--b-amber);color:#ffd88a;border-radius:13px;
+    padding:11px 14px;font-size:13.5px;font-weight:600;line-height:1.45;box-shadow:0 10px 26px rgba(0,0,0,.5);
+  }
+  .toast.show{display:block;animation:wordIn .25s ease both;}
+  .toast.ok{border-color:rgba(53,194,110,.7);color:#9fe8bb;}
+
+  /* ============ SUNLIGHT MODE — black on white, big text ============ */
+  .screen.sunlight{background:#ffffff;color:#000000;}
+  .screen.sunlight .statusbar [fill="#fff"]{fill:#000;}
+  .screen.sunlight .statusbar [stroke="#fff"]{stroke:#000;}
+  .screen.sunlight .appbar .ttl span{color:#444;}
+  .screen.sunlight .entries-pill{background:#000;border-color:#000;color:#fff;}
+  .screen.sunlight .sun-btn{background:#000;border-color:#000;color:var(--b-amber);}
+  .screen.sunlight .ai-on-chip{background:#d7f5e1;border-color:#0a7a3d;color:#0a7a3d;}
+  .screen.sunlight .transcript{background:rgba(255,255,255,.95);border:2px solid #000;color:#000;}
+  .screen.sunlight .t-head{color:#222;font-size:11px;}
+  .screen.sunlight .t-head .counts{color:#444;}
+  .screen.sunlight .t-head .counts b.k{color:#0a7a3d;} .screen.sunlight .t-head .counts b.d{color:#555;}
+  .screen.sunlight .words .w{color:#000;font-size:17px;}
+  .screen.sunlight .words .w.keep{background:#ffe1a8;color:#000;}
+  .screen.sunlight .words .w.kept{background:#c9f2d8;color:#000;}
+  .screen.sunlight .words .w.unheard{background:#fff3d6;color:#000;border-color:#000;}
+  .screen.sunlight .words .placeholder{color:#555;}
+  .screen.sunlight .panel{background:#fff;border:2px solid #000;}
+  .screen.sunlight .panel.ready{border-color:#0a7a3d;box-shadow:0 0 0 1px rgba(10,122,61,.4);}
+  .screen.sunlight .panel .p-head h2{color:#000;font-size:17px;}
+  .screen.sunlight .progress-dots i{background:#cfcfcf;}
+  .screen.sunlight .progress-dots i.on{background:#0a7a3d;}
+  .screen.sunlight .progress-dots i.sug{background:#b97b00;}
+  .screen.sunlight .status-pill{background:#fff;border:1.5px solid #000;color:#000;}
+  .screen.sunlight .status-pill .sd{background:#666;}
+  .screen.sunlight .status-pill.listening{color:#000;border-color:#000;}
+  .screen.sunlight .status-pill.listening .sd{background:#e85d04;}
+  .screen.sunlight .status-pill.ready{background:#d7f5e1;color:#000;}
+  .screen.sunlight .status-pill.ready .sd{background:#0a7a3d;}
+  .screen.sunlight .field{background:#fff;border:2px solid #000;color:#000;}
+  .screen.sunlight .field .flabel{color:#333;font-size:11px;}
+  .screen.sunlight .field .fvalue{color:#000;font-size:19px;}
+  .screen.sunlight .field .fvalue.empty{color:#666;font-size:15px;}
+  .screen.sunlight .field.filled{border-color:#0a7a3d;background:#eefaf2;}
+  .screen.sunlight .field.filled .flabel{color:#0a7a3d;}
+  .screen.sunlight .field.suggested{border-color:#b97b00;background:#fff6dd;}
+  .screen.sunlight .field.suggested .flabel{color:#8a5a00;}
+  .screen.sunlight .field .tick{background:#0a7a3d;color:#fff;}
+  .screen.sunlight .field.suggested .tick{background:#b97b00;color:#fff;}
+  .screen.sunlight .hold-btn{background:#000;color:#fff;box-shadow:none;}
+  .screen.sunlight .hold-btn .hold-sub{color:#cfcfcf;}
+  .screen.sunlight .hold-btn.holding{background:var(--b-orange);color:#14100b;box-shadow:inset 0 3px 10px rgba(0,0,0,.25);}
+  .screen.sunlight .hold-btn.holding .hold-sub{color:#3a2408;}
+  .screen.sunlight .hold-btn.holding::after{border-color:rgba(0,0,0,.5);}
+  .screen.sunlight .navbar button{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .sheet{background:#fff;color:#000;border-top:2px solid #000;}
+  .screen.sunlight .sheet .grab{background:#bbb;}
+  .screen.sunlight .sheet .summary{color:#222;}
+  .screen.sunlight .sheet .missing{color:#8a5a00;}
+  .screen.sunlight .sheet .stockno{color:#555;}
+  .screen.sunlight .sheet .opt-title{color:#444;}
+  .screen.sunlight .sheet .opts button{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .sheet .opts button.sel{border-color:#0a7a3d;background:#eefaf2;}
+  .screen.sunlight .btn-ghost{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .clear-link{color:#444;}
+  .screen.sunlight .type-row input{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .page{background:#fff;color:#000;}
+  .screen.sunlight .lp-item,.screen.sunlight .card,.screen.sunlight .spot-row{background:#fff;border-color:#999;}
+  .screen.sunlight .lp-item .r2{color:#333;}
+  .screen.sunlight .lp-item .r3{color:#666;}
+  .screen.sunlight .lp-item .r1 .pr{color:#0a7a3d;}
+  .screen.sunlight .lp-item .r3 .draft-tag{color:#8a5a00;}
+  .screen.sunlight .lp-item .acts button{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .lp-item .note{color:#8a5a00;}
+  .screen.sunlight .back-btn{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .page .lp-sub{color:#444;}
+  .screen.sunlight .card p{color:#333;}
+  .screen.sunlight .card p b{color:#000;}
+  .screen.sunlight .card input,.screen.sunlight .add-row input,.screen.sunlight .spot-row input{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .seg button{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .seg button.sel{border-color:#0a7a3d;background:#eefaf2;}
+  .screen.sunlight .seg button small{color:#444;}
+  .screen.sunlight .switch{background:#fff;border-color:#000;}
+  .screen.sunlight .switch::after{background:#666;}
+  .screen.sunlight .switch[aria-checked="true"]{background:#d7f5e1;border-color:#0a7a3d;}
+  .screen.sunlight .switch[aria-checked="true"]::after{background:#0a7a3d;}
+  .screen.sunlight .spot-row button{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .key-status{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .key-status.set{background:#d7f5e1;color:#000;}
+  .screen.sunlight .empty-note{border-color:#999;color:#444;}
+  .screen.sunlight .meter{color:#444;}
+  .screen.sunlight .meter .bar{background:#ddd;}
+  .screen.sunlight .cam-fallback{background:#f2f2f2;}
+  .screen.sunlight .cam-fallback p{color:#444;}
+  .screen.sunlight .toast{background:#fff;color:#8a5a00;border-color:#000;}
+  .screen.sunlight .toast.ok{color:#0a7a3d;}
+
+  /* outside-the-phone help text */
+  .caption{
+    margin:0;text-align:center;color:var(--page-muted);font-size:14px;max-width:430px;line-height:1.5;
+  }
+  .caption b{color:var(--page-ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    .scanline,.hold-btn.holding::after,.chip .rec,.t-head .waves i,.hold-btn.holding .hold-mic{animation:none !important;}
+    .words .w{animation:none;transition:opacity .1s, transform .1s;}
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+
+  <div class="phone" aria-label="BitzScan working scanner">
+    <div class="side-l"></div>
+    <div class="screen" id="screen">
+
+      <div class="island"></div>
+
+      <div class="statusbar">
+        <span id="clock">9:41</span>
+        <span class="sicons" aria-hidden="true">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="20" height="11" rx="3.5" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="14" height="8" rx="2" fill="#fff"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="#fff" opacity=".5"/></svg>
+        </span>
+      </div>
+
+      <div class="offline-strip hidden" id="offlineStrip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".5" fill="currentColor" stroke="none"/></svg>
+        <span id="offlineText">Offline</span>
+      </div>
+
+      <div class="appbar">
+        <div class="logo-mark" id="logoMark">B</div>
+        <div class="ttl"><b id="appName">BITZSCAN</b><span id="appSub">COMMODORE BITZ · YARD CAM</span></div>
+        <span class="ai-on-chip" id="aiOnChip">AI ON</span>
+        <button class="sun-btn" id="sunBtn" type="button" aria-label="Sunlight mode" aria-pressed="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>
+        </button>
+        <button class="entries-pill" id="entriesPill" type="button" aria-label="Today's entries"><span class="dot"></span><span id="entriesCount">0/12 today</span></button>
+      </div>
+
+      <!-- CAMERA -->
+      <section class="camera" id="camera">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <img class="keeper-view" id="keeperView" alt="Captured photo of the part" />
+        <div class="scanline"></div>
+        <div class="cam-top">
+          <span class="chip dead" id="liveChip"><span class="rec"></span><span id="liveChipTxt">CAMERA OFF</span></span>
+          <span class="chip" id="sharpChip">BEST FRAME · —</span>
+        </div>
+        <button class="spare-btn" id="spareBtn" type="button" aria-label="Use the other photo">
+          <img id="spareImg" alt="" />
+          <span id="spareLabel">SPARE</span>
+        </button>
+        <div class="focus" id="focusFrame">
+          <i></i><i></i><i></i><i></i>
+          <span class="tag" id="focusTag">POINT AT THE PART</span>
+        </div>
+        <div class="cam-fallback" id="camFallback">
+          <h4 id="fallbackTitle">Camera not available</h4>
+          <p id="fallbackText">BitzScan needs the camera and mic. Check the browser permission for this site, then try again — or use a photo from the phone instead. Nothing is faked: without a camera there is no live view.</p>
+          <div class="row">
+            <button class="btn-primary" id="retryCamBtn" type="button">Try camera again</button>
+            <button class="btn-ghost" id="filePhotoBtn" type="button">Use a photo instead</button>
+          </div>
+          <button class="clear-link" id="permHelpBtn" type="button">How to fix permissions</button>
+        </div>
+        <div class="flash" id="flash"></div>
+
+        <div class="transcript" id="transcript">
+          <div class="t-head">
+            <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="tLabel">Live · keeping yard words only</span>
+            <span class="counts">Kept <b class="k" id="keptCount">0</b> · Ditched <b class="d" id="ditchedCount">0</b></span>
+          </div>
+          <div class="words" id="words"><span class="placeholder">Hold the big button and talk the part in…</span></div>
+        </div>
+      </section>
+
+      <!-- FIELDS -->
+      <section class="panel" id="panel">
+        <div class="p-head">
+          <h2>PART ENTRY</h2>
+          <span class="progress-dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="status-pill" id="statusPill"><span class="sd"></span><span id="statusText">IDLE</span></span>
+        </div>
+        <div class="fields" id="fields"></div>
+      </section>
+
+      <!-- THE ONE BIG HOLD BUTTON -->
+      <div class="hold-wrap">
+        <button class="hold-btn" id="holdBtn" type="button" aria-label="Hold to talk — release to save">
+          <span class="hold-mic">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
+          </span>
+          <span class="hold-txt">
+            <span class="hold-title" id="holdTitle">HOLD TO TALK</span>
+            <span class="hold-sub" id="holdSub">Hold — talk the part in · release — it saves</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="navbar">
+        <button type="button" id="navYard">Yard map</button>
+        <button type="button" id="navSettings">AI · Settings</button>
+        <button type="button" id="navHelp">Install help</button>
+      </div>
+
+      <!-- LIST PAGE -->
+      <div class="page" id="listPage">
+        <div class="lp-head">
+          <button class="back-btn" data-close-page type="button" aria-label="Back to scanner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h3>Today's entries</h3>
+          <span class="lp-sub" id="lpSub">0 parts</span>
+        </div>
+        <div class="scroll">
+          <div id="lpItems" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div class="card">
+            <h4>EXPORT FOR THE DESK</h4>
+            <p>There is no server sync in this build — the queue clears when you export. Export downloads every entry on this phone (part, vehicle, price, location, stock number, transcript) for the desk.</p>
+            <div class="foot-actions">
+              <button class="btn-primary" id="exportJsonBtn" type="button">Export JSON</button>
+              <button class="btn-ghost" id="exportCsvBtn" type="button">Export CSV</button>
+            </div>
+            <p class="meter" id="storageMeter" style="margin-top:11px;">Storage: —</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- YARD MAP PAGE -->
+      <div class="page" id="yardPage">
+        <div class="lp-head">
+          <button class="back-btn" data-close-page type="button" aria-label="Back to scanner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h3>Yard map</h3>
+          <span class="lp-sub">your locations,<br />your words</span>
+        </div>
+        <div class="scroll">
+          <div class="card">
+            <p>Map the yard however this yard thinks — rows, bays, bins, shelves, anything. These names are what you <b>tap or say</b> during a scan to fill the Location field. Saved on this phone only.</p>
+          </div>
+          <div id="yardGroups"></div>
+          <div class="card">
+            <h4>ADD A GROUP</h4>
+            <div class="add-row" style="margin-bottom:0;">
+              <input type="text" id="newGroupName" placeholder="e.g. Rows, Sheds, Racks" aria-label="New group name" />
+              <button class="btn-primary" id="addGroupBtn" type="button">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div class="page" id="settingsPage">
+        <div class="lp-head">
+          <button class="back-btn" data-close-page type="button" aria-label="Back to scanner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h3>AI · Settings</h3>
+          <span class="lp-sub" id="aiCounterSub">AI off</span>
+        </div>
+        <div class="scroll">
+          <div class="card">
+            <h4>GEMINI API KEY — YOURS, ON THIS PHONE</h4>
+            <p>Paste your yard's own free Gemini API key (from Google AI Studio). It is stored <b>only on this phone</b> and sent nowhere except direct calls to Google that <b>you</b> trigger with the AI buttons. It is never shown back here.</p>
+            <p><span class="key-status" id="keyStatus">No key set</span></p>
+            <input type="password" id="apiKeyInput" placeholder="Paste API key" autocomplete="off" aria-label="Gemini API key" />
+            <div class="row">
+              <button class="btn-primary" id="saveKeyBtn" type="button">Save key</button>
+              <button class="btn-ghost" id="clearKeyBtn" type="button">Clear key</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>MODEL</h4>
+            <div class="seg" id="modelSeg">
+              <button type="button" data-model="lite">Flash-Lite — free workhorse<small id="liteModelId">gemini-3.5-flash-lite · ~500 calls/day free</small></button>
+              <button type="button" data-model="flash">Flash — better quality<small id="flashModelId">gemini-3.6-flash · ~20 calls/day free</small></button>
+            </div>
+            <input type="text" id="modelCustom" placeholder="Or type any model ID" aria-label="Custom model ID" />
+            <p style="margin-bottom:0;">Free tier, checked December 2026: Flash-Lite about <b>15 requests/min, 500/day</b>; Flash about <b>5 requests/min, 20/day</b>. Cost on the free tier: <b>$0</b>. Google no longer guarantees these numbers and they vary per project — limits are per Google Cloud project, not per key, and daily counts reset at <b>midnight Pacific</b>. Check your own AI Studio rate-limit page.</p>
+            <p style="margin-bottom:0;"><b id="aiUseLine">AI calls today: 0</b></p>
+          </div>
+          <div class="card">
+            <div class="switch-row">
+              <span class="lab">AI for this session<small>When on, entries you pick can be AI-filled. AI never runs on its own — every fill and transcription is still a tap you make. An “AI ON” badge shows on the scanner while this is on.</small></span>
+              <button class="switch" id="aiSessionSwitch" type="button" role="switch" aria-checked="false" aria-label="AI for this session"></button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>HOW AI IS USED HERE</h4>
+            <p style="margin-bottom:0;">Tap <b>AI fill</b> on an entry and BitzScan sends that entry's photo and words to Gemini, which may <b>suggest</b> a part name and condition — suggestions land amber and you confirm them with a tap. AI never sets fitment, location or price: those stay voice, tap and yard. <b>Transcribe with AI</b> sends the recorded voice note when the phone couldn't turn speech into text itself. With no key set, or AI off, <b>no call to Google happens at all</b>.</p>
+          </div>
+          <div class="card">
+            <h4>YARD DETAILS</h4>
+            <p style="margin-bottom:0;" id="yardDetails"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HELP PAGE -->
+      <div class="page" id="helpPage">
+        <div class="lp-head">
+          <button class="back-btn" data-close-page type="button" aria-label="Back to scanner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h3>Install &amp; fix</h3>
+        </div>
+        <div class="scroll">
+          <div class="card">
+            <h4>PUT IT ON THE HOME SCREEN</h4>
+            <p><b>iPhone (Safari):</b> tap the Share button, then “Add to Home Screen”. Safari has no install prompt — this is the way. BitzScan then opens full-screen like an app.</p>
+            <p style="margin-bottom:0;"><b>Android (Chrome):</b> tap the ⋮ menu, then “Install app” or “Add to Home screen”.</p>
+          </div>
+          <div class="card">
+            <h4>CAMERA OR MIC BLOCKED?</h4>
+            <p>1. Tap the lock / tune icon in the browser address bar.<br />2. Site settings → Camera and Microphone → Allow.<br />3. Come back here and tap “Try camera again”.</p>
+            <p style="margin-bottom:0;">Still stuck? Use “Use a photo instead” on the camera screen — the entry saves with that photo and you fill the fields by tap and type. The hold button still records your voice where the mic is allowed.</p>
+          </div>
+          <div class="card">
+            <h4>OFFLINE IS NORMAL</h4>
+            <p style="margin-bottom:0;">Yards have dead spots. Every scan saves on the phone the moment you let go — signal or no signal — and waits in the queue until you export it for the desk from Today's entries.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrim" id="scrim"></div>
+
+      <!-- SAVED SHEET -->
+      <div class="sheet" id="savedSheet" role="dialog" aria-label="Entry saved">
+        <div class="grab"></div>
+        <div class="big-tick" id="savedTick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+        <h3 id="savedTitle">ENTRY SAVED</h3>
+        <p class="summary" id="savedSummary"></p>
+        <p class="missing" id="savedMissing" hidden></p>
+        <p class="stockno" id="savedStock"></p>
+        <div class="row" style="margin-bottom:9px;" id="savedPhotoRow" hidden>
+          <button class="btn-ghost" id="swapPhotoBtn" type="button">Use other photo</button>
+          <button class="btn-ghost" id="retakeBtn" type="button">Retake photo</button>
+        </div>
+        <div class="row">
+          <button class="btn-ghost" id="viewListBtn" type="button">View list</button>
+          <button class="btn-primary" id="nextPartBtn" type="button">Next part →</button>
+        </div>
+      </div>
+
+      <!-- FIELD-FIX SHEET -->
+      <div class="sheet" id="editSheet" role="dialog" aria-label="Fix a field">
+        <div class="grab"></div>
+        <p class="opt-title" id="editTitle">Fix field</p>
+        <div class="opts" id="editOpts"></div>
+        <div class="type-row">
+          <input type="text" id="editTypeInput" placeholder="…or type it" aria-label="Type the value instead" />
+          <button class="btn-primary" id="editTypeBtn" type="button">Set</button>
+        </div>
+        <div class="row">
+          <button class="btn-primary" id="editResay" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
+            Re-say it
+          </button>
+          <button class="btn-ghost" id="editSkip" type="button">Skip — leave it</button>
+        </div>
+        <button class="clear-link" id="editClear" type="button">Clear this field</button>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+      <input type="file" id="fileInput" accept="image/*" capture="environment" hidden />
+
+    </div>
+  </div>
+
+  <p class="caption">A working scanner, not a simulation: <b>hold to talk</b> and the real camera and mic run together, the sharpest frame is picked on the phone, words fill the fields by matching what the yard actually says, and every entry saves to the phone <b>offline-first</b>. AI is <b>off unless you turn it on</b> in Settings with your own free Gemini key.</p>
+
+</main>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* =====================================================================
+   BRAND PACK — every yard-facing string, colour, logo and the stock
+   prefix lives HERE and nowhere else. Reskin = swap this one object.
+   ===================================================================== */
+var BRAND = {
+  appName: "BITZSCAN",
+  yardName: "Commodore Bitz",
+  tagline: "YARD CAM",
+  phone: "(02) 4973 5564",
+  address: "27 Advantage Ave, Morisset NSW 2264",
+  logoLetter: "B",
+  stockPrefix: "CB",
+  stockStart: 2843,
+  currency: "$",
+  dayGoal: 12,
+  colors: {
+    orange: "#ff7a1a",
+    amber:  "#ffb02e",
+    green:  "#35c26e",
+    green2: "#2fbf71",
+    screen: "#0d0f12",
+    page:   "#e9e7e1",
+    panel:  "#14171b",
+    field:  "#1c2025"
+  }
+};
+
+/* Gemini model names live in ONE place too. */
+var AI_MODELS = {
+  lite:  "gemini-3.5-flash-lite",
+  flash: "gemini-3.6-flash",
+  dailyFree: { lite: 500, flash: 20 }
+};
+
+/* ---------- apply the brand pack ---------- */
+(function applyBrand(){
+  var r = document.documentElement.style;
+  r.setProperty("--b-orange", BRAND.colors.orange);
+  r.setProperty("--b-amber",  BRAND.colors.amber);
+  r.setProperty("--b-green",  BRAND.colors.green);
+  r.setProperty("--b-green2", BRAND.colors.green2);
+  r.setProperty("--b-screen", BRAND.colors.screen);
+  r.setProperty("--b-panel",  BRAND.colors.panel);
+  r.setProperty("--b-field",  BRAND.colors.field);
+  document.body.style.background = ""; /* page colour stays in CSS var */
+  $("logoMark").textContent = BRAND.logoLetter;
+  $("appName").textContent = BRAND.appName;
+  $("appSub").textContent = (BRAND.yardName + " · " + BRAND.tagline).toUpperCase();
+  document.title = BRAND.appName.charAt(0) + BRAND.appName.slice(1).toLowerCase() + " — " + BRAND.yardName + " " + BRAND.tagline.charAt(0) + BRAND.tagline.slice(1).toLowerCase();
+  $("yardDetails").innerHTML = "";
+  var yd = document.createElement("span");
+  yd.textContent = BRAND.yardName + " · " + BRAND.address + " · " + BRAND.phone;
+  $("yardDetails").appendChild(yd);
+  $("liteModelId").textContent = AI_MODELS.lite + " · ~500 calls/day free";
+  $("flashModelId").textContent = AI_MODELS.flash + " · ~20 calls/day free";
+})();
+
+/* ---------- field vocabulary (fill WITHOUT vision) ---------- */
+var FIELD_ORDER = ["part","vehicle","fitment","condition","location","price"];
+var FIELD_NAMES = {part:"Part", vehicle:"Vehicle", fitment:"Fitment", condition:"Condition", location:"Location", price:"Price"};
+var PART_OPTIONS = ["Alternator","Headlight","Starter motor","Radiator","Gearbox","Door","Mirror","Wheel — alloy"];
+var VEHICLE_MODELS = ["VT Commodore","VX Commodore","VY Commodore","VZ Commodore","VE Commodore","VF Commodore"];
+var VEHICLE_REFINEMENTS = ["V6","V8","Sedan","Wagon","Ute"];
+var FITMENT_OPTIONS = ["Left","Right","Front","Rear","Pair","N/A"];
+var CONDITION_OPTIONS = ["Good","Fair","Damaged","For parts only"];
+var PRICE_OPTIONS = ["$25","$60","$90","$150","$220","$350","No price yet"];
+var FILLER = ["um","uh","uhh","er","okay","ok","so","this","is","a","an","the","it","its","it's","off","of","from","in","on","at","and","then","just","like","yeah","right","well","we","got","get","came","come","put","one","that","there","here","for","to","with","as","by","be","was","are","i","you","he","she","they","them","him","her","my","your","our","me","bucks","dollar","dollars","mate","look","see","now","bit","bits"];
+var QUEUE_CAP = 500;
+
+/* ---------- tiny localStorage helpers ---------- */
+function lsGet(k, dflt){ try{ var v = localStorage.getItem(k); return v===null ? dflt : JSON.parse(v); }catch(e){ return dflt; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function lsGetRaw(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSetRaw(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function uuid(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
+}
+
+/* ---------- IndexedDB: entries + queue ---------- */
+var dbPromise = null;
+function openDB(){
+  if(dbPromise) return dbPromise;
+  dbPromise = new Promise(function(resolve, reject){
+    if(!("indexedDB" in window)){ reject(new Error("IndexedDB unavailable")); return; }
+    var req = indexedDB.open("bitzscan", 1);
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if(!db.objectStoreNames.contains("entries")) db.createObjectStore("entries", {keyPath:"id"});
+      if(!db.objectStoreNames.contains("queue")) db.createObjectStore("queue", {keyPath:"id"});
+    };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error); };
+  });
+  return dbPromise;
+}
+function idbPut(store, val){
+  return openDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(store, "readwrite");
+      tx.objectStore(store).put(val);
+      tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+function idbGet(store, key){
+  return openDB().then(function(db){
+    return new Promise(function(res, rej){
+      var rq = db.transaction(store, "readonly").objectStore(store).get(key);
+      rq.onsuccess = function(){ res(rq.result || null); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function idbAll(store){
+  return openDB().then(function(db){
+    return new Promise(function(res, rej){
+      var rq = db.transaction(store, "readonly").objectStore(store).getAll();
+      rq.onsuccess = function(){ res(rq.result || []); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  });
+}
+function idbDel(store, key){
+  return openDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(store, "readwrite");
+      tx.objectStore(store).delete(key);
+      tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
+    });
+  });
+}
+
+/* ---------- yard locations (data, not code) ---------- */
+var DEFAULT_LOCATIONS = [
+  { group:"Bays",    spots:["Bay 1","Bay 2","Bay 3"] },
+  { group:"Bins",    spots:["Bin 2","Bin 4"] },
+  { group:"Shelves", spots:["Shelf A"] }
+];
+var locations = lsGet("bitzscan.locations", null);
+if(!locations || !locations.length){ locations = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS)); lsSet("bitzscan.locations", locations); }
+function saveLocations(){ lsSet("bitzscan.locations", locations); }
+function allLocationNames(){
+  var out = [];
+  locations.forEach(function(g){ g.spots.forEach(function(s){ out.push(s); }); });
+  return out;
+}
+function recentLocations(){
+  var rec = lsGet("bitzscan.recentLocations", []);
+  var valid = allLocationNames();
+  return rec.filter(function(x){ return valid.indexOf(x) >= 0; }).slice(0,4);
+}
+function noteLocationUsed(name){
+  var rec = lsGet("bitzscan.recentLocations", []);
+  rec = [name].concat(rec.filter(function(x){ return x !== name; })).slice(0,6);
+  lsSet("bitzscan.recentLocations", rec);
+  var last = lsGet("bitzscan.lastLocation", null);
+  if(last !== name) lsSet("bitzscan.lastLocation", name);
+}
+
+/* ---------- app state ---------- */
+var fields = {}; /* key -> {value, state:'filled'|'suggested'} */
+var state = {
+  holding:false,
+  holdStartedAt:0,
+  heardSpeech:false,
+  kept:0, ditched:0,
+  transcriptWords:[], /* {word, kind:'kept'|'unheard'} */
+  unheard:[],
+  sunlight:false,
+  online: navigator.onLine !== false,
+  queueCount:0,
+  todayCount:0,
+  aiSession:false,
+  lastEntryId:null,
+  useSpare:false,
+  blurry:false
+};
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg, ok){
+  var t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (ok ? " ok" : "");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 5200);
+}
+
+/* ---------- field rendering ---------- */
+var fieldEls = {};
+(function buildFields(){
+  var wrap = $("fields");
+  FIELD_ORDER.forEach(function(key){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "field"; b.setAttribute("data-field", key);
+    b.innerHTML = "<span class='flabel'></span><span class='fvalue empty'>Not set</span>" +
+      "<span class='tick'><svg width='10' height='10' viewBox='0 0 10 10' fill='none'><path d='M1.5 5.5 4 8 8.5 2' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span>";
+    b.querySelector(".flabel").textContent = FIELD_NAMES[key];
+    b.addEventListener("click", function(){ onFieldTap(key); });
+    wrap.appendChild(b);
+    fieldEls[key] = b;
+  });
+})();
+function renderField(key){
+  var el = fieldEls[key], val = el.querySelector(".fvalue"), f = fields[key];
+  el.classList.remove("filled","suggested");
+  if(f && f.value){
+    val.textContent = f.value; val.classList.remove("empty");
+    el.classList.add(f.state === "suggested" ? "suggested" : "filled");
+  }else{
+    val.textContent = "Not set"; val.classList.add("empty");
+  }
+  renderProgress();
+}
+function renderProgress(){
+  var dots = $("dots").children, n = 0, sug = 0;
+  FIELD_ORDER.forEach(function(k){
+    if(fields[k] && fields[k].value){ if(fields[k].state === "suggested") sug++; else n++; }
+  });
+  for(var i=0;i<dots.length;i++){
+    dots[i].className = i < n ? "on" : (i < n + sug ? "sug" : "");
+  }
+  var complete = isComplete();
+  $("panel").classList.toggle("ready", complete);
+  if(complete) setStatus("ready", "READY — LET GO TO SAVE");
+  else if(state.holding) setStatus("listening", "LISTENING");
+}
+function setField(key, value, st, pulse){
+  if(!value){ delete fields[key]; }
+  else fields[key] = { value:value, state: st || "filled" };
+  renderField(key);
+  if(pulse && value){
+    var el = fieldEls[key];
+    el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse");
+  }
+  if(key === "location" && value && st !== "suggested") noteLocationUsed(value);
+}
+function isComplete(){
+  /* complete = all six fields green. "No price yet" is a filled price
+     value, so five green + price set to "No price yet" lands here too. */
+  return FIELD_ORDER.every(function(k){
+    return !!(fields[k] && fields[k].value && fields[k].state === "filled");
+  });
+}
+function missingFields(){
+  return FIELD_ORDER.filter(function(k){ return !(fields[k] && fields[k].value && fields[k].state === "filled"); });
+}
+function setStatus(mode, text){
+  $("statusPill").className = "status-pill" + (mode ? " " + mode : "");
+  $("statusText").textContent = text;
+  $("transcript").classList.toggle("listening", mode === "listening");
+}
+function setHoldUI(on){
+  $("holdBtn").classList.toggle("holding", on);
+  $("holdTitle").textContent = on ? "LISTENING…" : "HOLD TO TALK";
+  $("holdSub").textContent = on ? "Mic's live · frame locks itself · release to save" : "Hold — talk the part in · release — it saves";
+  $("holdBtn").setAttribute("aria-label", on ? "Listening — release to save" : "Hold to talk — release to save");
+}
+
+/* =====================================================================
+   VOICE MATCHING — spoken words fill fields by matching the preset
+   vocabulary + the yard's own location list. No guessing: words that
+   match nothing stay visible as "unheard".
+   ===================================================================== */
+var NUM_WORDS = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function normalizeNumbers(text){
+  /* turn number-word phrases into digit tokens inline:
+     "bay three" -> "bay 3", "a hundred and fifty" -> "150" */
+  var tokens = text.split(/\s+/).filter(Boolean), out = [], cur = 0, inNum = false;
+  function flush(){ if(inNum){ out.push(String(cur)); cur = 0; inNum = false; } }
+  for(var i=0;i<tokens.length;i++){
+    var w = tokens[i];
+    if(w === "hundred"){ cur = (cur || 1) * 100; inNum = true; }
+    else if(w === "a" && tokens[i+1] === "hundred"){ cur = 1; inNum = true; }
+    else if(Object.prototype.hasOwnProperty.call(NUM_WORDS, w)){ cur += NUM_WORDS[w]; inNum = true; }
+    else if(w === "and" && inNum){ /* keep accumulating */ }
+    else { flush(); out.push(w); }
+  }
+  flush();
+  return out.join(" ");
+}
+function parseSpokenPrice(text){
+  /* prefer a number tied to dollars/bucks or a $ sign; then any number
+     >= 10; then the last number. Guards against "V6" / "this one". */
+  var m = text.match(/\$\s*(\d{1,5})/);
+  if(m) return "$" + parseInt(m[1],10);
+  m = text.match(/(\d{1,5})\s*(?:dollars|bucks)/);
+  if(m) return "$" + parseInt(m[1],10);
+  var nums = text.match(/\d{1,5}/g);
+  if(!nums) return null;
+  for(var i=nums.length-1;i>=0;i--){ if(parseInt(nums[i],10) >= 10) return "$" + parseInt(nums[i],10); }
+  return "$" + parseInt(nums[nums.length-1],10);
+}
+function findPhrase(text, phrases){
+  /* phrases: [{say:'bay 3', value:'Bay 3'}] — longest say wins */
+  var best = null;
+  phrases.forEach(function(p){
+    var idx = text.indexOf(p.say);
+    if(idx >= 0 && (!best || p.say.length > best.say.length)) best = p;
+  });
+  return best;
+}
+function matchTranscript(rawText, paint){
+  var cleaned = rawText.toLowerCase().replace(/[^a-z0-9$\s—-]/g," ").replace(/\s+/g," ").trim();
+  var text = " " + normalizeNumbers(cleaned) + " ";
+  var consumed = text;
+
+  /* locations first — the yard's own words, longest match wins */
+  var locPhrases = allLocationNames().map(function(n){
+    return { say: n.toLowerCase().replace(/—/g," ").replace(/\s+/g," ").trim(), value: n };
+  }).sort(function(a,b){ return b.say.length - a.say.length; });
+  var loc = findPhrase(consumed, locPhrases);
+  if(loc){ setField("location", loc.value, "filled", true); consumed = consumed.replace(loc.say, " "); }
+
+  /* vehicle: model code + optional refinements */
+  var veh = null;
+  VEHICLE_MODELS.forEach(function(v){
+    var code = v.split(" ")[0].toLowerCase();
+    if(consumed.indexOf(" " + code + " ") >= 0 || consumed.indexOf(" " + code + ",") >= 0) veh = v;
+  });
+  if(veh){
+    var val = veh;
+    VEHICLE_REFINEMENTS.forEach(function(rf){
+      if(consumed.indexOf(" " + rf.toLowerCase() + " ") >= 0 && val.indexOf(rf) < 0) val += " · " + rf;
+    });
+    setField("vehicle", val, "filled", true);
+  }
+
+  /* part */
+  var partPhrases = PART_OPTIONS.map(function(p){ return { say: p.toLowerCase().replace(" — "," ").replace(/\s+/g," "), value: p }; });
+  partPhrases.push({say:"wheel", value:"Wheel — alloy"});
+  partPhrases.push({say:"starter", value:"Starter motor"});
+  var part = findPhrase(consumed, partPhrases);
+  if(part) setField("part", part.value, "filled", true);
+
+  /* fitment */
+  var fit = findPhrase(consumed, FITMENT_OPTIONS.map(function(f){ return { say: f.toLowerCase(), value: f }; })
+    .concat([{say:"passenger side", value:"Left"},{say:"driver side", value:"Right"},{say:"a pair", value:"Pair"}]));
+  if(fit) setField("fitment", fit.value, "filled", true);
+
+  /* condition */
+  var cond = null;
+  if(/for parts/.test(consumed)) cond = "For parts only";
+  else if(/damaged|cracked|broken|smashed/.test(consumed)) cond = "Damaged";
+  else if(/\bfair\b|worn|average/.test(consumed)) cond = "Fair";
+  else if(/\bgood\b|tested|working/.test(consumed)) cond = "Good";
+  if(cond) setField("condition", cond, "filled", true);
+
+  /* price */
+  if(/no price/.test(consumed)) setField("price", "No price yet", "filled", true);
+  else {
+    var priceText = consumed
+      .replace(/\b(vt|vx|vy|vz|ve|vf)\b/g, " ")
+      .replace(/\bv[68]\b/g, " ")
+      .replace(/bay \d+|bin \d+|shelf [a-z]/g, " ");
+    allLocationNames().forEach(function(n){
+      priceText = priceText.split(n.toLowerCase()).join(" ");
+    });
+    var price = parseSpokenPrice(priceText);
+    if(price) setField("price", price, "filled", true);
+  }
+
+  if(paint) paintWords(rawText);
+}
+function paintWords(rawText){
+  var wordsEl = $("words");
+  var ph = wordsEl.querySelector(".placeholder");
+  if(ph) ph.remove();
+  var tokens = rawText.split(/\s+/).filter(Boolean);
+  tokens.forEach(function(tok){
+    var clean = tok.toLowerCase().replace(/[^a-z0-9$'-]/g,"");
+    var span = document.createElement("span");
+    span.textContent = tok;
+    var isVocab = false;
+    if(clean){
+      var vocabText = (PART_OPTIONS.join(" ") + " " + VEHICLE_MODELS.join(" ") + " " + VEHICLE_REFINEMENTS.join(" ") + " " +
+        FITMENT_OPTIONS.join(" ") + " " + CONDITION_OPTIONS.join(" ") + " " + allLocationNames().join(" ") + " commodore hundred").toLowerCase();
+      if(vocabText.indexOf(clean) >= 0 || /^\$?\d+$/.test(clean) || Object.prototype.hasOwnProperty.call(NUM_WORDS, clean)) isVocab = true;
+    }
+    if(!clean || FILLER.indexOf(clean) >= 0){
+      span.className = "w ditch";
+      state.ditched++;
+      setTimeout(function(){ if(span.parentNode) span.parentNode.removeChild(span); }, 900);
+    } else if(isVocab){
+      span.className = "w kept";
+      state.kept++;
+      state.transcriptWords.push({word:tok, kind:"kept"});
+    } else {
+      span.className = "w unheard";
+      state.kept++;
+      state.unheard.push(tok);
+      state.transcriptWords.push({word:tok, kind:"unheard"});
+    }
+    wordsEl.appendChild(span);
+  });
+  $("keptCount").textContent = state.kept;
+  $("ditchedCount").textContent = state.ditched;
+  wordsEl.scrollTop = wordsEl.scrollHeight;
+}
+function paintInterim(text){
+  var wordsEl = $("words");
+  var old = wordsEl.querySelectorAll(".w.interim");
+  for(var i=0;i<old.length;i++) old[i].remove();
+  var ph = wordsEl.querySelector(".placeholder");
+  if(ph) ph.remove();
+  text.split(/\s+/).filter(Boolean).forEach(function(tok){
+    var span = document.createElement("span");
+    span.className = "w interim"; span.textContent = tok;
+    wordsEl.appendChild(span);
+  });
+  wordsEl.scrollTop = wordsEl.scrollHeight;
+}
+function clearInterim(){
+  var old = $("words").querySelectorAll(".w.interim");
+  for(var i=0;i<old.length;i++) old[i].remove();
+}
+function resetTranscript(placeholderText){
+  state.kept = 0; state.ditched = 0; state.transcriptWords = []; state.unheard = [];
+  $("keptCount").textContent = "0"; $("ditchedCount").textContent = "0";
+  $("words").innerHTML = "";
+  var ph = document.createElement("span");
+  ph.className = "placeholder"; ph.textContent = placeholderText;
+  $("words").appendChild(ph);
+}
+
+/* =====================================================================
+   CAMERA + MIC — real capture. Hold binds both; release ends capture.
+   ===================================================================== */
+var stream = null, camOK = false, micOK = false;
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+var recognition = null, recorder = null, audioChunks = [], audioMime = "";
+var frameTimer = null, frames = [], prevThumb = null;
+var wakeLock = null;
+var thumbCanvas = document.createElement("canvas"); thumbCanvas.width = 160; thumbCanvas.height = 90;
+var capCanvas = document.createElement("canvas"); capCanvas.width = 640; capCanvas.height = 360;
+
+function requestWakeLock(){
+  if(!("wakeLock" in navigator)) return;
+  navigator.wakeLock.request("screen").then(function(wl){
+    wakeLock = wl;
+  }).catch(function(){});
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible" && camOK) requestWakeLock();
+});
+
+function pickAudioMime(){
+  if(!("MediaRecorder" in window)) return "";
+  var candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/aac", ""];
+  for(var i=0;i<candidates.length;i++){
+    if(!candidates[i] || MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+  }
+  return "";
+}
+
+function startCamera(){
+  var video = $("camVideo");
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    camFail("This browser can't open the camera here. Use a photo instead — the entry still saves.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode:"environment", width:{ideal:1280}, height:{ideal:720} },
+    audio: true
+  }).then(function(s){
+    stream = s; camOK = true; micOK = s.getAudioTracks().length > 0;
+    video.srcObject = s;
+    video.play().catch(function(){});
+    onCamReady();
+  }).catch(function(){
+    /* audio may be the blocker — retry video-only so the yard can still scan */
+    navigator.mediaDevices.getUserMedia({
+      video: { facingMode:"environment", width:{ideal:1280}, height:{ideal:720} },
+      audio: false
+    }).then(function(s){
+      stream = s; camOK = true; micOK = false;
+      video.srcObject = s;
+      video.play().catch(function(){});
+      onCamReady();
+      toast("Camera is on, but the mic was blocked — fields fill by tap and type, and holds won't record voice.");
+    }).catch(function(){
+      camFail(null);
+    });
+  });
+}
+function onCamReady(){
+  $("camera").classList.remove("nocam");
+  var chip = $("liveChip");
+  chip.classList.remove("dead");
+  $("liveChipTxt").textContent = "LIVE CAMERA";
+  $("focusTag").textContent = "POINT AT THE PART";
+  requestWakeLock();
+}
+function camFail(msg){
+  camOK = false;
+  $("camera").classList.add("nocam");
+  var chip = $("liveChip");
+  chip.classList.add("dead");
+  $("liveChipTxt").textContent = "CAMERA OFF";
+  if(msg) $("fallbackText").textContent = msg;
+  $("focusTag").textContent = "NO CAMERA";
+}
+function stopStream(){
+  if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  camOK = false;
+}
+
+/* ---------- best-frame scoring on-device ---------- */
+function scoreFrame(){
+  var video = $("camVideo");
+  if(!camOK || video.readyState < 2) return;
+  var tctx = thumbCanvas.getContext("2d", { willReadFrequently:true });
+  tctx.drawImage(video, 0, 0, 160, 90);
+  var data;
+  try{ data = tctx.getImageData(0, 0, 160, 90).data; }catch(e){ return; }
+  var gray = new Float32Array(160*90), sum = 0;
+  for(var i=0, j=0; i<data.length; i+=4, j++){
+    gray[j] = 0.299*data[i] + 0.587*data[i+1] + 0.114*data[i+2];
+    sum += gray[j];
+  }
+  var mean = sum / gray.length;
+  /* exposure: reject blown highlights and crushed blacks */
+  var exposure = 1;
+  if(mean > 215 || mean < 28) exposure = 0.25;
+  else if(mean > 185 || mean < 45) exposure = 0.6;
+  /* sharpness: variance of Laplacian */
+  var lapSum = 0, lapSq = 0, n = 0;
+  for(var y=1; y<89; y++){
+    for(var x=1; x<159; x++){
+      var idx = y*160 + x;
+      var lap = 4*gray[idx] - gray[idx-1] - gray[idx+1] - gray[idx-160] - gray[idx+160];
+      lapSum += lap; lapSq += lap*lap; n++;
+    }
+  }
+  var lapMean = lapSum / n;
+  var sharp = lapSq / n - lapMean*lapMean;
+  /* stillness: frame-to-frame difference (lower = stiller = better) */
+  var still = 1;
+  if(prevThumb){
+    var diff = 0;
+    for(var k=0;k<gray.length;k+=7) diff += Math.abs(gray[k] - prevThumb[k]);
+    diff = diff / (gray.length/7);
+    still = Math.max(0.25, 1 - diff/60);
+  }
+  prevThumb = gray;
+  var cctx = capCanvas.getContext("2d");
+  cctx.drawImage(video, 0, 0, 640, 360);
+  frames.push({
+    t: Date.now() - state.holdStartedAt,
+    score: sharp * exposure * still,
+    sharp: sharp,
+    dataUrl: capCanvas.toDataURL("image/jpeg", 0.82)
+  });
+  /* rolling ~2.5s buffer */
+  var cutoff = Date.now() - state.holdStartedAt - 2500;
+  while(frames.length && frames[0].t < cutoff) frames.shift();
+  updateBestChip();
+}
+function pickFrames(){
+  var usable = frames.filter(function(f){ return f.t >= 180 && f.t <= (Date.now() - state.holdStartedAt) - 150; });
+  if(!usable.length) usable = frames.slice();
+  if(!usable.length) return { keeper:null, spare:null, sharpPct:0 };
+  var sorted = usable.slice().sort(function(a,b){ return b.score - a.score; });
+  var keeper = sorted[0];
+  var spare = null;
+  for(var i=1;i<sorted.length;i++){
+    if(Math.abs(sorted[i].t - keeper.t) > 350){ spare = sorted[i]; break; }
+  }
+  if(!spare && sorted.length > 1) spare = sorted[1];
+  var sharpPct = Math.max(5, Math.min(99, Math.round(keeper.sharp / 12)));
+  return { keeper:keeper, spare:spare, sharpPct:sharpPct };
+}
+function updateBestChip(){
+  if(!frames.length) return;
+  var p = pickFrames();
+  if(p.keeper){
+    $("sharpChip").textContent = "BEST FRAME · " + p.sharpPct + "% SHARP";
+    if(p.sharpPct >= 55){
+      $("camera").classList.add("locked");
+      $("focusFrame").classList.add("locked");
+      $("focusTag").textContent = "PART LOCKED · BEST FRAME";
+      $("sharpChip").classList.add("locked");
+    }
+    if(p.spare){
+      $("spareImg").src = p.spare.dataUrl;
+      $("spareBtn").classList.add("show");
+    }
+  }
+}
+function dataUrlToBlob(dataUrl){
+  return fetch(dataUrl).then(function(r){ return r.blob(); });
+}
+
+/* =====================================================================
+   HOLD — press binds camera + mic; release saves. Always.
+   ===================================================================== */
+function anyOverlayOpen(){
+  return document.querySelector(".sheet.open") || document.querySelector(".page.open");
+}
+function startHold(e){
+  if(state.holding) return;
+  if(anyOverlayOpen()) return;
+  if(e) e.preventDefault();
+  state.holding = true;
+  state.holdStartedAt = Date.now();
+  state.heardSpeech = false;
+  state.useSpare = false;
+  state.blurry = false;
+  frames = []; prevThumb = null;
+  audioChunks = [];
+  FIELD_ORDER.forEach(function(k){ delete fields[k]; renderField(k); });
+  resetTranscript(SR ? "Listening…" : "Voice recorded — tap Transcribe or type it");
+  $("tLabel").textContent = SR ? "Live · keeping yard words only" : "Recording · no live speech-to-text on this phone";
+  setHoldUI(true);
+  setStatus("listening", "LISTENING");
+  $("camera").classList.remove("locked");
+  $("focusFrame").classList.remove("locked");
+  $("focusTag").textContent = camOK ? "FINDING PART…" : "NO CAMERA — VOICE + TAP";
+  $("sharpChip").classList.remove("locked");
+  $("sharpChip").textContent = "BEST FRAME · —";
+  $("spareBtn").classList.remove("show","active");
+  $("spareLabel").textContent = "SPARE";
+  $("keeperView").style.display = "none";
+  if(navigator.vibrate) navigator.vibrate(30);
+  requestWakeLock();
+
+  /* frame sampling ~10fps */
+  if(camOK){ frameTimer = setInterval(scoreFrame, 100); }
+
+  /* audio recording rides the same stream */
+  if(stream && micOK && "MediaRecorder" in window){
+    try{
+      audioMime = pickAudioMime();
+      recorder = audioMime ? new MediaRecorder(stream, { mimeType: audioMime }) : new MediaRecorder(stream);
+      recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) audioChunks.push(ev.data); };
+      recorder.start(250);
+    }catch(err){ recorder = null; }
+  }
+
+  /* live speech-to-text where the browser supports it — display + match only */
+  if(SR){
+    try{
+      recognition = new SR();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = "en-AU";
+      recognition.onresult = function(ev){
+        for(var i = ev.resultIndex; i < ev.results.length; i++){
+          var res = ev.results[i];
+          if(res.isFinal){
+            clearInterim();
+            state.heardSpeech = true;
+            matchTranscript(res[0].transcript, true);
+          }else{
+            paintInterim(res[0].transcript);
+          }
+        }
+      };
+      recognition.onerror = function(){ /* recorder still has the audio */ };
+      recognition.start();
+    }catch(err){ recognition = null; }
+  }
+}
+function endHold(){
+  if(!state.holding) return;
+  state.holding = false;
+  if(frameTimer){ clearInterval(frameTimer); frameTimer = null; }
+  if(recognition){ try{ recognition.onresult = null; recognition.stop(); }catch(e){} recognition = null; }
+  clearInterim();
+  var audioPromise = new Promise(function(res){
+    if(recorder && recorder.state !== "inactive"){
+      recorder.onstop = function(){
+        res(audioChunks.length ? new Blob(audioChunks, { type: audioMime || recorder.mimeType || "audio/webm" }) : null);
+      };
+      try{ recorder.stop(); }catch(e){ res(null); }
+    }else res(null);
+  });
+  setHoldUI(false);
+  var heldMs = Date.now() - state.holdStartedAt;
+  if(heldMs >= 800 && !state.heardSpeech && SR){
+    toast("No voice heard — tap a field to re-say, or type it.");
+    $("tLabel").textContent = "No voice heard — tap a field to re-say";
+  }
+  var picked = pickFrames();
+  var keeperUrl = picked.keeper ? picked.keeper.dataUrl : null;
+  var spareUrl = picked.spare ? picked.spare.dataUrl : null;
+  if(state.useSpare && spareUrl){ var tmp = keeperUrl; keeperUrl = spareUrl; spareUrl = tmp; }
+  state.blurry = !!(picked.keeper && picked.sharpPct < 35);
+  if(picked.keeper){
+    $("sharpChip").textContent = "BEST FRAME · " + picked.sharpPct + "% SHARP";
+    var fl = $("flash"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+  }
+  audioPromise.then(function(audioBlob){
+    saveEntry(keeperUrl, spareUrl, audioBlob, picked.sharpPct);
+  });
+}
+
+/* ---------- stock numbers: minted on-device, gaps are fine ---------- */
+function mintStockNo(){
+  var next = lsGet("bitzscan.stockNext", BRAND.stockStart);
+  lsSet("bitzscan.stockNext", next + 1);
+  return BRAND.stockPrefix + "-" + next;
+}
+
+/* ---------- save: instant, offline-first, same tick ---------- */
+function saveEntry(keeperUrl, spareUrl, audioBlob, sharpPct){
+  var stockNo = mintStockNo();
+  var complete = isComplete();
+  var snapshot = {};
+  FIELD_ORDER.forEach(function(k){ if(fields[k]) snapshot[k] = { value: fields[k].value, state: fields[k].state }; });
+  var entry = {
+    id: uuid(),
+    stockNo: stockNo,
+    createdAt: Date.now(),
+    fields: snapshot,
+    status: complete ? "complete" : "draft",
+    transcript: state.transcriptWords.slice(),
+    unheard: state.unheard.slice(),
+    sharpPct: sharpPct || 0,
+    blurry: state.blurry,
+    exported: false,
+    aiNote: ""
+  };
+  var jobs = [];
+  jobs.push(idbPut("entries", entry));
+  jobs.push(idbPut("queue", { id: entry.id, entryId: entry.id, kind: "awaiting-export", createdAt: entry.createdAt }));
+  if(keeperUrl) jobs.push(dataUrlToBlob(keeperUrl).then(function(b){ entry.photoBlob = b; return idbPut("entries", entry); }));
+  if(spareUrl) jobs.push(dataUrlToBlob(spareUrl).then(function(b){ entry.spareBlob = b; return idbPut("entries", entry); }));
+  if(audioBlob) jobs.push(Promise.resolve().then(function(){ entry.audioBlob = audioBlob; entry.audioMime = audioBlob.type; return idbPut("entries", entry); }));
+  Promise.all(jobs).catch(function(){ /* in-memory copy below still shows; storage errors surface via meter */ }).then(function(){
+    state.lastEntryId = entry.id;
+    state.todayCount++;
+    state.queueCount++;
+    renderCounts();
+    renderOfflineStrip();
+    showSavedSheet(entry);
+    refreshList();
+    setStatus(complete ? "ready" : "", complete ? "SAVED" : "DRAFT SAVED");
+    $("tLabel").textContent = "Saved — hold the button for the next part";
+  });
+}
+function summaryText(f){
+  var bits = [];
+  FIELD_ORDER.forEach(function(k){ if(f[k] && f[k].value) bits.push(f[k].value); });
+  return bits.join(" · ") || "Unnamed part";
+}
+function showSavedSheet(entry){
+  var complete = entry.status === "complete";
+  var missing = FIELD_ORDER.filter(function(k){ return !(entry.fields[k] && entry.fields[k].value && entry.fields[k].state === "filled"); });
+  $("savedTitle").textContent = complete ? "ENTRY SAVED" : "SAVED AS DRAFT";
+  $("savedTick").classList.toggle("draft", !complete);
+  $("savedSummary").textContent = (entry.fields.part ? entry.fields.part.value : "Unnamed part") +
+    (entry.fields.vehicle ? " — " + entry.fields.vehicle.value : "");
+  var missEl = $("savedMissing");
+  if(!complete){
+    missEl.hidden = false;
+    missEl.textContent = "Still missing: " + missing.map(function(k){ return FIELD_NAMES[k]; }).join(" · ") + " — fix at the desk, the walk keeps moving.";
+  }else if(entry.blurry){
+    missEl.hidden = false;
+    missEl.textContent = "Photo looks blurry — retake?";
+  }else{ missEl.hidden = true; missEl.textContent = ""; }
+  $("savedStock").textContent = "STOCK № " + entry.stockNo + " · ADDED TO YARD LIST";
+  $("savedPhotoRow").hidden = !(entry.photoBlob || entry.spareBlob);
+  $("swapPhotoBtn").style.display = entry.spareBlob ? "" : "none";
+  openSheet($("savedSheet"));
+}
+
+/* ---------- counts, tally, offline strip ---------- */
+function renderCounts(){
+  $("entriesCount").textContent = state.todayCount + "/" + BRAND.dayGoal + " today";
+  $("lpSub").textContent = state.todayCount + (state.todayCount === 1 ? " part" : " parts");
+}
+function renderOfflineStrip(){
+  var strip = $("offlineStrip");
+  if(!state.online){
+    strip.classList.remove("hidden","online");
+    $("offlineText").textContent = "Offline · " + state.queueCount + " scans queued — saving as normal";
+  }else if(state.queueCount > 0){
+    strip.classList.remove("hidden");
+    strip.classList.add("online");
+    $("offlineText").textContent = "Back online · " + state.queueCount + " ready";
+  }else{
+    strip.classList.add("hidden");
+    strip.classList.remove("online");
+  }
+}
+window.addEventListener("online", function(){ state.online = true; renderOfflineStrip(); });
+window.addEventListener("offline", function(){ state.online = false; renderOfflineStrip(); });
+
+/* ---------- sheets & pages ---------- */
+function openSheet(sh){
+  closeSheets(true);
+  sh.classList.add("open");
+  $("scrim").classList.add("on");
+}
+function closeSheets(keepScrim){
+  $("savedSheet").classList.remove("open");
+  $("editSheet").classList.remove("open");
+  if(!keepScrim) $("scrim").classList.remove("on");
+}
+$("scrim").addEventListener("click", function(){ closeSheets(); });
+function openPage(page){
+  closeSheets();
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("open"); });
+  page.classList.add("open");
+}
+function closePages(){
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("open"); });
+}
+document.querySelectorAll("[data-close-page]").forEach(function(b){
+  b.addEventListener("click", closePages);
+});
+$("entriesPill").addEventListener("click", function(){ refreshList(); openPage($("listPage")); });
+$("viewListBtn").addEventListener("click", function(){ refreshList(); openPage($("listPage")); });
+$("nextPartBtn").addEventListener("click", function(){
+  closeSheets();
+  FIELD_ORDER.forEach(function(k){ delete fields[k]; renderField(k); });
+  resetTranscript("Hold the big button and talk the part in…");
+  setStatus("", "IDLE");
+  $("tLabel").textContent = "Live · keeping yard words only";
+  $("camera").classList.remove("locked");
+  $("focusFrame").classList.remove("locked");
+  $("focusTag").textContent = camOK ? "POINT AT THE PART" : "NO CAMERA";
+  $("sharpChip").textContent = "BEST FRAME · —";
+  $("spareBtn").classList.remove("show","active");
+  window.scrollTo(0,0);
+});
+$("navYard").addEventListener("click", function(){ renderYard(); openPage($("yardPage")); });
+$("navSettings").addEventListener("click", function(){ renderSettings(); openPage($("settingsPage")); });
+$("navHelp").addEventListener("click", function(){ openPage($("helpPage")); });
+$("permHelpBtn").addEventListener("click", function(){ openPage($("helpPage")); });
+$("retryCamBtn").addEventListener("click", function(){ startCamera(); });
+$("swapPhotoBtn").addEventListener("click", function(){
+  if(!state.lastEntryId) return;
+  swapEntryPhoto(state.lastEntryId).then(function(){ closeSheets(); toast("Photo swapped — the other frame is now the keeper.", true); refreshList(); });
+});
+$("retakeBtn").addEventListener("click", function(){ closeSheets(); $("fileInput").click(); });
+$("filePhotoBtn").addEventListener("click", function(){ $("fileInput").click(); });
+$("fileInput").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  this.value = "";
+  if(!file) return;
+  /* file-input fallback: build a draft entry around the chosen photo */
+  FIELD_ORDER.forEach(function(k){ /* keep whatever is currently in the fields */ });
+  var entry = {
+    id: uuid(), stockNo: mintStockNo(), createdAt: Date.now(),
+    fields: {}, status: "draft", transcript: state.transcriptWords.slice(),
+    unheard: state.unheard.slice(), sharpPct: 0, blurry: false,
+    exported: false, aiNote: "", photoBlob: file
+  };
+  FIELD_ORDER.forEach(function(k){ if(fields[k]) entry.fields[k] = { value: fields[k].value, state: fields[k].state }; });
+  entry.status = isComplete() ? "complete" : "draft";
+  idbPut("entries", entry).then(function(){
+    return idbPut("queue", { id: entry.id, entryId: entry.id, kind: "awaiting-export", createdAt: entry.createdAt });
+  }).then(function(){
+    state.lastEntryId = entry.id;
+    state.todayCount++; state.queueCount++;
+    renderCounts(); renderOfflineStrip();
+    showSavedSheet(entry);
+    refreshList();
+    toast("Photo saved as " + entry.stockNo + " — tap the fields to finish it.", true);
+  });
+});
+function swapEntryPhoto(id){
+  return idbGet("entries", id).then(function(e){
+    if(!e || !e.photoBlob || !e.spareBlob) return;
+    var t = e.photoBlob; e.photoBlob = e.spareBlob; e.spareBlob = t;
+    return idbPut("entries", e);
+  });
+}
+/* spare button during a hold: the OTHER frame becomes the keeper on save */
+$("spareBtn").addEventListener("click", function(){
+  if(state.holding){
+    state.useSpare = !state.useSpare;
+    $("spareBtn").classList.toggle("active", state.useSpare);
+    $("spareLabel").textContent = state.useSpare ? "IN USE" : "SPARE";
+    var fl = $("flash"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+  }else if(state.lastEntryId){
+    swapEntryPhoto(state.lastEntryId).then(function(){ toast("Photo swapped on the last entry.", true); refreshList(); });
+  }
+});
+
+/* ---------- hold button wiring ---------- */
+var holdBtn = $("holdBtn");
+holdBtn.addEventListener("pointerdown", function(e){
+  try{ holdBtn.setPointerCapture(e.pointerId); }catch(err){}
+  startHold(e);
+});
+holdBtn.addEventListener("pointerup", endHold);
+holdBtn.addEventListener("pointercancel", endHold);
+holdBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+/* ---------- sunlight ---------- */
+$("sunBtn").addEventListener("click", function(){
+  state.sunlight = !state.sunlight;
+  $("screen").classList.toggle("sunlight", state.sunlight);
+  this.setAttribute("aria-pressed", state.sunlight ? "true" : "false");
+});
+
+/* ---------- clock ---------- */
+function tickClock(){
+  var d = new Date(), h = d.getHours() % 12; if(h === 0) h = 12;
+  var m = d.getMinutes();
+  $("clock").textContent = h + ":" + (m < 10 ? "0" : "") + m;
+}
+tickClock(); setInterval(tickClock, 20000);
+
+/* =====================================================================
+   FIELD-FIX SHEET — tap a field, pick / type / re-say. Keyboard last.
+   ===================================================================== */
+var editingKey = null;
+var editingEntryId = null; /* when set, edits apply to a saved entry (from the list) */
+function onFieldTap(key){
+  if(fields[key] && fields[key].state === "suggested"){
+    /* one tap confirms an AI suggestion */
+    setField(key, fields[key].value, "filled", true);
+    toast(FIELD_NAMES[key] + " confirmed: " + fields[key].value, true);
+    return;
+  }
+  editingKey = key; editingEntryId = null;
+  openEditSheet(key, fields[key] ? fields[key].value : null);
+}
+function openEditSheet(key, currentValue){
+  $("editTitle").textContent = "Fix · " + FIELD_NAMES[key] + (currentValue ? " — now: " + currentValue : " — not set yet");
+  $("editTypeInput").value = "";
+  $("editTypeInput").placeholder = key === "price" ? "…or type it, e.g. 120" : "…or type it";
+  var box = $("editOpts");
+  box.innerHTML = "";
+  var opts = [];
+  if(key === "part") opts = PART_OPTIONS.slice();
+  else if(key === "vehicle") opts = VEHICLE_MODELS.slice();
+  else if(key === "fitment") opts = FITMENT_OPTIONS.slice();
+  else if(key === "condition") opts = CONDITION_OPTIONS.slice();
+  else if(key === "price") opts = PRICE_OPTIONS.slice();
+  else if(key === "location"){
+    var rec = recentLocations();
+    var last = lsGet("bitzscan.lastLocation", null);
+    var seen = {};
+    if(last) { opts.push("Same as last part — " + last); seen[last] = 1; }
+    rec.forEach(function(r){ if(!seen[r]){ opts.push(r); seen[r] = 1; } });
+    allLocationNames().forEach(function(n){ if(!seen[n]){ opts.push(n); seen[n] = 1; } });
+    opts.push("+ New location");
+  }
+  opts.forEach(function(opt){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = opt;
+    if(currentValue && opt === currentValue) b.classList.add("sel");
+    if(opt === "+ New location") b.classList.add("wide");
+    b.addEventListener("click", function(){
+      if(key === "location" && opt === "+ New location"){
+        var inp = $("editTypeInput");
+        inp.placeholder = "Type the new location name";
+        inp.focus();
+        inp.dataset.newLocation = "1";
+        toast("Type the new location, then tap Set — it joins the yard map.");
+        return;
+      }
+      var val = opt;
+      if(key === "location" && opt.indexOf("Same as last part — ") === 0) val = opt.replace("Same as last part — ", "");
+      applyFieldEdit(key, val);
+    });
+    box.appendChild(b);
+  });
+  if(key === "vehicle"){
+    var refTitle = document.createElement("p");
+    refTitle.className = "opt-title"; refTitle.textContent = "Refine — tap to add";
+    refTitle.style.margin = "0 0 8px";
+    box.appendChild(refTitle);
+    VEHICLE_REFINEMENTS.forEach(function(rf){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = "+ " + rf;
+      b.addEventListener("click", function(){
+        var cur = currentEditValue(key);
+        if(!cur){ toast("Pick the model first, then refine it."); return; }
+        if(cur.indexOf(rf) >= 0) return;
+        applyFieldEdit(key, cur + " · " + rf);
+      });
+      box.appendChild(b);
+    });
+  }
+  openSheet($("editSheet"));
+}
+function currentEditValue(key){
+  if(editingEntryId) return null; /* handled by caller via entry */
+  return fields[key] ? fields[key].value : null;
+}
+function applyFieldEdit(key, val){
+  if(editingEntryId){
+    var id = editingEntryId;
+    idbGet("entries", id).then(function(e){
+      if(!e) return;
+      e.fields[key] = { value: val, state: "filled" };
+      if(key === "location") noteLocationUsed(val);
+      e.status = FIELD_ORDER.every(function(k){ return e.fields[k] && e.fields[k].value && e.fields[k].state === "filled"; }) ? "complete" : "draft";
+      idbPut("entries", e).then(function(){ refreshList(); });
+    });
+  }else{
+    if(key === "location"){
+      var isNew = $("editTypeInput").dataset.newLocation === "1";
+      if(isNew && allLocationNames().indexOf(val) < 0){
+        locations[0].spots.push(val);
+        saveLocations();
+      }
+      delete $("editTypeInput").dataset.newLocation;
+    }
+    setField(key, val, "filled", true);
+  }
+  closeSheets();
+}
+$("editTypeBtn").addEventListener("click", function(){
+  if(!editingKey) return;
+  var v = $("editTypeInput").value.trim();
+  if(!v) return;
+  if(editingKey === "price" && v !== "No price yet" && v.charAt(0) !== BRAND.currency && /^\d+$/.test(v)) v = BRAND.currency + v;
+  applyFieldEdit(editingKey, v);
+});
+$("editSkip").addEventListener("click", function(){ closeSheets(); });
+$("editClear").addEventListener("click", function(){
+  if(!editingKey) return;
+  if(editingEntryId){
+    var id = editingEntryId, key = editingKey;
+    idbGet("entries", id).then(function(e){
+      if(!e) return;
+      delete e.fields[key];
+      e.status = "draft";
+      idbPut("entries", e).then(function(){ refreshList(); });
+    });
+  }else{
+    setField(editingKey, null);
+  }
+  closeSheets();
+});
+$("editResay").addEventListener("click", function(){
+  var key = editingKey;
+  closeSheets();
+  if(!SR){
+    toast("This phone's browser has no live speech-to-text — type it, or use Transcribe with AI on the saved entry.");
+    setTimeout(function(){ onFieldTapResume(key); }, 60);
+    return;
+  }
+  toast("Listening for " + FIELD_NAMES[key] + " — say it now…");
+  setStatus("listening", "RE-SAY");
+  try{
+    var r = new SR();
+    r.continuous = false; r.interimResults = false; r.lang = "en-AU";
+    r.onresult = function(ev){
+      var txt = ev.results[0][0].transcript;
+      matchTranscript(txt, true);
+      setStatus("", "IDLE");
+    };
+    r.onerror = function(){ setStatus("", "IDLE"); toast("Didn't catch that — tap the field and pick from the list."); };
+    r.onend = function(){ if($("statusText").textContent === "RE-SAY") setStatus("", "IDLE"); };
+    r.start();
+  }catch(e){ setStatus("", "IDLE"); }
+});
+function onFieldTapResume(key){
+  editingKey = key; editingEntryId = null;
+  openEditSheet(key, fields[key] ? fields[key].value : null);
+  setTimeout(function(){ $("editTypeInput").focus(); }, 350);
+}
+
+/* =====================================================================
+   TODAY'S LIST + EXPORT + per-entry AI buttons
+   ===================================================================== */
+var urlCache = {};
+function blobUrl(blob, id){
+  if(!blob) return null;
+  if(urlCache[id]) return urlCache[id];
+  urlCache[id] = URL.createObjectURL(blob);
+  return urlCache[id];
+}
+function isToday(ts){
+  var a = new Date(ts), b = new Date();
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+function refreshList(){
+  return idbAll("entries").then(function(all){
+    all.sort(function(a,b){ return b.createdAt - a.createdAt; });
+    var todays = all.filter(function(e){ return isToday(e.createdAt); });
+    state.todayCount = todays.length;
+    state.queueCount = all.filter(function(e){ return !e.exported; }).length;
+    renderCounts(); renderOfflineStrip(); renderMeter(all.length);
+    var wrap = $("lpItems");
+    wrap.innerHTML = "";
+    if(!todays.length){
+      var empty = document.createElement("div");
+      empty.className = "empty-note";
+      empty.textContent = "No parts scanned yet today. Point the camera at a part, hold the big button, talk it in, let go — it lands here.";
+      wrap.appendChild(empty);
+      return;
+    }
+    todays.forEach(function(e, idx){ wrap.appendChild(entryRow(e, idx === 0)); });
+  }).catch(function(){ /* IndexedDB unavailable — list stays empty, saves still attempted */ });
+}
+function entryRow(e, fresh){
+  var div = document.createElement("div");
+  var complete = e.status === "complete";
+  div.className = "lp-item" + (fresh ? (complete ? " fresh" : " freshdraft") : "");
+  var missing = FIELD_ORDER.filter(function(k){ return !(e.fields[k] && e.fields[k].value && e.fields[k].state === "filled"); });
+  var r1 = document.createElement("div"); r1.className = "r1";
+  var b = document.createElement("b"); b.textContent = e.fields.part ? e.fields.part.value : "Unnamed part";
+  var pr = document.createElement("span"); pr.className = "pr";
+  pr.textContent = e.fields.price ? e.fields.price.value : "—";
+  r1.appendChild(b); r1.appendChild(pr);
+  var r2 = document.createElement("div"); r2.className = "r2";
+  r2.textContent = [e.fields.vehicle && e.fields.vehicle.value, e.fields.fitment && e.fields.fitment.value, e.fields.condition && e.fields.condition.value]
+    .filter(Boolean).join(" · ") || "Details to finish at the desk";
+  var r3 = document.createElement("div"); r3.className = "r3";
+  r3.appendChild(document.createTextNode((e.fields.location ? e.fields.location.value + " · " : "") + e.stockNo + (complete ? "" : " · ")));
+  if(!complete){
+    var tag = document.createElement("span"); tag.className = "draft-tag";
+    tag.textContent = "DRAFT — " + missing.length + " TO FIX";
+    r3.appendChild(tag);
+  }
+  if(e.blurry){
+    var bt = document.createElement("span"); bt.className = "draft-tag";
+    bt.textContent = " · PHOTO BLURRY — RETAKE?";
+    r3.appendChild(bt);
+  }
+  div.appendChild(r1); div.appendChild(r2); div.appendChild(r3);
+  if(e.photoBlob){
+    var img = document.createElement("img");
+    img.className = "thumb"; img.alt = "Photo of " + (e.fields.part ? e.fields.part.value : "the part");
+    img.src = blobUrl(e.photoBlob, e.id + "-photo");
+    div.appendChild(img);
+  }
+  if(e.aiNote){
+    var note = document.createElement("p"); note.className = "note"; note.textContent = e.aiNote;
+    div.appendChild(note);
+  }
+  var acts = document.createElement("div"); acts.className = "acts";
+  /* fix buttons for missing/suggested fields */
+  FIELD_ORDER.forEach(function(k){
+    var f = e.fields[k];
+    if(!f || !f.value){
+      var fb = document.createElement("button"); fb.type = "button";
+      fb.textContent = "Fix " + FIELD_NAMES[k];
+      fb.addEventListener("click", function(){
+        editingKey = k; editingEntryId = e.id;
+        closePages();
+        setTimeout(function(){ openEditSheetForEntry(k, e); }, 30);
+      });
+      acts.appendChild(fb);
+    }else if(f.state === "suggested"){
+      var sb = document.createElement("button"); sb.type = "button"; sb.className = "ai";
+      sb.textContent = "Confirm " + FIELD_NAMES[k] + ": " + f.value;
+      sb.addEventListener("click", function(){
+        idbGet("entries", e.id).then(function(en){
+          if(!en) return;
+          en.fields[k] = { value: f.value, state: "filled" };
+          en.status = FIELD_ORDER.every(function(kk){ return en.fields[kk] && en.fields[kk].value && en.fields[kk].state === "filled"; }) ? "complete" : "draft";
+          idbPut("entries", en).then(refreshList);
+        });
+      });
+      acts.appendChild(sb);
+    }
+  });
+  if(e.spareBlob){
+    var sw = document.createElement("button"); sw.type = "button"; sw.textContent = "Use other photo";
+    sw.addEventListener("click", function(){ swapEntryPhoto(e.id).then(refreshList); });
+    acts.appendChild(sw);
+  }
+  var aiBtn = document.createElement("button"); aiBtn.type = "button"; aiBtn.className = "ai"; aiBtn.textContent = "AI fill";
+  aiBtn.addEventListener("click", function(){ aiFillEntry(e.id, aiBtn); });
+  acts.appendChild(aiBtn);
+  if(e.audioBlob){
+    var trBtn = document.createElement("button"); trBtn.type = "button"; trBtn.className = "ai"; trBtn.textContent = "Transcribe with AI";
+    trBtn.addEventListener("click", function(){ aiTranscribeEntry(e.id, trBtn); });
+    acts.appendChild(trBtn);
+  }
+  var del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Delete";
+  del.addEventListener("click", function(){
+    idbDel("entries", e.id).then(function(){ return idbDel("queue", e.id); }).then(refreshList);
+  });
+  acts.appendChild(del);
+  div.appendChild(acts);
+  return div;
+}
+function openEditSheetForEntry(key, entry){
+  /* load the entry's fields into the scanner panel so the sheet edits in context */
+  FIELD_ORDER.forEach(function(k){
+    if(entry.fields[k]) fields[k] = { value: entry.fields[k].value, state: entry.fields[k].state };
+    else delete fields[k];
+    renderField(k);
+  });
+  state.lastEntryId = entry.id;
+  openEditSheet(key, entry.fields[key] ? entry.fields[key].value : null);
+}
+function renderMeter(count){
+  var el = $("storageMeter");
+  var pct = Math.round(count / QUEUE_CAP * 100);
+  el.classList.toggle("warn", count >= QUEUE_CAP * 0.8);
+  var txt = "Storage: " + count + " of ~" + QUEUE_CAP + " entries on this phone";
+  if(count >= QUEUE_CAP * 0.8) txt += " — 80% full: export for the desk soon so old scans can be cleared.";
+  if("storage" in navigator && navigator.storage.estimate){
+    navigator.storage.estimate().then(function(est){
+      var mb = est.usage ? (est.usage / 1048576).toFixed(1) : "0";
+      el.innerHTML = "";
+      el.appendChild(document.createTextNode(txt + " · ~" + mb + " MB used by the app"));
+      var bar = document.createElement("div"); bar.className = "bar";
+      var fill = document.createElement("i"); fill.style.width = Math.min(100, pct) + "%";
+      bar.appendChild(fill); el.appendChild(bar);
+    }).catch(function(){ el.textContent = txt; });
+  }else el.textContent = txt;
+}
+function entryForExport(e){
+  var o = { stockNo: e.stockNo, capturedAt: new Date(e.createdAt).toISOString(), status: e.status };
+  FIELD_ORDER.forEach(function(k){ o[k] = e.fields[k] ? e.fields[k].value : ""; });
+  o.transcript = (e.transcript || []).map(function(w){ return w.word; }).join(" ");
+  o.unheard = (e.unheard || []).join(" ");
+  o.photoSharpPct = e.sharpPct || 0;
+  o.photoBlurry = !!e.blurry;
+  o.hasPhoto = !!e.photoBlob;
+  o.hasAudio = !!e.audioBlob;
+  return o;
+}
+function download(name, content, type){
+  var blob = new Blob([content], { type: type });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 800);
+}
+function markAllExported(all){
+  var jobs = all.filter(function(e){ return !e.exported; }).map(function(e){
+    e.exported = true;
+    return idbPut("entries", e).then(function(){ return idbDel("queue", e.id); });
+  });
+  return Promise.all(jobs);
+}
+$("exportJsonBtn").addEventListener("click", function(){
+  idbAll("entries").then(function(all){
+    all.sort(function(a,b){ return a.createdAt - b.createdAt; });
+    download("bitzscan-entries.json", JSON.stringify({ yard: BRAND.yardName, exportedAt: new Date().toISOString(), entries: all.map(entryForExport) }, null, 2), "application/json");
+    return markAllExported(all);
+  }).then(function(){ refreshList(); toast("Exported — the queue is clear.", true); });
+});
+$("exportCsvBtn").addEventListener("click", function(){
+  idbAll("entries").then(function(all){
+    all.sort(function(a,b){ return a.createdAt - b.createdAt; });
+    var cols = ["stockNo","capturedAt","status","part","vehicle","fitment","condition","location","price","transcript","unheard","photoSharpPct","photoBlurry","hasPhoto","hasAudio"];
+    var esc = function(v){ return '"' + String(v === undefined ? "" : v).replace(/"/g,'""') + '"'; };
+    var lines = [cols.join(",")];
+    all.map(entryForExport).forEach(function(o){ lines.push(cols.map(function(c){ return esc(o[c]); }).join(",")); });
+    download("bitzscan-entries.csv", lines.join("\n"), "text/csv");
+    return markAllExported(all);
+  }).then(function(){ refreshList(); toast("Exported — the queue is clear.", true); });
+});
+
+/* =====================================================================
+   YARD MAP EDITOR — groups + spots, all data, rename/reorder/delete
+   ===================================================================== */
+function renderYard(){
+  var wrap = $("yardGroups");
+  wrap.innerHTML = "";
+  locations.forEach(function(g, gi){
+    var card = document.createElement("div");
+    card.className = "card loc-group";
+    var head = document.createElement("div"); head.className = "lg-head";
+    var b = document.createElement("b"); b.textContent = g.group;
+    var del = document.createElement("button"); del.type = "button"; del.textContent = "Delete group";
+    del.addEventListener("click", function(){
+      locations.splice(gi, 1);
+      if(!locations.length) locations.push({ group:"Locations", spots:[] });
+      saveLocations(); renderYard();
+    });
+    head.appendChild(b); head.appendChild(del);
+    card.appendChild(head);
+    g.spots.forEach(function(spot, si){
+      var row = document.createElement("div"); row.className = "spot-row";
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = spot;
+      row.appendChild(nm);
+      var up = document.createElement("button"); up.type = "button"; up.textContent = "↑"; up.setAttribute("aria-label", "Move " + spot + " up");
+      up.addEventListener("click", function(){
+        if(si === 0) return;
+        var t = g.spots[si-1]; g.spots[si-1] = g.spots[si]; g.spots[si] = t;
+        saveLocations(); renderYard();
+      });
+      var dn = document.createElement("button"); dn.type = "button"; dn.textContent = "↓"; dn.setAttribute("aria-label", "Move " + spot + " down");
+      dn.addEventListener("click", function(){
+        if(si >= g.spots.length - 1) return;
+        var t = g.spots[si+1]; g.spots[si+1] = g.spots[si]; g.spots[si] = t;
+        saveLocations(); renderYard();
+      });
+      var ren = document.createElement("button"); ren.type = "button"; ren.textContent = "✎"; ren.setAttribute("aria-label", "Rename " + spot);
+      ren.addEventListener("click", function(){
+        var input = document.createElement("input");
+        input.type = "text"; input.value = spot; input.setAttribute("aria-label", "New name for " + spot);
+        row.replaceChild(input, nm);
+        input.focus(); input.select();
+        var commit = function(){
+          var v = input.value.trim();
+          if(v){ g.spots[si] = v; saveLocations(); }
+          renderYard();
+        };
+        input.addEventListener("blur", commit);
+        input.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); commit(); } });
+      });
+      var delS = document.createElement("button"); delS.type = "button"; delS.className = "del"; delS.textContent = "✕"; delS.setAttribute("aria-label", "Delete " + spot);
+      delS.addEventListener("click", function(){
+        g.spots.splice(si, 1);
+        saveLocations(); renderYard();
+      });
+      row.appendChild(up); row.appendChild(dn); row.appendChild(ren); row.appendChild(delS);
+      card.appendChild(row);
+    });
+    var addRow = document.createElement("div"); addRow.className = "add-row"; addRow.style.marginBottom = "0";
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.placeholder = "Add a spot in " + g.group + "…"; inp.setAttribute("aria-label", "New spot in " + g.group);
+    var addBtn = document.createElement("button");
+    addBtn.type = "button"; addBtn.className = "btn-primary"; addBtn.textContent = "Add";
+    var doAdd = function(){
+      var v = inp.value.trim();
+      if(!v) return;
+      g.spots.push(v); saveLocations(); renderYard();
+    };
+    addBtn.addEventListener("click", doAdd);
+    inp.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); doAdd(); } });
+    addRow.appendChild(inp); addRow.appendChild(addBtn);
+    card.appendChild(addRow);
+    wrap.appendChild(card);
+  });
+}
+$("addGroupBtn").addEventListener("click", function(){
+  var v = $("newGroupName").value.trim();
+  if(!v) return;
+  locations.push({ group: v, spots: [] });
+  $("newGroupName").value = "";
+  saveLocations(); renderYard();
+});
+
+/* =====================================================================
+   SETTINGS + GEMINI — opt-in only. No key in code. No auto calls.
+   ===================================================================== */
+function pacificDateStr(){
+  try{
+    return new Intl.DateTimeFormat("en-CA", { timeZone:"America/Los_Angeles", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+  }catch(e){
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+  }
+}
+function aiUseToday(){
+  var rec = lsGet("bitzscan.aiUse", null);
+  if(!rec || rec.date !== pacificDateStr()) return 0;
+  return rec.count || 0;
+}
+function bumpAiUse(){
+  lsSet("bitzscan.aiUse", { date: pacificDateStr(), count: aiUseToday() + 1 });
+  renderAiCounter();
+}
+function currentModel(){
+  var custom = lsGetRaw("bitzscan.modelCustom");
+  if(custom && custom.trim()) return custom.trim();
+  var sel = lsGetRaw("bitzscan.modelSel") || "lite";
+  return AI_MODELS[sel] || AI_MODELS.lite;
+}
+function dailyLimitForModel(){
+  var m = currentModel();
+  if(m === AI_MODELS.flash) return AI_MODELS.dailyFree.flash;
+  return AI_MODELS.dailyFree.lite;
+}
+function renderAiCounter(){
+  var n = aiUseToday(), lim = dailyLimitForModel();
+  $("aiUseLine").textContent = "AI calls today: " + n + " of ~" + lim + " free (resets midnight Pacific)";
+  $("aiCounterSub").textContent = getKey() ? ("AI calls today: " + n + "/" + lim) : "AI off — no key";
+}
+function getKey(){ return lsGetRaw("bitzscan.geminiKey"); }
+function renderSettings(){
+  var has = !!getKey();
+  var ks = $("keyStatus");
+  ks.textContent = has ? "Key set" : "No key set";
+  ks.classList.toggle("set", has);
+  $("apiKeyInput").value = "";
+  var sel = lsGetRaw("bitzscan.modelSel") || "lite";
+  document.querySelectorAll("#modelSeg button").forEach(function(b){
+    b.classList.toggle("sel", b.getAttribute("data-model") === sel && !lsGetRaw("bitzscan.modelCustom"));
+  });
+  $("modelCustom").value = lsGetRaw("bitzscan.modelCustom") || "";
+  $("aiSessionSwitch").setAttribute("aria-checked", state.aiSession ? "true" : "false");
+  renderAiCounter();
+}
+$("saveKeyBtn").addEventListener("click", function(){
+  var v = $("apiKeyInput").value.trim();
+  if(!v){ toast("Paste the key first — it's stored only on this phone."); return; }
+  lsSetRaw("bitzscan.geminiKey", v);
+  $("apiKeyInput").value = "";
+  renderSettings();
+  toast("Key saved on this phone. AI still only runs when you tap it.", true);
+});
+$("clearKeyBtn").addEventListener("click", function(){
+  lsDel("bitzscan.geminiKey");
+  state.aiSession = false;
+  $("aiOnChip").classList.remove("on");
+  renderSettings();
+  toast("Key cleared from this phone.");
+});
+document.querySelectorAll("#modelSeg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    lsSetRaw("bitzscan.modelSel", b.getAttribute("data-model"));
+    lsDel("bitzscan.modelCustom");
+    renderSettings();
+  });
+});
+$("modelCustom").addEventListener("change", function(){
+  var v = this.value.trim();
+  if(v) lsSetRaw("bitzscan.modelCustom", v); else lsDel("bitzscan.modelCustom");
+  renderSettings();
+});
+$("aiSessionSwitch").addEventListener("click", function(){
+  if(!state.aiSession && !getKey()){
+    toast("Add your free Gemini key first — AI can't run without it.");
+    return;
+  }
+  state.aiSession = !state.aiSession;
+  this.setAttribute("aria-checked", state.aiSession ? "true" : "false");
+  $("aiOnChip").classList.toggle("on", state.aiSession);
+  if(state.aiSession) toast("AI is ON for this session — it still only fills entries you tap.", true);
+});
+
+/* ---------- the actual Gemini calls (explicit taps only) ---------- */
+function blobToBase64(blob){
+  return new Promise(function(res, rej){
+    var r = new FileReader();
+    r.onload = function(){ res(String(r.result).split(",")[1]); };
+    r.onerror = rej;
+    r.readAsDataURL(blob);
+  });
+}
+function shrinkForAI(blob){
+  /* JPEG ≤500KB, EXIF stripped by re-encoding through canvas */
+  return createImageBitmap(blob).then(function(bmp){
+    var scale = Math.min(1, 1024 / Math.max(bmp.width, bmp.height));
+    var w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+    return new Promise(function(res){ c.toBlob(res, "image/jpeg", 0.8); });
+  }).then(function(b){
+    if(b && b.size <= 500 * 1024) return b;
+    if(!b) return blob;
+    return createImageBitmap(b).then(function(bmp){
+      var c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * 0.6); c.height = Math.round(bmp.height * 0.6);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function(res){ c.toBlob(res, "image/jpeg", 0.65); });
+    });
+  }).catch(function(){ return blob; });
+}
+function geminiCall(parts, btn){
+  var key = getKey();
+  if(!key){
+    toast("No Gemini key set — add your yard's free key in AI · Settings first.");
+    openPage($("settingsPage")); renderSettings();
+    return Promise.reject(new Error("no-key"));
+  }
+  var model = currentModel();
+  var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+  var body = JSON.stringify({
+    contents: [{ parts: parts }],
+    generationConfig: { temperature: 0 }
+  });
+  function attempt(retried){
+    bumpAiUse();
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
+    return fetch(url, { method:"POST", headers:{ "Content-Type":"application/json", "x-goog-api-key": key }, body: body, signal: ctrl ? ctrl.signal : undefined })
+      .then(function(resp){
+        if(timer) clearTimeout(timer);
+        if(!resp.ok){
+          var retryable = (resp.status === 429 || resp.status === 500 || resp.status === 503);
+          if(retryable && !retried) return attempt(true);
+          var err = new Error("http-" + resp.status);
+          err.status = resp.status;
+          throw err;
+        }
+        return resp.json();
+      })
+      .catch(function(err){
+        if(timer) clearTimeout(timer);
+        if(err && err.name === "AbortError"){
+          if(!retried) return attempt(true);
+          throw new Error("timeout");
+        }
+        throw err;
+      });
+  }
+  if(btn){ btn.disabled = true; btn.textContent = "Asking Gemini…"; }
+  return attempt(false).then(function(json){
+    if(btn){ btn.disabled = false; }
+    var cand = json && json.candidates && json.candidates[0];
+    var txt = "";
+    if(cand && cand.content && cand.content.parts){
+      cand.content.parts.forEach(function(p){ if(p.text) txt += p.text; });
+    }
+    return txt;
+  }).catch(function(err){
+    if(btn){ btn.disabled = false; btn.textContent = "AI fill"; }
+    throw err;
+  });
+}
+function aiErrorToast(err, entryId, noteText){
+  if(err && err.message === "no-key") return;
+  var msg;
+  if(err && err.status === 429) msg = "AI limit reached for today — keep scanning by hand, try again after midnight Pacific";
+  else if(err && err.status === 400) msg = "Gemini rejected that request (400) — the entry is untouched.";
+  else msg = "AI didn't answer — the entry stays as-is, photo and words intact.";
+  toast(msg);
+  if(entryId){
+    idbGet("entries", entryId).then(function(e){
+      if(!e) return;
+      e.aiNote = noteText;
+      idbPut("entries", e).then(refreshList);
+    });
+  }
+}
+function aiFillEntry(id, btn){
+  idbGet("entries", id).then(function(e){
+    if(!e){ return; }
+    if(!e.photoBlob){ toast("No photo on this entry — AI fill needs the photo. Fill it by tap instead."); return; }
+    var words = (e.transcript || []).map(function(w){ return w.word; }).join(" ");
+    shrinkForAI(e.photoBlob).then(function(small){
+      return blobToBase64(small).then(function(b64){
+        var prompt = "You are helping catalogue a used car part at an Australian wrecking yard. Look at the photo and the yard worker's words. " +
+          "Reply with STRICT JSON only, no markdown: {\"part\":\"generic part name or unknown\",\"condition\":\"Good|Fair|Damaged|For parts only|unknown\",\"confidence\":{\"part\":0.0,\"condition\":0.0},\"unheard\":[]} " +
+          "Rules: generic part names only (e.g. Alternator, Headlight). Never invent a part number or code. \"unknown\" is a valid answer. " +
+          "Do NOT return fitment, location or price. Worker's words: " + (words || "(none)");
+        return geminiCall([
+          { text: prompt },
+          { inline_data: { mime_type: "image/jpeg", data: b64 } }
+        ], btn);
+      });
+    }).then(function(txt){
+      var parsed = null;
+      try{ parsed = JSON.parse(txt.replace(/```json|```/g, "").trim()); }catch(err){}
+      if(!parsed){ toast("AI replied in a shape BitzScan can't use — entry untouched."); return; }
+      idbGet("entries", id).then(function(en){
+        if(!en) return;
+        var conf = parsed.confidence || {};
+        if(parsed.part && parsed.part !== "unknown" && (conf.part === undefined || conf.part >= 0.4)){
+          en.fields.part = { value: String(parsed.part), state: "suggested" };
+        }
+        if(parsed.condition && parsed.condition !== "unknown" && CONDITION_OPTIONS.indexOf(parsed.condition) >= 0 && (conf.condition === undefined || conf.condition >= 0.4)){
+          en.fields.condition = { value: parsed.condition, state: "suggested" };
+        }
+        if(Array.isArray(parsed.unheard) && parsed.unheard.length){
+          en.unheard = (en.unheard || []).concat(parsed.unheard.map(String));
+        }
+        en.aiNote = "AI suggested " + [parsed.part && parsed.part !== "unknown" ? "part “" + parsed.part + "”" : null, parsed.condition && parsed.condition !== "unknown" ? "condition “" + parsed.condition + "”" : null].filter(Boolean).join(" and ") + " — tap Confirm on the entry to accept. Fitment, location and price are never AI-set.";
+        idbPut("entries", en).then(function(){
+          refreshList();
+          toast("AI suggestions landed amber on the entry — confirm the ones that look right.", true);
+        });
+      });
+    }).catch(function(err){ aiErrorToast(err, id, "AI fill didn't complete — entry kept as-is, photo and words intact."); });
+  });
+}
+function aiTranscribeEntry(id, btn){
+  idbGet("entries", id).then(function(e){
+    if(!e || !e.audioBlob){ toast("No recorded voice on this entry."); return; }
+    blobToBase64(e.audioBlob).then(function(b64){
+      return geminiCall([
+        { text: "Transcribe this yard worker's voice note exactly, word for word. Reply with the transcript text only." },
+        { inline_data: { mime_type: e.audioMime || e.audioBlob.type || "audio/webm", data: b64 } }
+      ], btn);
+    }).then(function(txt){
+      txt = (txt || "").trim();
+      if(!txt){ toast("AI heard nothing it could write down — entry untouched."); return; }
+      idbGet("entries", id).then(function(en){
+        if(!en) return;
+        /* run the matcher in a sandbox: deep-copy the live panel fields,
+           swap in this entry's fields, match, then restore the panel */
+        var savedFields = {};
+        FIELD_ORDER.forEach(function(k){
+          if(fields[k]) savedFields[k] = { value: fields[k].value, state: fields[k].state };
+        });
+        FIELD_ORDER.forEach(function(k){
+          if(en.fields[k]) fields[k] = { value: en.fields[k].value, state: en.fields[k].state };
+          else delete fields[k];
+        });
+        matchTranscript(txt, false);
+        FIELD_ORDER.forEach(function(k){
+          if(fields[k] && fields[k].value) en.fields[k] = { value: fields[k].value, state: fields[k].state };
+        });
+        FIELD_ORDER.forEach(function(k){
+          if(savedFields[k]) fields[k] = savedFields[k];
+          else delete fields[k];
+          renderField(k);
+        });
+        en.transcript = txt.split(/\s+/).filter(Boolean).map(function(w){ return { word: w, kind: "kept" }; });
+        en.aiNote = "Transcribed with AI: “" + txt + "” — fields filled from those words where they matched.";
+        en.status = FIELD_ORDER.every(function(k){ return en.fields[k] && en.fields[k].value && en.fields[k].state === "filled"; }) ? "complete" : "draft";
+        idbPut("entries", en).then(function(){
+          refreshList();
+          toast("Transcribed — check the entry's fields.", true);
+        });
+      });
+    }).catch(function(err){ aiErrorToast(err, id, "Transcription didn't complete — the voice note is still on the entry."); });
+  });
+}
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+FIELD_ORDER.forEach(function(k){ renderField(k); });
+resetTranscript("Hold the big button and talk the part in…");
+renderCounts();
+refreshList();
+startCamera();
+renderOfflineStrip();
+})();
+</script>
+</body>
+</html>
