@@ -125,8 +125,7 @@
   /* short phones: tighten the fixed blocks so the nav row always fits */
   @media (max-height:720px){
     .field{min-height:46px;}
-    .hold-btn{height:68px;}
-    .accept-btn{height:48px;margin-top:7px;}
+    .hold-btn,.accept-btn{min-height:56px;}
     .words{max-height:40px;}
   }
   .camera video{
@@ -144,7 +143,7 @@
     transition:opacity .4s;
   }
   .focus .tag{
-    position:absolute;left:0;bottom:6px;font-size:11px;font-weight:700;letter-spacing:.14em;
+    position:absolute;left:0;top:6px;font-size:11px;font-weight:700;letter-spacing:.14em;
     color:#fff;background:rgba(8,10,12,.65);padding:4px 8px;border-radius:6px;white-space:nowrap;
   }
   /* camera fallback overlay */
@@ -160,20 +159,26 @@
   .cam-fallback .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
   .cam-fallback button{border-radius:12px;padding:0 16px;font-size:14px;font-weight:600;min-height:44px;}
 
-  /* transcript block under the aim strip — words stay here for review */
+  /* transcript block — L-01 (7 Dec 2026, operator layout round 2): the live-words
+     block is an overlay strip on the bottom of the camera, not a separate block
+     under it. Frees ~90px of vertical space for the camera. Chips stay legible
+     on a translucent dark strip and stay tappable; the strip never covers the
+     whole camera — bottom strip only. The focus tag moves to the top of the
+     focus frame so the overlay never covers it. */
   .transcript{
-    flex:none;margin:8px 10px 0;
-    background:rgba(10,12,14,.94);
-    border:1px solid rgba(255,255,255,.14);border-radius:14px;
-    padding:8px 10px 9px;
+    position:absolute;left:0;right:0;bottom:0;z-index:6;
+    background:rgba(10,12,14,.86);
+    border-top:1px solid rgba(255,255,255,.16);
+    padding:7px 10px 8px;margin:0;
   }
+  .camera.nocam .transcript{display:none;}
   .transcript .t-head{
     display:flex;align-items:center;gap:7px;margin-bottom:6px;
     font-size:11px;font-weight:700;letter-spacing:.13em;color:#c8cdd2;text-transform:uppercase;
   }
   .t-head .counts{margin-left:auto;letter-spacing:.04em;text-transform:none;font-size:11px;color:#9aa3ab;font-weight:600;white-space:nowrap;}
   .t-head .counts b.k{color:#7fe0a8;} .t-head .counts b.d{color:#8b9299;} .t-head .counts b.u{color:#ffd88a;}
-  .words{display:flex;flex-wrap:wrap;gap:4px 5px;min-height:24px;max-height:52px;overflow-y:auto;align-content:flex-start;}
+  .words{display:flex;flex-wrap:wrap;gap:4px 5px;min-height:24px;max-height:40px;overflow-y:auto;align-content:flex-start;}
   .words .w{
     font-size:16px;font-weight:500;color:#e8eae8;line-height:1.25;
     padding:1px 5px;border-radius:6px;
@@ -239,11 +244,18 @@
   @keyframes fieldPulse{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
 
   /* ============ THE ONE BIG HOLD BUTTON ============ */
-  .hold-wrap{flex:none;padding:10px 12px 8px;}
+  /* L-01 (7 Dec 2026, operator layout round 2): HOLD and ACCEPT share one split
+     row, side by side, so the two stacked buttons stop eating ~140px of vertical
+     space. The mic-level meter spans the full row below when live. The old hint
+     line under the buttons is gone — its facts live inside the buttons now
+     (.hold-sub / .accept-sub). Grid stretch keeps both buttons the same height;
+     ACCEPT stays unmistakably green and is still the ONLY control that saves. */
+  .hold-wrap{flex:none;padding:10px 12px 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   .hold-btn{
-    position:relative;width:100%;height:78px;border:0;border-radius:20px;
+    grid-column:1;
+    position:relative;width:100%;height:auto;min-height:64px;border:0;border-radius:20px;
     background:var(--b-orange);color:#14100b; /* Standards 3b: near-black text on orange */
-    display:flex;align-items:center;justify-content:center;gap:13px;
+    display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;
     box-shadow:0 8px 20px rgba(255,122,26,.35);
     touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
     transition:transform .12s ease, background .25s ease, box-shadow .25s ease;
@@ -259,17 +271,17 @@
   .hold-btn.holding::after{animation:ringPulse 1.6s ease-out infinite;}
   @keyframes ringPulse{0%{transform:scale(.97);opacity:.9}100%{transform:scale(1.06);opacity:0}}
   .hold-btn .hold-mic{
-    flex:none;width:46px;height:46px;border-radius:50%;
+    flex:none;width:38px;height:38px;border-radius:50%;
     background:rgba(255,255,255,.18);
     display:flex;align-items:center;justify-content:center;position:relative;
   }
   .hold-btn.holding .hold-mic{box-shadow:0 0 0 3px rgba(255,68,56,.0), 0 0 0 0 rgba(255,68,56,.65);animation:micRing 1.2s ease-out infinite;background:rgba(255,68,56,.35);}
   @keyframes micRing{0%{box-shadow:0 0 0 0 rgba(255,68,56,.6)}100%{box-shadow:0 0 0 12px rgba(255,68,56,0)}}
-  .hold-btn .hold-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left;}
-  .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:700;letter-spacing:.07em;}
-  .hold-btn .hold-sub{font-size:12px;font-weight:600;color:rgba(20,16,11,.82);letter-spacing:.02em;}
+  .hold-btn .hold-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left;min-width:0;}
+  .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;letter-spacing:.07em;}
+  .hold-btn .hold-sub{font-size:11px;font-weight:600;color:rgba(20,16,11,.82);letter-spacing:.02em;line-height:1.25;}
   /* Standards 1.6: REAL input-level meter (AnalyserNode RMS) — replaces the cut fake waves */
-  .level{display:flex;align-items:center;gap:8px;margin-top:8px;}
+  .level{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin-top:0;}
   .level[hidden]{display:none;}
   .level-label{font-size:11px;font-weight:700;letter-spacing:.13em;color:#9aa3ab;white-space:nowrap;}
   .level-bar{flex:1;height:8px;border-radius:4px;background:#23282f;overflow:hidden;}
@@ -277,16 +289,18 @@
 
   /* ============ ACCEPT — the ONLY control that saves an entry ============ */
   .accept-btn{
-    width:100%;height:54px;margin-top:9px;border:0;border-radius:16px;
+    grid-column:2;
+    width:100%;height:auto;min-height:64px;margin-top:0;border:0;border-radius:16px;
     background:var(--b-green2);color:#08180f;
-    font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;letter-spacing:.06em;
-    display:flex;align-items:center;justify-content:center;gap:9px;
+    font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.06em;
+    display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 8px;
     transition:transform .12s ease, background .25s ease;
   }
+  .accept-btn .accept-txt{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;min-width:0;}
+  .accept-btn .accept-sub{font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.85;}
   .accept-btn:active{transform:scale(.98);}
   .accept-btn:disabled{background:#23282f;color:#69707a;cursor:default;}
   .accept-btn:disabled:active{transform:none;}
-  .accept-hint{margin:6px 2px 0;font-size:12px;color:#9aa3ab;text-align:center;line-height:1.45;}
 
   /* slim nav row under the hold button */
   .navbar{
@@ -498,7 +512,6 @@
   .screen.sunlight .hold-btn.holding::after{border-color:rgba(0,0,0,.5);}
   .screen.sunlight .accept-btn{background:#0a7a3d;color:#fff;}
   .screen.sunlight .accept-btn:disabled{background:#fff;color:#777;border:2px solid #999;}
-  .screen.sunlight .accept-hint{color:#444;}
   .screen.sunlight .ai-track{background:#fff;border-color:#000;}
   .screen.sunlight .ai-knob{background:#666;}
   .screen.sunlight .ai-toggle.on .ai-track{background:#d7f5e1;border-color:#0a7a3d;}
@@ -591,16 +604,16 @@
           </div>
           <button class="clear-link" id="permHelpBtn" type="button">How to fix permissions</button>
         </div>
-      </section>
-
-      <!-- TRANSCRIPT — captured words stay here for review until Accept -->
-      <div class="transcript" id="transcript">
-        <div class="t-head">
-          <span id="tLabel">Live · yard words kept, the rest shown amber</span>
-          <span class="counts">Kept <b class="k" id="keptCount">0</b> · Unheard <b class="u" id="unheardCount">0</b> · Ditched <b class="d" id="ditchedCount">0</b></span>
+        <!-- TRANSCRIPT — L-01: live words are an overlay strip on the bottom of
+             the camera now, not a block under it. Same ids, same chips. -->
+        <div class="transcript" id="transcript">
+          <div class="t-head">
+            <span id="tLabel">Live · yard words kept, the rest shown amber</span>
+            <span class="counts">Kept <b class="k" id="keptCount">0</b> · Unheard <b class="u" id="unheardCount">0</b> · Ditched <b class="d" id="ditchedCount">0</b></span>
+          </div>
+          <div class="words" id="words"><span class="placeholder">Hold the big button and talk the part in…</span></div>
         </div>
-        <div class="words" id="words"><span class="placeholder">Hold the big button and talk the part in…</span></div>
-      </div>
+      </section>
 
       <!-- FIELDS -->
       <section class="panel" id="panel">
@@ -620,16 +633,18 @@
           </span>
           <span class="hold-txt">
             <span class="hold-title" id="holdTitle">HOLD TO TALK</span>
-            <span class="hold-sub" id="holdSub">Hold to talk · release to review — nothing saves yet</span>
+            <span class="hold-sub" id="holdSub">Release never saves — hold again to add words</span>
           </span>
         </button>
         <!-- Standards 1.6: real mic level, shown only during a hold -->
         <div class="level" id="levelMeter" hidden><span class="level-label">MIC LEVEL</span><span class="level-bar"><i id="levelFill"></i></span></div>
         <button class="accept-btn" id="acceptBtn" type="button" disabled>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
-          <span>ACCEPT — SAVE ENTRY</span>
+          <span class="accept-txt">
+            <span class="accept-title">ACCEPT — SAVE ENTRY</span>
+            <span class="accept-sub">Only this saves</span>
+          </span>
         </button>
-        <p class="accept-hint">Releasing the talk button never saves. Hold again to add words, tap a field to fix it — only Accept saves the entry and moves on.</p>
       </div>
 
       <div class="navbar">
@@ -1145,7 +1160,7 @@ function setStatus(mode, text){
 function setHoldUI(on){
   $("holdBtn").classList.toggle("holding", on);
   $("holdTitle").textContent = on ? "LISTENING…" : "HOLD TO TALK";
-  $("holdSub").textContent = on ? "Mic live · release stops — words stay for review" : "Hold to talk · release to review — nothing saves yet";
+  $("holdSub").textContent = on ? "Mic live · release stops — words stay for review" : "Release never saves — hold again to add words";
   $("holdBtn").setAttribute("aria-label", on ? "Listening — release to stop, nothing saves" : "Hold to talk — release to review, nothing saves");
 }
 
