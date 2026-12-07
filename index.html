@@ -114,18 +114,22 @@
   .entries-pill:active{transform:scale(.97);}
   /* ============ CAMERA — viewfinder, now the hero of the screen ============
      F-10 (7 Dec 2026, operator report): the 128px aim strip was too small to
-     aim by. The camera flexes to fill spare height (min 220px) and the
-     screen scrolls when the stack overflows, so a taller viewfinder never
-     pushes Accept off the bottom. */
+     aim by. L-02 (7 Dec 2026, layout round 3): the camera was pinned at its
+     240px basis because the fixed siblings ate the whole viewport — flex:1
+     only grows into FREE space. Fixed blocks are now capped (button row 64px,
+     tighter fields), so the camera gets a real share: 38dvh basis, 280px
+     floor. The screen still scrolls when the stack overflows, so a taller
+     viewfinder never pushes Accept off the bottom. */
   .camera{
-    position:relative;flex:1 1 240px;min-height:220px;margin:0 10px;
+    position:relative;flex:1 1 38dvh;min-height:280px;margin:0 10px;
     border-radius:16px;overflow:hidden;background:#000;
   }
-  @media (max-height:640px){ .camera{min-height:160px;flex-basis:160px;} }
+  @media (max-height:640px){ .camera{min-height:180px;flex-basis:180px;} }
   /* short phones: tighten the fixed blocks so the nav row always fits */
   @media (max-height:720px){
+    .camera{min-height:240px;flex-basis:34dvh;}
     .field{min-height:46px;}
-    .hold-btn,.accept-btn{min-height:56px;}
+    .hold-wrap{height:56px;}
     .words{max-height:40px;}
   }
   .camera video{
@@ -139,7 +143,7 @@
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
   /* focus frame */
   .focus{
-    position:absolute;left:9%;right:9%;top:10%;bottom:22%;z-index:5;pointer-events:none;
+    position:absolute;left:9%;right:9%;top:10%;bottom:14%;z-index:5;pointer-events:none;
     transition:opacity .4s;
   }
   .focus .tag{
@@ -159,24 +163,26 @@
   .cam-fallback .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
   .cam-fallback button{border-radius:12px;padding:0 16px;font-size:14px;font-weight:600;min-height:44px;}
 
-  /* transcript block — L-01 (7 Dec 2026, operator layout round 2): the live-words
-     block is an overlay strip on the bottom of the camera, not a separate block
-     under it. Frees ~90px of vertical space for the camera. Chips stay legible
-     on a translucent dark strip and stay tappable; the strip never covers the
-     whole camera — bottom strip only. The focus tag moves to the top of the
-     focus frame so the overlay never covers it. */
+  /* transcript block — L-02 (7 Dec 2026, layout round 3): the live-words block
+     is a compact corner chip at the bottom-right of the camera, not a
+     full-width strip — the strip hid the bottom of the preview and read as a
+     separate block. Label and counts stack (one line each, label truncates),
+     words cap at two lines. Chips stay tappable; the bottom of the image is
+     visible again across the rest of the camera. */
   .transcript{
-    position:absolute;left:0;right:0;bottom:0;z-index:6;
+    position:absolute;right:8px;bottom:8px;left:auto;top:auto;z-index:6;
+    max-width:55%;
     background:rgba(10,12,14,.86);
-    border-top:1px solid rgba(255,255,255,.16);
-    padding:7px 10px 8px;margin:0;
+    border:1px solid rgba(255,255,255,.16);border-radius:12px;
+    padding:6px 8px;margin:0;
   }
   .camera.nocam .transcript{display:none;}
   .transcript .t-head{
-    display:flex;align-items:center;gap:7px;margin-bottom:6px;
+    display:block;margin-bottom:3px;
     font-size:11px;font-weight:700;letter-spacing:.13em;color:#c8cdd2;text-transform:uppercase;
   }
-  .t-head .counts{margin-left:auto;letter-spacing:.04em;text-transform:none;font-size:11px;color:#9aa3ab;font-weight:600;white-space:nowrap;}
+  .transcript .t-head #tLabel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .t-head .counts{display:block;margin-left:0;margin-top:1px;letter-spacing:.04em;text-transform:none;font-size:11px;color:#9aa3ab;font-weight:600;white-space:nowrap;}
   .t-head .counts b.k{color:#7fe0a8;} .t-head .counts b.d{color:#8b9299;} .t-head .counts b.u{color:#ffd88a;}
   .words{display:flex;flex-wrap:wrap;gap:4px 5px;min-height:24px;max-height:40px;overflow-y:auto;align-content:flex-start;}
   .words .w{
@@ -197,10 +203,10 @@
   /* ============ FIELDS ============ */
   .panel{
     flex:none;margin:10px 10px 0;background:var(--b-panel);border:1px solid #24282e;border-radius:18px;
-    padding:10px 11px 11px;transition:border-color .5s, box-shadow .5s;
+    padding:8px 11px 9px;transition:border-color .5s, box-shadow .5s;
   }
   .panel.ready{border-color:rgba(53,194,110,.75);box-shadow:0 0 0 1px rgba(53,194,110,.35), 0 0 22px rgba(53,194,110,.12);}
-  .panel .p-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+  .panel .p-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
   .panel .p-head h2{
     margin:0;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;
     letter-spacing:.14em;color:#e8eae8;
@@ -223,12 +229,12 @@
   .field{
     position:relative;text-align:left;width:100%;
     background:var(--b-field);border:1.5px solid #2a2f36;border-radius:12px;
-    padding:7px 10px 8px;color:#f2f3f1;min-height:52px;
+    padding:6px 10px;color:#f2f3f1;min-height:48px;
     transition:border-color .35s, background .35s, transform .12s;
   }
   .field:active{transform:scale(.98);}
   .field .flabel{font-size:11px;font-weight:700;letter-spacing:.15em;color:#8b9299;text-transform:uppercase;display:block;}
-  .field .fvalue{font-size:17px;font-weight:600;line-height:1.2;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px;}
+  .field .fvalue{font-size:16px;font-weight:600;line-height:1.2;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px;}
   .field .fvalue.empty{color:#9aa3ab;font-weight:500;font-size:15px;font-style:italic;}
   .field .tick{
     position:absolute;top:7px;right:8px;width:16px;height:16px;border-radius:50%;
@@ -244,16 +250,19 @@
   @keyframes fieldPulse{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
 
   /* ============ THE ONE BIG HOLD BUTTON ============ */
-  /* L-01 (7 Dec 2026, operator layout round 2): HOLD and ACCEPT share one split
-     row, side by side, so the two stacked buttons stop eating ~140px of vertical
-     space. The mic-level meter spans the full row below when live. The old hint
-     line under the buttons is gone — its facts live inside the buttons now
-     (.hold-sub / .accept-sub). Grid stretch keeps both buttons the same height;
-     ACCEPT stays unmistakably green and is still the ONLY control that saves. */
-  .hold-wrap{flex:none;padding:10px 12px 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  /* L-02 (7 Dec 2026, layout round 3): HOLD and ACCEPT share one split row
+     with an EXPLICIT fixed height (64px). Round 2's side-by-side row had no
+     height cap — the HOLD title wrapped to 2 lines and the sub to 3, grid
+     stretch made ACCEPT match, and the row grew ~110px, eating back the
+     ~160px round 2 freed. Per fix-layout-shift: the final size is known
+     before content arrives — titles and subs are one line, nowrap, truncated,
+     so the row can never grow. ACCEPT stays unmistakably green and is still
+     the ONLY control that saves. The mic-level meter rides on the camera now
+     (bottom-left chip), so it never grows the row while holding either. */
+  .hold-wrap{flex:none;height:64px;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   .hold-btn{
     grid-column:1;
-    position:relative;width:100%;height:auto;min-height:64px;border:0;border-radius:20px;
+    position:relative;width:100%;height:100%;min-height:0;border:0;border-radius:20px;
     background:var(--b-orange);color:#14100b; /* Standards 3b: near-black text on orange */
     display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;
     box-shadow:0 8px 20px rgba(255,122,26,.35);
@@ -271,17 +280,18 @@
   .hold-btn.holding::after{animation:ringPulse 1.6s ease-out infinite;}
   @keyframes ringPulse{0%{transform:scale(.97);opacity:.9}100%{transform:scale(1.06);opacity:0}}
   .hold-btn .hold-mic{
-    flex:none;width:38px;height:38px;border-radius:50%;
+    flex:none;width:34px;height:34px;border-radius:50%;
     background:rgba(255,255,255,.18);
     display:flex;align-items:center;justify-content:center;position:relative;
   }
   .hold-btn.holding .hold-mic{box-shadow:0 0 0 3px rgba(255,68,56,.0), 0 0 0 0 rgba(255,68,56,.65);animation:micRing 1.2s ease-out infinite;background:rgba(255,68,56,.35);}
   @keyframes micRing{0%{box-shadow:0 0 0 0 rgba(255,68,56,.6)}100%{box-shadow:0 0 0 12px rgba(255,68,56,0)}}
-  .hold-btn .hold-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left;min-width:0;}
-  .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;letter-spacing:.07em;}
-  .hold-btn .hold-sub{font-size:11px;font-weight:600;color:rgba(20,16,11,.82);letter-spacing:.02em;line-height:1.25;}
-  /* Standards 1.6: REAL input-level meter (AnalyserNode RMS) — replaces the cut fake waves */
-  .level{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin-top:0;}
+  .hold-btn .hold-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left;min-width:0;overflow:hidden;}
+  .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.07em;white-space:nowrap;}
+  .hold-btn .hold-sub{font-size:11px;font-weight:600;color:rgba(20,16,11,.82);letter-spacing:.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  /* L-02: mic level is a bottom-left chip on the camera, not a grid row under
+     the buttons — a grid row would grow the button row while holding. */
+  .level{position:absolute;left:8px;bottom:8px;z-index:8;max-width:36%;display:flex;align-items:center;gap:8px;background:rgba(10,12,14,.86);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 8px;}
   .level[hidden]{display:none;}
   .level-label{font-size:11px;font-weight:700;letter-spacing:.13em;color:#9aa3ab;white-space:nowrap;}
   .level-bar{flex:1;height:8px;border-radius:4px;background:#23282f;overflow:hidden;}
@@ -290,14 +300,15 @@
   /* ============ ACCEPT — the ONLY control that saves an entry ============ */
   .accept-btn{
     grid-column:2;
-    width:100%;height:auto;min-height:64px;margin-top:0;border:0;border-radius:16px;
+    width:100%;height:100%;min-height:0;margin-top:0;border:0;border-radius:16px;
     background:var(--b-green2);color:#08180f;
-    font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.06em;
-    display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 8px;
+    font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:700;letter-spacing:.03em;
+    display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 6px;
     transition:transform .12s ease, background .25s ease;
   }
-  .accept-btn .accept-txt{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;min-width:0;}
-  .accept-btn .accept-sub{font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.85;}
+  .accept-btn .accept-txt{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;min-width:0;overflow:hidden;}
+  .accept-btn .accept-title{white-space:nowrap;}
+  .accept-btn .accept-sub{font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.85;white-space:nowrap;}
   .accept-btn:active{transform:scale(.98);}
   .accept-btn:disabled{background:#23282f;color:#69707a;cursor:default;}
   .accept-btn:disabled:active{transform:none;}
@@ -475,6 +486,7 @@
   .screen.sunlight .t-head{color:#222;font-size:11px;}
   .screen.sunlight .t-head .counts{color:#444;}
   .screen.sunlight .t-head .counts b.k{color:#0a7a3d;} .screen.sunlight .t-head .counts b.d{color:#555;} .screen.sunlight .t-head .counts b.u{color:#8a5a00;}
+  .screen.sunlight .level{background:rgba(255,255,255,.95);border:2px solid #000;}
   .screen.sunlight .level-label{color:#444;}
   .screen.sunlight .level-bar{background:#ddd;}
   .screen.sunlight .lp-section{color:#444;}
@@ -604,8 +616,8 @@
           </div>
           <button class="clear-link" id="permHelpBtn" type="button">How to fix permissions</button>
         </div>
-        <!-- TRANSCRIPT — L-01: live words are an overlay strip on the bottom of
-             the camera now, not a block under it. Same ids, same chips. -->
+        <!-- TRANSCRIPT — L-02: live words are a corner chip at the bottom-right
+             of the camera now, not a full-width strip. Same ids, same chips. -->
         <div class="transcript" id="transcript">
           <div class="t-head">
             <span id="tLabel">Live · yard words kept, the rest shown amber</span>
@@ -613,6 +625,9 @@
           </div>
           <div class="words" id="words"><span class="placeholder">Hold the big button and talk the part in…</span></div>
         </div>
+        <!-- Standards 1.6: real mic level, shown only during a hold — L-02: rides
+             on the camera as a bottom-left chip so the button row stays fixed. -->
+        <div class="level" id="levelMeter" hidden><span class="level-label">MIC LEVEL</span><span class="level-bar"><i id="levelFill"></i></span></div>
       </section>
 
       <!-- FIELDS -->
@@ -633,11 +648,9 @@
           </span>
           <span class="hold-txt">
             <span class="hold-title" id="holdTitle">HOLD TO TALK</span>
-            <span class="hold-sub" id="holdSub">Release never saves — hold again to add words</span>
+            <span class="hold-sub" id="holdSub">Release never saves</span>
           </span>
         </button>
-        <!-- Standards 1.6: real mic level, shown only during a hold -->
-        <div class="level" id="levelMeter" hidden><span class="level-label">MIC LEVEL</span><span class="level-bar"><i id="levelFill"></i></span></div>
         <button class="accept-btn" id="acceptBtn" type="button" disabled>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
           <span class="accept-txt">
@@ -1160,7 +1173,7 @@ function setStatus(mode, text){
 function setHoldUI(on){
   $("holdBtn").classList.toggle("holding", on);
   $("holdTitle").textContent = on ? "LISTENING…" : "HOLD TO TALK";
-  $("holdSub").textContent = on ? "Mic live · release stops — words stay for review" : "Release never saves — hold again to add words";
+  $("holdSub").textContent = on ? "Mic live · release stops" : "Release never saves";
   $("holdBtn").setAttribute("aria-label", on ? "Listening — release to stop, nothing saves" : "Hold to talk — release to review, nothing saves");
 }
 
@@ -1397,8 +1410,8 @@ function requestWakeLock(){
 /* Standards 1.8/1.9: the transcript label reflects the EFFECTIVE speech-to-text
    state — recognition present AND online — not capability alone. */
 function updateSttLabel(){
-  if(!SR) $("tLabel").textContent = "Recording · no live speech-to-text on this phone";
-  else if(!state.online) $("tLabel").textContent = "Recording · speech-to-text needs signal — voice is saved, use Transcribe with AI later";
+  if(!SR) $("tLabel").textContent = "Recording · no live voice typing";
+  else if(!state.online) $("tLabel").textContent = "No signal — voice is saved";
   /* D-10: honest wording — unheard words are shown amber, not hidden */
   else $("tLabel").textContent = "Live · yard words kept, the rest shown amber";
 }
@@ -1726,7 +1739,7 @@ function startHold(e){
         var code = (ev && ev.error) ? ev.error : "error";
         if(code === "aborted") return;
         toast("Speech-to-text stopped (" + code + ") — voice still recorded; use Transcribe with AI in Today's entries, or type it.");
-        $("tLabel").textContent = "Recording · speech-to-text stopped — voice is saved";
+        $("tLabel").textContent = "Typing stopped — voice is saved";
       };
       recognition.start();
     }catch(err){ recognition = null; }
@@ -1770,7 +1783,7 @@ function endHold(){
     if(state.entryActive){
       setStatus("", "REVIEW — NOT SAVED");
       $("tLabel").textContent = noVoice
-        ? "No voice heard — tap a field to re-say, or hold again"
+        ? "No voice heard — hold again"
         : "Paused — hold again to add or fix words, tap a field to correct it, Accept saves the entry";
     }
   });
@@ -1950,7 +1963,7 @@ function saveEntry(keeperUrl, spareUrl, audioBlob, sharpPct, provisionalId, save
       refreshList();
       var complete = entry.status === "complete";
       setStatus(complete ? "ready" : "", complete ? "SAVED" : "DRAFT SAVED");
-      $("tLabel").textContent = "Saved — hold the button for the next part";
+      $("tLabel").textContent = "Saved — hold for the next part";
     });
   }).catch(function(){
     /* F-24: ANY failure lands here — no saved sheet, no counters, no stock
