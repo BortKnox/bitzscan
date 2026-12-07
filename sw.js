@@ -2,7 +2,7 @@
  * Cache-first for same-origin app files; network-only for Gemini API calls
  * (generativelanguage.googleapis.com) so AI traffic never touches the cache.
  * Versioned cache: bump CACHE_NAME on each deploy. */
-const CACHE_NAME = 'bitzscan-v3';
+const CACHE_NAME = 'bitzscan-v4';
 const PRECACHE = [
   './index.html',
   './manifest.webmanifest',

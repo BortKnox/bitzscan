@@ -287,7 +287,7 @@
   .hold-btn.holding .hold-mic{box-shadow:0 0 0 3px rgba(255,68,56,.0), 0 0 0 0 rgba(255,68,56,.65);animation:micRing 1.2s ease-out infinite;background:rgba(255,68,56,.35);}
   @keyframes micRing{0%{box-shadow:0 0 0 0 rgba(255,68,56,.6)}100%{box-shadow:0 0 0 12px rgba(255,68,56,0)}}
   .hold-btn .hold-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12;text-align:left;min-width:0;overflow:hidden;}
-  .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.07em;white-space:nowrap;}
+  .hold-btn .hold-title{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
   .hold-btn .hold-sub{font-size:11px;font-weight:600;color:rgba(20,16,11,.82);letter-spacing:.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
   /* L-02: mic level is a bottom-left chip on the camera, not a grid row under
      the buttons — a grid row would grow the button row while holding. */
@@ -297,18 +297,83 @@
   .level-bar{flex:1;height:8px;border-radius:4px;background:#23282f;overflow:hidden;}
   .level-bar i{display:block;height:100%;width:0%;background:var(--b-green);}
 
+  /* ============ SHUTTER (§3.1) + FLASH (§3.2) + THUMBNAIL (§3.3) ============
+     P1 §3 (7 Dec 2026): dedicated shutter overlaid on the camera, right edge,
+     vertically centred — the only position with zero collisions (transcript
+     chip bottom-right, level chip bottom-left, focus tag top-left). Flash is
+     a transition (not a keyframe) so a second tap mid-flash restarts cleanly.
+     Thumbnail is an absolute overlay: zero layout shift by construction. */
+  .shutter-btn{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:9;
+    width:72px;height:72px;min-height:72px;border-radius:50%;padding:0;
+    background:#fff;border:3px solid var(--b-orange);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 16px rgba(0,0,0,.45);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .shutter-btn[hidden]{display:none;}
+  .camera.nocam .shutter-btn{display:none;}
+  .shutter-btn:active{transform:translateY(-50%) scale(.94);}
+  .shutter-btn:disabled{opacity:.55;}
+  @media (max-height:640px){ .shutter-btn{width:60px;height:60px;min-height:60px;} }
+  .flash{
+    position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:10;
+    transition:opacity .18s ease;
+  }
+  .thumb-btn{
+    position:absolute;left:8px;bottom:8px;z-index:9;
+    width:64px;height:48px;min-height:48px;padding:0;border:2px solid #fff;border-radius:8px;
+    background:#000;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s cubic-bezier(0.23,1,0.32,1), opacity .2s cubic-bezier(0.23,1,0.32,1);
+  }
+  .thumb-btn[hidden]{display:none;}
+  .thumb-btn img{width:64px;height:36px;object-fit:cover;display:block;border-radius:6px;}
+  /* pop-in start state (never from scale(0)): JS adds .enter, reflows,
+     removes it — the transition above runs 0.92 -> 1 + 0 -> 1. */
+  .thumb-btn.enter{transform:scale(.92);opacity:0;}
+  /* Collision rule (§3.3): the level chip is also bottom-left, hold only.
+     With a thumbnail present it shifts right; nothing else moves. */
+  .camera.has-thumb .level{left:80px;}
+
+  /* ============ PHOTO PREVIEW (§3.3) — full-screen overlay, not a sheet ============ */
+  .photo-preview{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:rgba(0,0,0,.92);
+    flex-direction:column;align-items:center;justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    opacity:0;transition:opacity .2s ease-out;
+  }
+  .photo-preview.open{display:flex;}
+  .photo-preview.opening{transition:opacity .3s cubic-bezier(0.32,0.72,0,1);opacity:1;}
+  .photo-preview img{
+    max-width:100%;max-height:calc(100% - 140px);object-fit:contain;
+    border-radius:12px;background:#000;
+  }
+  .preview-caption{
+    margin:14px 0 0;color:#e8eae8;font-size:14px;font-weight:600;text-align:center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  }
+  .preview-actions{display:flex;gap:8px;width:100%;max-width:420px;margin-top:16px;}
+  .preview-actions button{flex:1;min-height:48px;border-radius:12px;font-size:15px;font-weight:700;padding:0 10px;}
+  .preview-actions .btn-primary{background:var(--b-green2);color:#08180f;border:0;}
+  .preview-actions .btn-ghost{background:transparent;border:1.5px solid #8b9299;color:#e8eae8;}
+  .preview-actions button[hidden]{display:none;}
+
   /* ============ ACCEPT — the ONLY control that saves an entry ============ */
+  /* P0 §2.1: no icon, no sub — "ACCEPT — SAVE" (12 chars) fits the 179px
+     column in the fallback font (no font is loaded in the file); the title
+     carries its own ellipsis as a safety net, never the parent's. */
   .accept-btn{
     grid-column:2;
     width:100%;height:100%;min-height:0;margin-top:0;border:0;border-radius:16px;
     background:var(--b-green2);color:#08180f;
     font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:700;letter-spacing:.03em;
-    display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 6px;
-    transition:transform .12s ease, background .25s ease;
+    display:flex;align-items:center;justify-content:center;padding:10px 8px;
   }
-  .accept-btn .accept-txt{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;min-width:0;overflow:hidden;}
-  .accept-btn .accept-title{white-space:nowrap;}
-  .accept-btn .accept-sub{font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.85;white-space:nowrap;}
+  .accept-btn .accept-txt{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;min-width:0;overflow:hidden;max-width:100%;}
+  .accept-btn .accept-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
   .accept-btn:active{transform:scale(.98);}
   .accept-btn:disabled{background:#23282f;color:#69707a;cursor:default;}
   .accept-btn:disabled:active{transform:none;}
@@ -360,6 +425,12 @@
   }
   .sheet .stockno{text-align:center;color:#8b9299;font-size:12px;font-weight:600;letter-spacing:.1em;margin:8px 0 16px;}
   .sheet .row{display:flex;gap:9px;}
+  /* P0 §2.2 — the [hidden] trap: author display rules beat the UA
+     stylesheet's [hidden]{display:none}, so .sheet .row (flex) and its
+     buttons (inline-flex) ignored hidden. These author rules restore it.
+     Same known pattern as .level[hidden]{display:none} above. */
+  .sheet .row[hidden]{display:none;}
+  .sheet .row button[hidden]{display:none;}
   .sheet .row button{flex:1;border-radius:13px;font-size:15px;font-weight:600;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:7px;}
   .btn-primary{background:var(--b-green2);border:0;color:#08180f;font-weight:700;}
   .btn-ghost{background:#22262c;border:1.5px solid #333a42;color:#e8eae8;}
@@ -574,6 +645,11 @@
     .words .w{animation:none;transition:opacity .1s, transform .1s;}
     /* Standards 3.5: sheet/page/field-pulse motion off too (flash + scanline already cut) */
     .sheet.open,.page.open,.field.pulse{animation:none !important;}
+    /* §3.2: flash is a single 120ms opacity fade, no scale anywhere */
+    .flash{transition:opacity .12s ease;}
+    .thumb-btn{transition:opacity .12s ease;}
+    .photo-preview{transition:opacity .12s ease;}
+    .photo-preview.opening{transition:opacity .12s ease;}
   }
 </style>
 </head>
@@ -628,6 +704,16 @@
         <!-- Standards 1.6: real mic level, shown only during a hold — L-02: rides
              on the camera as a bottom-left chip so the button row stays fixed. -->
         <div class="level" id="levelMeter" hidden><span class="level-label">MIC LEVEL</span><span class="level-bar"><i id="levelFill"></i></span></div>
+        <!-- P1 §3.1/§3.2: dedicated shutter (right edge, centred) + white flash
+             frame. Hidden until onCamReady(); the camera section hides it
+             entirely in no-camera mode (see .camera.nocam rule). -->
+        <div class="flash" id="flash" aria-hidden="true"></div>
+        <button class="shutter-btn" id="shutterBtn" type="button" aria-label="Take photo" disabled hidden>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14100b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2.6L8.5 5.5h7L17.4 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+        </button>
+        <!-- P1 §3.3: captured-photo thumbnail, bottom-left. Empty state: no
+             thumbnail, no reserved slot (hidden until the first photo). -->
+        <button class="thumb-btn" id="thumbBtn" type="button" aria-label="Photo captured — tap to preview" hidden><img id="thumbImg" alt=""></button>
       </section>
 
       <!-- FIELDS -->
@@ -652,10 +738,8 @@
           </span>
         </button>
         <button class="accept-btn" id="acceptBtn" type="button" disabled>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
           <span class="accept-txt">
-            <span class="accept-title">ACCEPT — SAVE ENTRY</span>
-            <span class="accept-sub">Only this saves</span>
+            <span class="accept-title">ACCEPT — SAVE</span>
           </span>
         </button>
       </div>
@@ -810,6 +894,12 @@
           <input type="text" id="editTypeInput" placeholder="…or type it" aria-label="Type the value instead" />
           <button class="btn-primary" id="editTypeBtn" type="button">Set</button>
         </div>
+        <!-- P0 §2.4 (G2): explicit Confirm for a suggested value. Shown only
+             when the field being fixed is currently suggested; picking any
+             other option applies it directly, and Skip leaves it alone. -->
+        <div class="row" style="margin-bottom:9px;" id="editConfirmRow" hidden>
+          <button class="btn-primary" id="editConfirmBtn" type="button">Confirm — keep this value</button>
+        </div>
         <div class="row">
           <button class="btn-primary" id="editResay" type="button">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
@@ -834,6 +924,17 @@
       </div>
 
       <div class="toast" id="toast" role="status"></div>
+      <!-- P1 §3.3: photo preview — FULL-SCREEN overlay, not a bottom sheet.
+           Backdrop tap / image tap / Esc / system back all = Keep. -->
+      <div class="photo-preview" id="photoPreview" role="dialog" aria-label="Photo preview">
+        <img id="previewImg" alt="Captured photo preview">
+        <p class="preview-caption" id="previewCaption"></p>
+        <div class="preview-actions">
+          <button class="btn-primary" id="previewKeepBtn" type="button">Keep</button>
+          <button class="btn-ghost" id="previewRetakeBtn" type="button">Retake</button>
+          <button class="btn-ghost" id="previewSwapBtn" type="button">Use other photo</button>
+        </div>
+      </div>
       <input type="file" id="fileInput" accept="image/*" capture="environment" hidden />
 
     </div>
@@ -1183,6 +1284,49 @@ function setHoldUI(on){
    match nothing stay visible as "unheard".
    ===================================================================== */
 var NUM_WORDS = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+/* §4.4 (P1 voice aliases) — scoped homophone pre-pass. Runs inside
+   matchTranscript ONLY, between the cleaner and normalizeNumbers, and
+   NOWHERE else. to/too/for/be/bee are ordinary prepositions/verbs, so
+   they are rewritten ONLY in the anchored contexts R1–R3 below; a global
+   rewrite (NUM_WORDS, or the cleaner) would steal real words everywhere
+   ("go to bay 2", "for parts only", "to be fair"). Anchors are built LIVE
+   from allLocationNames() — the first word of each spot (bay, bin, shelf,
+   plus whatever the yard adds) — never hardcoded to "Bay 2".
+   NOTE on contact with the code: §4.4's R1 example shows (bin) for
+   for/fore, but the rule text says a homophone is rewritten when it
+   follows ANY location anchor, and R2's "bay for" chain needs it — so
+   for/fore apply to every anchor here, not just bin. */
+function normalizeSpokenHomophones(text){
+  var anchors = [];
+  allLocationNames().forEach(function(n){
+    var first = n.split(/\s+/)[0].toLowerCase();
+    if(first && anchors.indexOf(first) < 0) anchors.push(first);
+  });
+  if(!anchors.length) return text;
+  var anchorAlt = anchors.map(function(a){ return a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
+  var numWord = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|to|too|won|for|fore|ate|\\d+)";
+  var out = text;
+  /* R2 — bay-word rule, BEFORE R1: be/bee count as "bay" only when
+     immediately followed by a number, number-word or number homophone,
+     so "be to" becomes "bay to" and R1 then makes it "bay 2". A bare
+     "be" stays a verb. */
+  out = out.replace(new RegExp("\\b(?:be|bee)\\s+(" + numWord + ")\\b", "g"), "bay $1");
+  /* R1 — location-anchor rule: a number homophone is rewritten only when
+     it directly follows a location anchor word. */
+  out = out.replace(new RegExp("\\b(" + anchorAlt + ")\\s+(?:to|too)\\b", "g"), "$1 2");
+  out = out.replace(new RegExp("\\b(" + anchorAlt + ")\\s+(?:for|fore)\\b", "g"), "$1 4");
+  out = out.replace(new RegExp("\\b(" + anchorAlt + ")\\s+won\\b", "g"), "$1 1");
+  out = out.replace(new RegExp("\\b(" + anchorAlt + ")\\s+ate\\b", "g"), "$1 8");
+  /* R3 — price-context rule, won/ate/fore ONLY: rewritten when immediately
+     BEFORE a tens-word, "hundred", "dollars" or "bucks" ("won fifty" ->
+     "one fifty" -> $150 via the normalizeNumbers ones×100+tens fix).
+     to/too/for are EXCLUDED: "for fifty dollars" means $50, not $450,
+     and "up to fifty dollars" means <=$50, not $250. */
+  out = out.replace(/\bwon(?=\s+(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|dollars|bucks)\b)/g, "one");
+  out = out.replace(/\bate(?=\s+(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|dollars|bucks)\b)/g, "eight");
+  out = out.replace(/\bfore(?=\s+(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|dollars|bucks)\b)/g, "four");
+  return out;
+}
 function normalizeNumbers(text){
   /* turn number-word phrases into digit tokens inline:
      "bay three" -> "bay 3", "a hundred and fifty" -> "150" */
@@ -1192,7 +1336,17 @@ function normalizeNumbers(text){
     var w = tokens[i];
     if(w === "hundred"){ cur = (cur || 1) * 100; inNum = true; }
     else if(w === "a" && tokens[i+1] === "hundred"){ cur = 1; inNum = true; }
-    else if(Object.prototype.hasOwnProperty.call(NUM_WORDS, w)){ cur += NUM_WORDS[w]; inNum = true; }
+    else if(Object.prototype.hasOwnProperty.call(NUM_WORDS, w)){
+      /* §4.3 arithmetic fix: a ones-word (1–9) directly followed by a
+         tens-word (20–90) means hundreds, not addition — "one fifty" is
+         150, not 51; "two fifty" is 250, not 52. "twenty five" (tens
+         then ones) and "a hundred and fifty" are untouched by this
+         branch, as is "fifty one" ($51). */
+      var v = NUM_WORDS[w], nxt = tokens[i+1];
+      if(v >= 1 && v <= 9 && nxt && Object.prototype.hasOwnProperty.call(NUM_WORDS, nxt) && NUM_WORDS[nxt] >= 20 && NUM_WORDS[nxt] % 10 === 0) cur += v * 100;
+      else cur += v;
+      inNum = true;
+    }
     else if(w === "and" && inNum){ /* keep accumulating */ }
     else { flush(); out.push(w); }
   }
@@ -1249,7 +1403,11 @@ function matchFieldValue(text, fieldName, phrases){
 }
 function matchTranscript(rawText, paint){
   var cleaned = rawText.toLowerCase().replace(/[^a-z0-9$\s—-]/g," ").replace(/\s+/g," ").trim();
-  var text = " " + normalizeNumbers(cleaned) + " ";
+  /* §4.4: scoped homophone pre-pass BEFORE normalizeNumbers (R1–R3 live
+     in normalizeSpokenHomophones). Order is unchanged otherwise: pre-pass
+     → normalizeNumbers → locations first → vehicle → part → fitment →
+     condition → price. */
+  var text = " " + normalizeNumbers(normalizeSpokenHomophones(cleaned)) + " ";
   var consumed = text;
 
   /* locations first — the yard's own words, longest match wins */
@@ -1277,6 +1435,19 @@ function matchTranscript(rawText, paint){
   var partPhrases = PART_OPTIONS.map(function(p){ return { say: p.toLowerCase().replace(" — "," ").replace(/\s+/g," "), value: p }; });
   partPhrases.push({say:"wheel", value:"Wheel — alloy"});
   partPhrases.push({say:"starter", value:"Starter motor"});
+  /* §4.3 part aliases — phrase-only: "break" is a homophone of "brake"
+     (7 parts) but bare "break" must never map to a part; "grill"/"tire"
+     are bare-safe, "center console" is the locale spelling. */
+  partPhrases.push({say:"break booster", value:"Brake booster"});
+  partPhrases.push({say:"break caliper", value:"Brake caliper"});
+  partPhrases.push({say:"break disc", value:"Brake disc"});
+  partPhrases.push({say:"break hose", value:"Brake hose"});
+  partPhrases.push({say:"break master cylinder", value:"Brake master cylinder"});
+  partPhrases.push({say:"break pad", value:"Brake pad"});
+  partPhrases.push({say:"break rotor", value:"Brake rotor"});
+  partPhrases.push({say:"grill", value:"Grille"});
+  partPhrases.push({say:"tire", value:"Tyre"});
+  partPhrases.push({say:"center console", value:"Centre console"});
   var part = findPhrase(consumed, partPhrases);
   if(part) setField("part", part.value, "filled", true);
 
@@ -1286,21 +1457,23 @@ function matchTranscript(rawText, paint){
      The phrase pass reads the word after the field name first; the keyword
      pass runs as before for bare mentions ("left", "a pair"). */
   var fitPhrases = FITMENT_OPTIONS.map(function(f){ return { say: f.toLowerCase(), value: f }; })
-    .concat([{say:"na", value:"N/A"},{say:"n a", value:"N/A"},{say:"not available", value:"N/A"},{say:"not applicable", value:"N/A"},{say:"none", value:"N/A"},{say:"passenger side", value:"Left"},{say:"driver side", value:"Right"},{say:"a pair", value:"Pair"}]);
+    .concat([{say:"na", value:"N/A"},{say:"n a", value:"N/A"},{say:"not available", value:"N/A"},{say:"not applicable", value:"N/A"},{say:"none", value:"N/A"},{say:"passenger side", value:"Left"},{say:"driver side", value:"Right"},{say:"a pair", value:"Pair"},{say:"a pear", value:"Pair"},{say:"pear", value:"Pair"}]);
   /* "none" counts only right after the field name ("fitment none") — as a
-     bare keyword it would misfire on ordinary speech ("got none left"). */
-  var fitKeywords = fitPhrases.filter(function(p){ return p.say !== "none"; });
+     bare keyword it would misfire on ordinary speech ("got none left").
+     §4.3: "pear" follows the same pattern — bare "pear" is field-value
+     only ("fitment pear"), while "a pear" is safe bare. */
+  var fitKeywords = fitPhrases.filter(function(p){ return p.say !== "none" && p.say !== "pear"; });
   var fit = matchFieldValue(consumed, "fitment", fitPhrases) || findPhrase(consumed, fitKeywords);
   if(fit) setField("fitment", fit.value, "filled", true);
 
   /* condition — F-06 negation first: "not working" / "not good" /
      "isn't working" (cleaned to "isn t working") must NOT set Good, so
      negated condition words are stripped before the keywords are read */
-  var condText = consumed.replace(/\b(?:not|isn t|no)\s+(working|good|tested|fair)\b/g, " ");
+  var condText = consumed.replace(/\b(?:not|isn t|no)\s+(working|good|tested|fair|fare)\b/g, " ");
   var cond = null;
   if(/for parts/.test(condText)) cond = "For parts only";
   else if(/damaged|cracked|broken|smashed/.test(condText)) cond = "Damaged";
-  else if(/\bfair\b|worn|average/.test(condText)) cond = "Fair";
+  else if(/\b(?:fair|fare)\b|worn|average/.test(condText)) cond = "Fair";
   else if(/\bgood\b|tested|working/.test(condText)) cond = "Good";
   if(cond) setField("condition", cond, "filled", true);
 
@@ -1334,7 +1507,7 @@ function paintWords(rawText){
       /* F-05: whole-token match, not substring — the spoken token must be a
          whole vocabulary word, so "door" never counts inside "indoor" */
       var vocabWords = (PART_OPTIONS.join(" ") + " " + VEHICLE_MODELS.join(" ") + " " + VEHICLE_REFINEMENTS.join(" ") + " " +
-        FITMENT_OPTIONS.join(" ") + " " + CONDITION_OPTIONS.join(" ") + " " + allLocationNames().join(" ") + " commodore hundred na fitment condition location vehicle price part").toLowerCase().split(/\s+/);
+        FITMENT_OPTIONS.join(" ") + " " + CONDITION_OPTIONS.join(" ") + " " + allLocationNames().join(" ") + " commodore hundred na fitment condition location vehicle price part won too ate fore fare grill tire pear break center bee").toLowerCase().split(/\s+/);
       if(vocabWords.indexOf(clean) >= 0 || /^\$?\d+$/.test(clean) || Object.prototype.hasOwnProperty.call(NUM_WORDS, clean)) isVocab = true;
     }
     if(!clean || FILLER.indexOf(clean) >= 0){
@@ -1395,8 +1568,32 @@ var recognition = null, recorder = null, audioChunks = [], audioMime = "";
 var frameTimer = null, frames = [], prevThumb = null, topFrames = []; /* Standards 4.3: top-3 encoded candidates — see scoreFrame */
 /* The capture being reviewed: sharpest frame (picked silently), spare frame
    and voice from the holds so far. Held in memory ONLY — it reaches storage
-   when the operator taps Accept, and nowhere else. */
-var pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
+   when the operator taps Accept, and nowhere else.
+   P1 §3.4: manualUrl/manualAt — the operator's own shutter (or file) photo.
+   MANUAL BEATS MACHINE, ALWAYS: currentPhoto() is manual ?? keeper, the
+   machine's best frame waits as the spare. endHold() writes keeperUrl /
+   spareUrl only and NEVER touches manualUrl. */
+var pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0, manualUrl:null, manualAt:0 };
+function currentPhoto(pc){ pc = pc || pendingCapture; return pc.manualUrl || pc.keeperUrl || null; }
+function sparePhoto(pc){
+  pc = pc || pendingCapture;
+  if(pc.manualUrl) return pc.keeperUrl || null;
+  return pc.manualUrl || pc.spareUrl || null;
+}
+function photoCandidates(pc){
+  pc = pc || pendingCapture;
+  var list = [];
+  if(pc.manualUrl) list.push("manual");
+  if(pc.keeperUrl) list.push("keeper");
+  if(pc.spareUrl) list.push("spare");
+  return list;
+}
+function photoUrlFor(kind, pc){
+  pc = pc || pendingCapture;
+  if(kind === "manual") return pc.manualUrl || null;
+  if(kind === "keeper") return pc.keeperUrl || null;
+  return pc.spareUrl || null;
+}
 var wakeLock = null;
 var thumbCanvas = document.createElement("canvas"); thumbCanvas.width = 160; thumbCanvas.height = 90;
 var capCanvas = document.createElement("canvas"); capCanvas.width = 640; capCanvas.height = 360;
@@ -1501,6 +1698,9 @@ function startCamera(){
 function onCamReady(){
   $("camera").classList.remove("nocam");
   $("focusTag").textContent = "POINT AT THE PART";
+  /* P1 §3.1: the shutter is disabled until the camera is actually ready */
+  var sh = $("shutterBtn");
+  if(sh){ sh.hidden = false; sh.disabled = false; }
   requestWakeLock();
   /* if a camera track dies mid-session, drop to the no-camera panel so the
      aim strip never shows a dead feed as if it were live */
@@ -1509,6 +1709,8 @@ function onCamReady(){
       t.onended = function(){
         camOK = false;
         $("camera").classList.add("nocam");
+        var sh2 = $("shutterBtn");
+        if(sh2){ sh2.hidden = true; sh2.disabled = true; }
         $("fallbackText").textContent = "The camera stopped — tap Try camera again, or use a photo instead.";
         $("focusTag").textContent = "CAMERA OFF";
       };
@@ -1518,6 +1720,8 @@ function onCamReady(){
 function camFail(msg){
   camOK = false;
   $("camera").classList.add("nocam");
+  var sh = $("shutterBtn");
+  if(sh){ sh.hidden = true; sh.disabled = true; }
   if(msg) $("fallbackText").textContent = msg;
   $("focusTag").textContent = "NO CAMERA";
 }
@@ -1665,7 +1869,8 @@ function dataUrlToBlob(dataUrl){
    Accept button saves the entry (see acceptEntry).
    ===================================================================== */
 function anyOverlayOpen(){
-  return document.querySelector(".sheet.open") || document.querySelector(".page.open");
+  return document.querySelector(".sheet.open") || document.querySelector(".page.open") ||
+    document.querySelector(".photo-preview.open");
 }
 function startHold(e){
   if(state.holding) return;
@@ -1683,7 +1888,7 @@ function startHold(e){
        ever adds to what's on screen. Later holds keep everything too. */
     state.entryActive = true;
     state.blurry = false;
-    pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
+    pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0, manualUrl:null, manualAt:0 };
     var hasWork = FIELD_ORDER.some(function(k){ return fields[k] && fields[k].value; }) ||
       state.transcriptWords.some(function(w){ return w.kind === "kept"; });
     if(!hasWork){
@@ -1775,7 +1980,10 @@ function endHold(){
     pendingCapture.keeperUrl = picked.keeper.dataUrl;
     if(picked.spare) pendingCapture.spareUrl = picked.spare.dataUrl;
     pendingCapture.sharpPct = picked.sharpPct;
-    state.blurry = picked.sharpPct < 35;
+    /* §3.4 blur gate: keeper only. A manual shot is never blur-gated —
+       the operator saw it and chose it. endHold never touches manualUrl. */
+    state.blurry = pendingCapture.manualUrl ? false : picked.sharpPct < 35;
+    updateThumb(true);
   }
   audioPromise.then(function(audioBlob){
     if(audioBlob) pendingCapture.audioBlob = audioBlob;
@@ -1791,7 +1999,7 @@ function endHold(){
 
 /* ---------- ACCEPT — the one explicit save-and-advance control ---------- */
 function updateAcceptBtn(){
-  var has = !!(pendingCapture.keeperUrl || pendingCapture.audioBlob ||
+  var has = !!(pendingCapture.manualUrl || pendingCapture.keeperUrl || pendingCapture.audioBlob ||
     FIELD_ORDER.some(function(k){ return fields[k] && fields[k].value; }) ||
     state.transcriptWords.some(function(w){ return w.kind === "kept"; }));
   var btn = $("acceptBtn");
@@ -1800,12 +2008,19 @@ function updateAcceptBtn(){
 function acceptEntry(){
   var pc = pendingCapture;
   var data = liveSaveData();
-  var has = !!(pc.keeperUrl || pc.audioBlob ||
+  var has = !!(pc.manualUrl || pc.keeperUrl || pc.audioBlob ||
     data.transcript.some(function(w){ return w.kind === "kept"; }) ||
     FIELD_ORDER.some(function(k){ return data.snapshot[k] && data.snapshot[k].value; }));
   if(!has) return;
-  pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
+  /* §3.4: Accept saves the RESOLVED pair — current photo + its spare.
+     A photo-only entry (manual shot, no voice, no fields) is saveable.
+     A manual shot carries no sharpness score, so sharpPct is 0 for it. */
+  var curPhoto = currentPhoto(pc), sprPhoto = sparePhoto(pc);
+  var curSharp = pc.manualUrl ? 0 : pc.sharpPct;
+  pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0, manualUrl:null, manualAt:0 };
   state.entryActive = false;
+  manualToastShown = false;
+  updateThumb(false);
   /* The panel clears for the next entry now: the saved sheet (or the NOT
      SAVED retry sheet, which keeps the data in pendingSave) carries this
      entry's summary from here. */
@@ -1813,7 +2028,7 @@ function acceptEntry(){
   resetTranscript("Hold the big button and talk the part in…");
   setStatus("", "IDLE");
   updateAcceptBtn();
-  saveEntry(pc.keeperUrl, pc.spareUrl, pc.audioBlob, pc.sharpPct, null, data);
+  saveEntry(curPhoto, sprPhoto, pc.audioBlob, curSharp, null, data);
 }
 
 /* ---------- stock numbers: peek first, commit ONLY after a write succeeds (F-07/F-08) ----------
@@ -2150,7 +2365,9 @@ $("nextPartBtn").addEventListener("click", function(){
   updateSttLabel();
   $("focusTag").textContent = camOK ? "POINT AT THE PART" : "NO CAMERA";
   state.entryActive = false;
-  pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0 };
+  pendingCapture = { keeperUrl:null, spareUrl:null, audioBlob:null, sharpPct:0, manualUrl:null, manualAt:0 };
+  manualToastShown = false;
+  updateThumb(false);
   updateAcceptBtn();
   window.scrollTo(0,0);
 });
@@ -2192,11 +2409,20 @@ $("fileInput").addEventListener("change", function(){
      nothing saves until the operator taps Accept. */
   var reader = new FileReader();
   reader.onload = function(){
-    pendingCapture.keeperUrl = String(reader.result);
+    /* §3.4: a file-input photo is a MANUAL shot. It used to write
+       keeperUrl (and clear spareUrl), so the next hold's keeper silently
+       overwrote it. Now it pins manualUrl; a keeper from a hold becomes
+       the spare and can never replace it. Old spare is dropped so at most
+       two candidates exist (manual + keeper). Never blur-gated. */
+    pendingCapture.manualUrl = String(reader.result);
+    pendingCapture.manualAt = Date.now();
     pendingCapture.spareUrl = null;
-    pendingCapture.sharpPct = 0;
+    if(!pendingCapture.keeperUrl) pendingCapture.sharpPct = 0;
+    state.blurry = false;
     state.entryActive = true;
+    manualToastShown = true; /* thumbnail already introduced by this photo */
     updateAcceptBtn();
+    updateThumb(true);
     setStatus("", "REVIEW — NOT SAVED");
     toast("Photo loaded — fill the fields by tap or talk, then tap Accept to save the entry.", true);
   };
@@ -2221,6 +2447,263 @@ holdBtn.addEventListener("pointercancel", endHold);
 holdBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
 /* Accept is the ONLY path from the review state into storage */
 $("acceptBtn").addEventListener("click", acceptEntry);
+
+/* =====================================================================
+   P1 §3 — SHUTTER + FEEDBACK + THUMBNAIL + PREVIEW + PRECEDENCE
+   ===================================================================== */
+var lastShutterAt = 0;
+var manualToastShown = false; /* "Photo captured" toast: first manual shot per entry only */
+var lastThumbUrl = null;
+var shutterCtx = null; /* §3.2: the shutter's OWN lazy AudioContext — the
+  level-meter context is created during a hold, not on a tap, so it cannot
+  unlock the click. Created/resumed synchronously inside the tap gesture;
+  any await before resume() breaks the chain and iOS stays silent. */
+var previewView = null;   /* origin being viewed: "manual" | "keeper" | "spare" */
+var previewOpen = false;
+var previewHistoryPushed = false;
+var previewCloseTimer = null;
+
+/* §3.2 primary: white flash, CSS transition (not a keyframe) so a second
+   tap mid-flash restarts cleanly. Instant to 0.85, hold ~60ms, fade ~120ms. */
+function flashPhoto(){
+  var f = $("flash");
+  if(!f) return;
+  f.style.transition = "none";
+  f.style.opacity = "0.85";
+  void f.offsetWidth;
+  f.style.transition = "opacity .12s ease";
+  setTimeout(function(){ f.style.opacity = "0"; }, 60);
+  setTimeout(function(){ f.style.transition = ""; }, 220);
+}
+/* §3.2 tertiary: synthesised ~60ms click, no audio file. Best effort on the
+   Silent/Ring switch — there is NO web API to read the switch, so flash +
+   thumbnail are the guaranteed channels and sound is never the only one. */
+function playShutterClick(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!shutterCtx) shutterCtx = new AC();
+    if(shutterCtx.state === "suspended") shutterCtx.resume();
+    var t = shutterCtx.currentTime;
+    var osc = shutterCtx.createOscillator();
+    var gain = shutterCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(2400, t);
+    gain.gain.setValueAtTime(0.12, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    osc.connect(gain);
+    gain.connect(shutterCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.07);
+  }catch(e){ /* silent is fine — flash + thumbnail already fired */ }
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible" && shutterCtx && shutterCtx.state === "suspended"){
+    shutterCtx.resume().catch(function(){});
+  }
+});
+
+/* §3.3 thumbnail: shows currentPhoto(). Absolute overlay — zero layout
+   shift. Pops (0.92 -> 1, 200ms) only when the displayed photo changes. */
+function updateThumb(pop){
+  var btn = $("thumbBtn"), img = $("thumbImg");
+  if(!btn || !img) return;
+  var url = currentPhoto();
+  if(!url){
+    btn.hidden = true;
+    img.removeAttribute("src");
+    lastThumbUrl = null;
+    $("camera").classList.remove("has-thumb");
+    return;
+  }
+  var changed = url !== lastThumbUrl;
+  if(changed){ img.src = url; lastThumbUrl = url; }
+  btn.hidden = false;
+  $("camera").classList.add("has-thumb");
+  if(pop && changed){
+    btn.classList.add("enter");
+    void btn.offsetWidth;
+    btn.classList.remove("enter");
+  }
+}
+
+/* §3.1 shutter tap = one photo, no voice. pointerdown fires the capture
+   SYNCHRONOUSLY in the gesture. During a hold the manual frame pins and the
+   hold continues (mic, scoring, SpeechRecognition untouched). When idle it
+   is a photo-only capture: entryActive + Accept, no mic/recorder/STT. */
+function takeManualPhoto(){
+  var sh = $("shutterBtn");
+  if(!sh || sh.disabled || sh.hidden) return;
+  if(!camOK) return;
+  if(anyOverlayOpen()) return;
+  var video = $("camVideo");
+  if(!video || video.readyState < 2) return;
+  var now = Date.now();
+  if(now - lastShutterAt < 300) return; /* 300ms debounce */
+  lastShutterAt = now;
+  /* Same path + format as the keeper: WYSIWYG, identical quality.
+     Deliberately NOT ImageCapture.takePhoto() in v1 (no Safari support in
+     older snapshots; framing would differ from the keeper). */
+  var cctx = capCanvas.getContext("2d");
+  drawVideoCover(cctx, video, 640, 360);
+  pendingCapture.manualUrl = capCanvas.toDataURL("image/jpeg", 0.82);
+  pendingCapture.manualAt = now;
+  state.blurry = false; /* a manual shot is never blur-gated */
+  state.entryActive = true;
+  updateAcceptBtn();
+  updateThumb(true);
+  flashPhoto();
+  playShutterClick();
+  if(navigator.vibrate) navigator.vibrate(15);
+  /* Toast (role="status" = polite live announcement "Photo captured") on
+     the FIRST manual shot per entry only; later shots: flash + swap only. */
+  if(!manualToastShown){
+    manualToastShown = true;
+    toast("Photo captured — tap the thumbnail to check it.");
+  }
+  if(!state.holding) setStatus("", "REVIEW — NOT SAVED");
+}
+$("shutterBtn").addEventListener("pointerdown", function(e){
+  e.preventDefault();
+  takeManualPhoto();
+});
+$("shutterBtn").addEventListener("click", function(){
+  /* Keyboard (Enter/Space) fires click without pointerdown. A pointer tap
+     fires pointerdown AND click — the 300ms debounce absorbs the second. */
+  takeManualPhoto();
+});
+$("thumbBtn").addEventListener("click", openPreview);
+
+/* ---------- §3.3 preview: full-screen overlay ---------- */
+function openPreview(){
+  if(document.querySelector(".sheet.open") || document.querySelector(".page.open")) return;
+  var url = currentPhoto();
+  if(!url) return;
+  if(previewCloseTimer){ clearTimeout(previewCloseTimer); previewCloseTimer = null; }
+  previewView = pendingCapture.manualUrl ? "manual" : "keeper";
+  renderPreview();
+  var pv = $("photoPreview");
+  pv.classList.add("open");
+  void pv.offsetWidth;
+  pv.classList.add("opening");
+  previewOpen = true;
+  try{ history.pushState({ bitzscanPreview:1 }, ""); previewHistoryPushed = true; }
+  catch(e){ previewHistoryPushed = false; }
+  var keep = $("previewKeepBtn");
+  if(keep) keep.focus();
+}
+function renderPreview(){
+  var url = photoUrlFor(previewView);
+  if(!url){ closePreview(false, true); return; }
+  $("previewImg").src = url;
+  var cap = previewView === "manual" ? "Manual shot" :
+    previewView === "keeper" ? "Best frame from your hold" : "Spare frame";
+  /* Keeper shows its sharpness; manual shots show none (no score — the
+     user chose it). The spare has no stored score either. */
+  if(previewView === "keeper" && pendingCapture.sharpPct){
+    cap += " · Sharpness " + pendingCapture.sharpPct + "%";
+  }
+  $("previewCaption").textContent = cap;
+  $("previewSwapBtn").hidden = photoCandidates().length < 2;
+}
+/* Keep = commit the photo being viewed as the entry photo, then close.
+   The swap is a slot exchange (same pattern as the saved-sheet photo swap)
+   so currentPhoto()/sparePhoto() keep working unchanged. */
+function commitPreviewView(){
+  if(!previewView) return;
+  if(previewView === "manual") return; /* already the current photo */
+  if(previewView === "keeper" && pendingCapture.manualUrl){
+    var m = pendingCapture.manualUrl;
+    pendingCapture.manualUrl = pendingCapture.keeperUrl;
+    pendingCapture.keeperUrl = m;
+  }else if(previewView === "spare"){
+    if(pendingCapture.manualUrl){
+      var m2 = pendingCapture.manualUrl;
+      pendingCapture.manualUrl = pendingCapture.spareUrl;
+      pendingCapture.spareUrl = m2;
+    }else if(pendingCapture.keeperUrl){
+      var k = pendingCapture.keeperUrl;
+      pendingCapture.keeperUrl = pendingCapture.spareUrl;
+      pendingCapture.spareUrl = k;
+    }
+  }
+  updateThumb(false);
+}
+function closePreview(commit, viaBack){
+  var pv = $("photoPreview");
+  if(!pv.classList.contains("open")) return;
+  if(commit) commitPreviewView();
+  previewOpen = false;
+  previewView = null;
+  pv.classList.remove("opening"); /* close: 200ms ease-out fade */
+  previewCloseTimer = setTimeout(function(){
+    pv.classList.remove("open");
+    previewCloseTimer = null;
+  }, 200);
+  /* A pushed history entry is consumed by going back — but NOT when the
+     close itself came from a back press, or the app would step back twice. */
+  if(previewHistoryPushed){
+    previewHistoryPushed = false;
+    if(!viaBack){ try{ history.back(); }catch(e){} }
+  }
+  /* Live camera underneath is untouched (video never paused); thumbnail
+     remains showing the kept photo; no scroll position changes. */
+  var th = $("thumbBtn");
+  if(th && !th.hidden) th.focus();
+  else { var sh = $("shutterBtn"); if(sh && !sh.hidden) sh.focus(); }
+}
+/* Use other photo: view the alternate candidate (manual <-> keeper, else
+   keeper <-> spare). Nothing is committed until Keep / close — every exit
+   path is a Keep. Hidden when only one candidate exists (renderPreview). */
+function swapPreviewView(){
+  if(photoCandidates().length < 2) return;
+  if(previewView === "manual") previewView = pendingCapture.keeperUrl ? "keeper" : "spare";
+  else if(previewView === "keeper") previewView = pendingCapture.manualUrl ? "manual" : "spare";
+  else previewView = pendingCapture.keeperUrl ? "keeper" : "manual";
+  renderPreview();
+}
+/* Retake: clears ONLY the photo currently being viewed (pre-save,
+   in-memory only). Never opens fileInput — that is the saved-sheet Retake,
+   which stays exactly as-is for saved entries. */
+function retakePreviewPhoto(){
+  if(!previewView) return;
+  if(previewView === "manual"){
+    pendingCapture.manualUrl = null;
+    pendingCapture.manualAt = 0;
+  }else if(previewView === "keeper"){
+    pendingCapture.keeperUrl = null;
+    /* A spare behind a cleared keeper promotes, or it would be orphaned
+       with no way back to it. Its own sharpness was never stored. */
+    if(pendingCapture.spareUrl){
+      pendingCapture.keeperUrl = pendingCapture.spareUrl;
+      pendingCapture.spareUrl = null;
+      pendingCapture.sharpPct = 0;
+    }
+    if(!pendingCapture.manualUrl && !pendingCapture.keeperUrl) pendingCapture.sharpPct = 0;
+  }else{
+    pendingCapture.spareUrl = null;
+  }
+  state.blurry = false;
+  updateThumb(false);
+  updateAcceptBtn();
+  closePreview(false, false);
+  if(!currentPhoto()){
+    $("focusTag").textContent = camOK ? "POINT AT THE PART" : "NO CAMERA";
+  }
+}
+$("previewKeepBtn").addEventListener("click", function(){ closePreview(true, false); });
+$("previewRetakeBtn").addEventListener("click", retakePreviewPhoto);
+$("previewSwapBtn").addEventListener("click", swapPreviewView);
+$("previewImg").addEventListener("click", function(){ closePreview(true, false); });
+$("photoPreview").addEventListener("click", function(e){
+  if(e.target === this) closePreview(true, false); /* backdrop tap = Keep */
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && previewOpen) closePreview(true, false);
+});
+window.addEventListener("popstate", function(){
+  if(previewOpen) closePreview(true, true); /* system back = Keep, no double-back */
+});
 
 /* ---------- sunlight ---------- */
 $("sunBtn").addEventListener("click", function(){
@@ -2259,12 +2742,11 @@ var editingEntryId = null; /* when set, edits apply to a saved entry (from the l
 var editingTranscript = ""; /* transcript line shown in the fix sheet for this value */
 var panelStash = null; /* F-30: live panel fields stashed while a list entry is edited */
 function onFieldTap(key){
-  if(fields[key] && fields[key].state === "suggested"){
-    /* one tap confirms an AI suggestion */
-    setField(key, fields[key].value, "filled", true);
-    toast(FIELD_NAMES[key] + " confirmed: " + fields[key].value, true);
-    return;
-  }
+  /* P0 §2.4 (G2): a suggested field NEVER confirms on tap — one tap must
+     never lock in a value the operator was trying to fix. Open the fix
+     sheet instead; the suggestion is pre-selected there (.sel class in
+     openEditSheet) and the sheet's explicit Confirm button is the only
+     confirm path. */
   editingKey = key; editingEntryId = null; editingTranscript = "";
   openEditSheet(key, fields[key] ? fields[key].value : null);
 }
@@ -2276,6 +2758,10 @@ function openEditSheet(key, currentValue){
   var hl = $("editHeard");
   if(heard){ hl.hidden = false; hl.textContent = "Heard: “" + heard + "”"; }
   else hl.hidden = true;
+  /* P0 §2.4: the explicit Confirm row appears only while the field being
+     fixed is still suggested — it is the only confirm path for a
+     suggestion. (Its [hidden] is honoured by the §2.2 author rules.) */
+  $("editConfirmRow").hidden = !(fields[key] && fields[key].state === "suggested");
   $("editTypeInput").value = "";
   $("editTypeInput").placeholder = key === "price" ? "…or type it, e.g. 120" : "…or type it";
   var box = $("editOpts");
@@ -2407,6 +2893,15 @@ $("editTypeBtn").addEventListener("click", function(){
   if(!v) return;
   if(editingKey === "price" && v !== NO_PRICE_YET && v.charAt(0) !== BRAND.currency && /^\d+$/.test(v)) v = BRAND.currency + v;
   applyFieldEdit(editingKey, v);
+});
+/* P0 §2.4: explicit Confirm — keeps the current (suggested) value as-is.
+   applyFieldEdit writes it filled, to the live panel or, when editing a
+   saved entry, to that entry in IndexedDB via editingEntryId. */
+$("editConfirmBtn").addEventListener("click", function(){
+  if(!editingKey) return;
+  var cur = currentEditValue(editingKey);
+  if(!cur) return;
+  applyFieldEdit(editingKey, cur);
 });
 $("editSkip").addEventListener("click", function(){ closeSheets(); });
 $("editClear").addEventListener("click", function(){
@@ -2558,19 +3053,22 @@ function entryRow(e, fresh){
     div.appendChild(note);
   }
   var acts = document.createElement("div"); acts.className = "acts";
-  /* fix buttons for missing/suggested fields */
+  /* P0 §2.3 (G1): a Fix button for EVERY field on a saved entry — filled
+     and suggested included, not only missing ones. A wrong filled or
+     suggested value must be correctable without delete + rescan. The
+     downstream plumbing (openEditSheetForEntry / applyFieldEdit /
+     editClear / F-30 stash-restore) already handles editingEntryId. */
   FIELD_ORDER.forEach(function(k){
     var f = e.fields[k];
-    if(!f || !f.value){
-      var fb = document.createElement("button"); fb.type = "button";
-      fb.textContent = "Fix " + FIELD_NAMES[k];
-      fb.addEventListener("click", function(){
-        editingKey = k; editingEntryId = e.id;
-        closePages();
-        setTimeout(function(){ openEditSheetForEntry(k, e); }, 30);
-      });
-      acts.appendChild(fb);
-    }else if(f.state === "suggested"){
+    var fb = document.createElement("button"); fb.type = "button";
+    fb.textContent = "Fix " + FIELD_NAMES[k];
+    fb.addEventListener("click", function(){
+      editingKey = k; editingEntryId = e.id;
+      closePages();
+      setTimeout(function(){ openEditSheetForEntry(k, e); }, 30);
+    });
+    acts.appendChild(fb);
+    if(f && f.value && f.state === "suggested"){
       var sb = document.createElement("button"); sb.type = "button"; sb.className = "ai";
       sb.textContent = "Confirm " + FIELD_NAMES[k] + ": " + f.value;
       sb.addEventListener("click", function(){
