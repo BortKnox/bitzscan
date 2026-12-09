@@ -64,9 +64,15 @@
     /* F-10 (7 Dec 2026, operator report): the screen MUST scroll — with a
        fixed-height stack and overflow:hidden the Accept button sat under the
        Safari toolbar and could not be reached. The screen scrolls now; the
-       camera flexes to fill spare height (see .camera). */
+       camera flexes to fill spare height (see .camera).
+       A9 (Phase C, 10 Dec 2026): ACCEPTED, by design — on a short phone
+       (667px tall) the fixed stack (~385px) + the camera floor (280px)
+       still totals more than the viewport, so Accept can sit below the
+       fold and the operator scrolls to it. The scroll exists and reaches
+       it; that is the accepted path. Do NOT chase it by shrinking the
+       camera below its 180px floor (see the max-height:640px rule) —
+       the viewfinder is the aiming surface and it stays usable. */
     overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-    padding-bottom:env(safe-area-inset-bottom, 0px);
     background:var(--b-screen);color:#f2f3f1;
     display:flex;flex-direction:column;
     isolation:isolate;
@@ -96,8 +102,8 @@
     font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;
   }
   .appbar .ttl{line-height:1.05;min-width:0;flex:1 1 auto;}
-  .appbar .ttl b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.04em;display:block;white-space:nowrap;}
-  .appbar .ttl span{font-size:11px;color:#9aa3ab;font-weight:600;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;display:block;}
+  .appbar .ttl b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;letter-spacing:.04em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .appbar .ttl span{font-size:11px;color:#9aa3ab;font-weight:600;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;}
   .sun-btn{
     margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;padding:0;
     border:1.5px solid #2e343c;background:#1b1f24;color:#ffd88a;
@@ -171,7 +177,7 @@
      visible again across the rest of the camera. */
   .transcript{
     position:absolute;right:8px;bottom:8px;left:auto;top:auto;z-index:6;
-    max-width:55%;
+    max-width:55%;overflow:hidden;
     background:rgba(10,12,14,.86);
     border:1px solid rgba(255,255,255,.16);border-radius:12px;
     padding:6px 8px;margin:0;
@@ -182,7 +188,7 @@
     font-size:11px;font-weight:700;letter-spacing:.13em;color:#c8cdd2;text-transform:uppercase;
   }
   .transcript .t-head #tLabel{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .t-head .counts{display:block;margin-left:0;margin-top:1px;letter-spacing:.04em;text-transform:none;font-size:11px;color:#9aa3ab;font-weight:600;white-space:nowrap;}
+  .t-head .counts{display:block;margin-left:0;margin-top:1px;letter-spacing:.04em;text-transform:none;font-size:11px;color:#9aa3ab;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .t-head .counts b.k{color:#7fe0a8;} .t-head .counts b.d{color:#8b9299;} .t-head .counts b.u{color:#ffd88a;}
   .words{display:flex;flex-wrap:wrap;gap:4px 5px;min-height:24px;max-height:40px;overflow-y:auto;align-content:flex-start;}
   .words .w{
@@ -209,14 +215,14 @@
   .panel .p-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
   .panel .p-head h2{
     margin:0;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;
-    letter-spacing:.14em;color:#e8eae8;
+    letter-spacing:.14em;color:#e8eae8;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .progress-dots{display:flex;gap:4px;margin-left:2px;}
+  .progress-dots{display:flex;gap:4px;margin-left:2px;flex:none;}
   .progress-dots i{width:7px;height:7px;border-radius:50%;background:#2c3138;transition:background .3s;}
   .progress-dots i.on{background:var(--b-green);}
   .progress-dots i.sug{background:var(--b-amber);}
   .status-pill{
-    margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.11em;
+    margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:700;letter-spacing:.11em;
     padding:5px 9px;border-radius:999px;background:#23282f;color:#aeb6bd;border:1px solid #30363e;
     display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
   }
@@ -227,14 +233,14 @@
   .status-pill.ready .sd{background:var(--b-green);animation:none;}
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
   .field{
-    position:relative;text-align:left;width:100%;
+    position:relative;text-align:left;width:100%;min-width:0;
     background:var(--b-field);border:1.5px solid #2a2f36;border-radius:12px;
     padding:6px 10px;color:#f2f3f1;min-height:48px;
     transition:border-color .35s, background .35s, transform .12s;
   }
   .field:active{transform:scale(.98);}
   .field .flabel{font-size:11px;font-weight:700;letter-spacing:.15em;color:#8b9299;text-transform:uppercase;display:block;}
-  .field .fvalue{font-size:16px;font-weight:600;line-height:1.2;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px;}
+  .field .fvalue{font-size:16px;font-weight:600;line-height:1.2;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:26px;}
   .field .fvalue.empty{color:#9aa3ab;font-weight:500;font-size:15px;font-style:italic;}
   .field .tick{
     position:absolute;top:7px;right:8px;width:16px;height:16px;border-radius:50%;
@@ -379,13 +385,21 @@
   .accept-btn:disabled:active{transform:none;}
 
   /* slim nav row under the hold button */
+  /* A10 (Phase C, 10 Dec 2026): the safe-area inset lives HERE and only
+     here on the scan screen — the navbar is the bottom-most element and
+     owns the bottom edge. .screen used to add the same inset as bottom
+     padding too, counting it twice (~2x inset under the navbar on notched
+     iPhones); that copy is removed. One inset, one place, per surface:
+     sheets carry their own (see .sheet), pages theirs (.page .scroll),
+     the photo preview its own (.photo-preview). */
   .navbar{
     flex:none;display:flex;gap:6px;padding:2px 12px calc(13px + env(safe-area-inset-bottom, 0px));
   }
   .navbar button{
-    flex:1;background:#171b1f;border:1px solid #2b3037;color:#c8cdd2;
+    flex:1;min-width:0;background:#171b1f;border:1px solid #2b3037;color:#c8cdd2;
     border-radius:11px;font-size:12.5px;font-weight:600;min-height:44px;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .navbar button:active{transform:scale(.97);}
   /* quick AI on/off switch — main screen, one tap, thumb-reachable */
@@ -406,7 +420,10 @@
   .sheet{
     position:absolute;left:0;right:0;bottom:0;z-index:60;display:none;
     background:#171b1f;border-top:1px solid #2e343c;border-radius:24px 24px 0 0;
-    padding:12px 20px 26px;max-height:86%;overflow-y:auto;
+    /* B5 (Phase C, 10 Dec 2026): the sheet owns its own safe-area inset,
+       once — the last button used to sit under the home indicator. See
+       A10: one inset per surface, in one place. */
+    padding:12px 20px calc(26px + env(safe-area-inset-bottom, 0px));max-height:86%;overflow-y:auto;
     box-shadow:0 -14px 34px rgba(0,0,0,.5);
   }
   .sheet.open{display:block;animation:sheetUp .45s cubic-bezier(.32,.9,.3,1);}
@@ -418,6 +435,11 @@
   }
   .sheet .big-tick.draft{background:var(--b-amber);color:#241a02;}
   .sheet h3{margin:0;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;letter-spacing:.05em;}
+  /* B4 (Phase C, 10 Dec 2026): long sheet titles step down a size — the
+     NOT SAVED title (41 chars) wrapped to 3 lines at 24px and pushed the
+     sheet's buttons down in an 86%-max-height sheet. setSavedTitle()
+     applies this class when the title exceeds ~28 chars. */
+  .sheet h3.long{font-size:20px;}
   .sheet .summary{text-align:center;color:#c8cdd2;font-size:14.5px;margin:5px 0 2px;line-height:1.45;}
   .sheet .missing{
     text-align:center;color:#ffd88a;font-size:13.5px;font-weight:600;line-height:1.45;
@@ -432,6 +454,7 @@
   .sheet .row[hidden]{display:none;}
   .sheet .row button[hidden]{display:none;}
   .sheet .row button{flex:1;border-radius:13px;font-size:15px;font-weight:600;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+  .sheet .row button:disabled{opacity:.45;cursor:default;}
   .btn-primary{background:var(--b-green2);border:0;color:#08180f;font-weight:700;}
   .btn-ghost{background:#22262c;border:1.5px solid #333a42;color:#e8eae8;}
   .btn-amber{background:var(--b-amber);border:0;color:#241a02;font-weight:700;}
@@ -439,6 +462,15 @@
   .sheet .opt-title{font-size:11px;font-weight:700;letter-spacing:.14em;color:#8b9299;text-transform:uppercase;margin:2px 0 10px;text-align:left;line-height:1.5;}
   /* Standards 6c: the transcript line that produced the value, shown in the fix sheet */
   .sheet .heard-line{font-size:12.5px;color:#9aa3ab;line-height:1.5;margin:0 0 10px;text-align:left;}
+  /* G3 (Phase D): the entry's photo thumbnail in the fix sheet — 16:9 like
+     the camera thumbnail, small enough to leave the type box and the first
+     options visible */
+  .sheet .edit-thumb{display:block;width:112px;height:63px;object-fit:cover;border-radius:8px;border:2px solid #fff;margin:0 0 10px;box-shadow:0 4px 12px rgba(0,0,0,.4);}
+  /* §2.2 [hidden] trap: an author display rule beats [hidden], so the
+     author rule restores it — same pattern as .sheet .row[hidden] above */
+  .sheet .edit-thumb[hidden]{display:none;}
+  /* G8 (Phase D): one-line note when "Same as last part" is unavailable */
+  .sheet .edit-note{font-size:12.5px;color:#ffd88a;line-height:1.5;margin:0 0 10px;text-align:left;}
   .sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px;}
   .sheet .opts button{
     border-radius:14px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;
@@ -447,6 +479,14 @@
   .sheet .opts button:active{transform:scale(.96);}
   .sheet .opts button.wide{grid-column:1 / -1;}
   .sheet .opts button.sel{border-color:rgba(53,194,110,.7);background:#1a2420;}
+  /* G5 (Phase D): the price stepper — four nudge buttons in one row, above
+     the round suggestions */
+  .sheet .stepper{display:flex;gap:8px;margin-bottom:13px;}
+  .sheet .stepper button{
+    flex:1;border-radius:12px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;
+    font-size:15.5px;font-weight:700;padding:6px 4px;min-height:48px;line-height:1.2;
+  }
+  .sheet .stepper button:active{transform:scale(.96);}
   .type-row{display:flex;gap:8px;margin:0 0 13px;}
   .type-row input{
     flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:12px;color:#f2f3f1;
@@ -461,9 +501,13 @@
   .scrim.on{opacity:1;pointer-events:auto;}
 
   /* full pages (list / settings / yard map / help) */
+  /* C4 (Phase C, 10 Dec 2026): padding-top was 42px with no top bar inside
+     the page to justify it — 42px of empty black above every page heading.
+     Nothing overlays the page top (the appbar is in the screen flow, not
+     over the pages), so the space had no purpose and is removed. */
   .page{
     position:absolute;inset:0;z-index:50;background:var(--b-screen);display:none;
-    flex-direction:column;padding-top:42px;
+    flex-direction:column;
   }
   .page.open{display:flex;animation:pageIn .42s cubic-bezier(.32,.9,.3,1);}
   @keyframes pageIn{from{transform:translateX(46px)}to{transform:translateX(0)}}
@@ -474,12 +518,12 @@
   }
   .page h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;letter-spacing:.05em;}
   .page .lp-sub{color:#8b9299;font-size:12.5px;margin-left:auto;font-weight:600;text-align:right;}
-  .page .scroll{overflow-y:auto;padding:2px 12px 22px;display:flex;flex-direction:column;gap:8px;}
+  .page .scroll{overflow-y:auto;padding:2px 12px calc(22px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;gap:8px;}
   .lp-item{background:#16191d;border:1px solid #262b31;border-radius:14px;padding:11px 13px;}
   .lp-item .r1{display:flex;align-items:baseline;gap:8px;}
-  .lp-item .r1 b{font-size:16px;font-weight:700;}
+  .lp-item .r1 b{font-size:16px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .lp-item .r1 .pr{margin-left:auto;color:#7fe0a8;font-weight:700;font-size:15.5px;white-space:nowrap;}
-  .lp-item .r2{color:#9aa3ab;font-size:13px;margin-top:2px;line-height:1.45;}
+  .lp-item .r2{color:#9aa3ab;font-size:13px;margin-top:2px;line-height:1.45;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .lp-item .r3{color:#9aa3ab;font-size:11px;font-weight:700;letter-spacing:.1em;margin-top:5px;text-transform:uppercase;}
   /* Wiring 8.10: "Earlier — not yet exported" section heading */
   .lp-section{font-size:11px;font-weight:700;letter-spacing:.14em;color:#9aa3ab;text-transform:uppercase;margin:8px 2px 0;}
@@ -494,6 +538,11 @@
   }
   .lp-item .acts button.ai{border-color:rgba(255,176,46,.55);color:#ffd88a;}
   .lp-item .acts button.ai:disabled{opacity:.45;border-color:#333a42;color:#8b9299;cursor:default;}
+  /* C3 (Phase C, 10 Dec 2026): reserve the wider Play-voice label — both
+     labels measure ~97px in the fallback font, so 110px holds either one
+     ("▶ Play voice" / "■ Stop voice") with margin for iOS system sans,
+     and the row never reflows mid-play. */
+  .lp-item .acts button.play-voice{min-width:110px;white-space:nowrap;}
   .lp-item .acts button.danger{color:#ff9d94;border-color:rgba(255,68,56,.4);}
   .lp-item .note{font-size:12.5px;color:#ffd88a;margin-top:7px;line-height:1.45;}
   .empty-note{
@@ -541,7 +590,11 @@
   .add-row input{flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:11px;color:#f2f3f1;font-size:15px;padding:9px 12px;min-height:44px;}
   .add-row button{border-radius:11px;padding:0 15px;font-size:14px;font-weight:700;min-height:44px;}
   .toast{
-    position:absolute;left:14px;right:14px;bottom:14px;z-index:70;display:none;
+    /* A11 (Phase C, 10 Dec 2026): sits above the navbar, never over it —
+       navbar is 2px + 44px + 13px = 59px tall plus the safe-area inset,
+       so the toast bottom clears it by 14px. The inset is counted once,
+       here, for the toast's own offset (see A10). */
+    position:absolute;left:14px;right:14px;bottom:calc(73px + env(safe-area-inset-bottom, 0px));z-index:70;display:none;
     background:#22262c;border:1.5px solid var(--b-amber);color:#ffd88a;border-radius:13px;
     padding:11px 14px;font-size:13.5px;font-weight:600;line-height:1.45;box-shadow:0 10px 26px rgba(0,0,0,.5);
   }
@@ -610,9 +663,12 @@
   .screen.sunlight .sheet .heard-line{color:#444;}
   .screen.sunlight .sheet .opts button{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .sheet .opts button.sel{border-color:#0a7a3d;background:#eefaf2;}
+  .screen.sunlight .sheet .stepper button{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .btn-ghost{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .clear-link{color:#444;}
   .screen.sunlight .type-row input{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .sheet .edit-thumb{border-color:#000;}
+  .screen.sunlight .sheet .edit-note{color:#8a5a00;}
   .screen.sunlight .page{background:#fff;color:#000;}
   .screen.sunlight .lp-item,.screen.sunlight .card,.screen.sunlight .spot-row{background:#fff;border-color:#999;}
   .screen.sunlight .lp-item .r2{color:#333;}
@@ -745,9 +801,9 @@
       </div>
 
       <div class="navbar">
-        <button type="button" id="navYard">Yard map</button>
-        <button type="button" id="navSettings">AI · Settings</button>
-        <button type="button" id="navHelp">Install help</button>
+        <button type="button" id="navYard">Yard</button>
+        <button type="button" id="navSettings">AI</button>
+        <button type="button" id="navHelp">Help</button>
         <button type="button" id="aiToggle" class="ai-toggle on" role="switch" aria-checked="true" aria-label="AI on or off">
           <span>AI</span><span class="ai-track"><span class="ai-knob"></span></span><span class="ai-toggle-state" id="aiToggleState">ON</span>
         </button>
@@ -860,6 +916,8 @@
             <h4>CLEARING BROWSER DATA DELETES SCANS</h4>
             <p style="margin-bottom:0;">Scans live only on this phone. Clearing Safari's website data (or this browser's site data) deletes them — export for the desk first.</p>
           </div>
+          <!-- Version line (DIRECTIVE-v1.1 Phase B): keep in step with sw.js CACHE_NAME on every deploy — bump the cache and this line together. -->
+          <p style="text-align:center; opacity:.55; font-size:12px; margin:6px 0 2px;">BitzScan v1.1 · cache v5</p>
         </div>
       </div>
 
@@ -889,11 +947,19 @@
         <div class="grab"></div>
         <p class="opt-title" id="editTitle">Fix field</p>
         <p class="heard-line" id="editHeard" hidden></p>
-        <div class="opts" id="editOpts"></div>
+        <!-- Phase D (10 Dec 2026): the typed manual entry sits at the TOP of
+             the sheet, above the option list — on all six fields it used to
+             sit below the options, buried under the Part sheet's 131-option
+             dump (input top ~5000px) and below the fold even on the short
+             sheets. Bort: every field needs a visible typed entry,
+             one-handed, not buried. The option list still follows below. -->
         <div class="type-row">
           <input type="text" id="editTypeInput" placeholder="…or type it" aria-label="Type the value instead" />
           <button class="btn-primary" id="editTypeBtn" type="button">Set</button>
         </div>
+        <!-- G3 (Phase D): the entry's photo thumbnail in the fix sheet -->
+        <img class="edit-thumb" id="editThumb" hidden alt="Photo for this entry" />
+        <div class="opts" id="editOpts"></div>
         <!-- P0 §2.4 (G2): explicit Confirm for a suggested value. Shown only
              when the field being fixed is currently suggested; picking any
              other option applies it directly, and Skip leaves it alone. -->
@@ -1168,6 +1234,28 @@ function noteLocationUsed(name){
   var last = lsGet("bitzscan.lastLocation", null);
   if(last !== name) lsSet("bitzscan.lastLocation", name);
 }
+/* Phase D (10 Dec 2026) — the "match" half of manual entry (Bort: "if we
+   have manual entries and then the system might be able to match"). A typed
+   part name is not in PART_OPTIONS, so voice can never match it later — but
+   the sheet can: every part value the yard actually uses (typed, tapped or
+   voice-matched) is recorded here as a recent + a use count, and the capped
+   Part sheet (G6) surfaces recents + most-used first. Same shape as the
+   location recents above; separate keys so the two lists never mix. */
+function recentParts(){
+  return lsGet("bitzscan.recentParts", []);
+}
+function partUseCounts(){
+  return lsGet("bitzscan.partUseCount", {});
+}
+function notePartUsed(value){
+  if(!value) return;
+  var rec = lsGet("bitzscan.recentParts", []);
+  rec = [value].concat(rec.filter(function(x){ return x !== value; })).slice(0,6);
+  lsSet("bitzscan.recentParts", rec);
+  var counts = lsGet("bitzscan.partUseCount", {});
+  counts[value] = (counts[value] || 0) + 1;
+  lsSet("bitzscan.partUseCount", counts);
+}
 
 /* ---------- app state ---------- */
 var fields = {}; /* key -> {value, state:'filled'|'suggested'} */
@@ -1241,15 +1329,23 @@ function renderProgress(){
   else if(state.entryActive) setStatus("", "REVIEW — NOT SAVED");
   updateAcceptBtn();
 }
-function setField(key, value, st, pulse){
+function setField(key, value, st, pulse, prov){
   if(!value){ delete fields[key]; }
-  else fields[key] = { value:value, state: st || "filled" };
+  /* G4 (Phase D): per-field provenance — the transcript words that produced
+     this value, stored on the field so the fix sheet can show THE line for
+     it. prov is the matched phrase ("starter motor", "bay 2"); a tap/type
+     sets no prov, so a manually set value never claims a transcript line. */
+  else fields[key] = { value:value, state: st || "filled", prov: prov || undefined };
   renderField(key);
   if(pulse && value){
     var el = fieldEls[key];
     el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse");
   }
   if(key === "location" && value && st !== "suggested") noteLocationUsed(value);
+  /* Phase D: every part the yard uses — typed, tapped or voice-matched —
+     feeds recents + most-used, so a typed part name can be matched (tapped)
+     later even though it is not in PART_OPTIONS. */
+  if(key === "part" && value && st !== "suggested") notePartUsed(value);
 }
 function isCompleteFor(fieldsMap){
   /* Mine dup #4: ONE complete rule — all six fields present, filled state.
@@ -1415,7 +1511,7 @@ function matchTranscript(rawText, paint){
     return { say: n.toLowerCase().replace(/—/g," ").replace(/\s+/g," ").trim(), value: n };
   }).sort(function(a,b){ return b.say.length - a.say.length; });
   var loc = findPhrase(consumed, locPhrases);
-  if(loc){ setField("location", loc.value, "filled", true); consumed = consumed.replace(" " + loc.say + " ", " "); }
+  if(loc){ setField("location", loc.value, "filled", true, loc.say); consumed = consumed.replace(" " + loc.say + " ", " "); }
 
   /* vehicle: model code + optional refinements */
   var veh = null;
@@ -1425,10 +1521,12 @@ function matchTranscript(rawText, paint){
   });
   if(veh){
     var val = veh;
+    /* G4: provenance is the spoken code + any refinements that matched */
+    var vehProv = [veh.split(" ")[0].toLowerCase()];
     VEHICLE_REFINEMENTS.forEach(function(rf){
-      if(consumed.indexOf(" " + rf.toLowerCase() + " ") >= 0 && val.indexOf(rf) < 0) val += " · " + rf;
+      if(consumed.indexOf(" " + rf.toLowerCase() + " ") >= 0 && val.indexOf(rf) < 0){ val += " · " + rf; vehProv.push(rf.toLowerCase()); }
     });
-    setField("vehicle", val, "filled", true);
+    setField("vehicle", val, "filled", true, vehProv.join(" "));
   }
 
   /* part */
@@ -1449,7 +1547,7 @@ function matchTranscript(rawText, paint){
   partPhrases.push({say:"tire", value:"Tyre"});
   partPhrases.push({say:"center console", value:"Centre console"});
   var part = findPhrase(consumed, partPhrases);
-  if(part) setField("part", part.value, "filled", true);
+  if(part) setField("part", part.value, "filled", true, part.say);
 
   /* fitment — F-07 (7 Dec 2026, operator report): "fitment NA" left the
      field "Not set" because the cleaner turns "n/a" into "n a", so the
@@ -1464,21 +1562,21 @@ function matchTranscript(rawText, paint){
      only ("fitment pear"), while "a pear" is safe bare. */
   var fitKeywords = fitPhrases.filter(function(p){ return p.say !== "none" && p.say !== "pear"; });
   var fit = matchFieldValue(consumed, "fitment", fitPhrases) || findPhrase(consumed, fitKeywords);
-  if(fit) setField("fitment", fit.value, "filled", true);
+  if(fit) setField("fitment", fit.value, "filled", true, fit.say);
 
   /* condition — F-06 negation first: "not working" / "not good" /
      "isn't working" (cleaned to "isn t working") must NOT set Good, so
      negated condition words are stripped before the keywords are read */
   var condText = consumed.replace(/\b(?:not|isn t|no)\s+(working|good|tested|fair|fare)\b/g, " ");
-  var cond = null;
-  if(/for parts/.test(condText)) cond = "For parts only";
-  else if(/damaged|cracked|broken|smashed/.test(condText)) cond = "Damaged";
-  else if(/\b(?:fair|fare)\b|worn|average/.test(condText)) cond = "Fair";
-  else if(/\bgood\b|tested|working/.test(condText)) cond = "Good";
-  if(cond) setField("condition", cond, "filled", true);
+  var cond = null, condProv = null, condM = null;
+  if(/for parts/.test(condText)){ cond = "For parts only"; condProv = "for parts only"; }
+  else if((condM = condText.match(/damaged|cracked|broken|smashed/))){ cond = "Damaged"; condProv = condM[0]; }
+  else if((condM = condText.match(/\b(?:fair|fare)\b|worn|average/))){ cond = "Fair"; condProv = condM[0]; }
+  else if((condM = condText.match(/\bgood\b|tested|working/))){ cond = "Good"; condProv = condM[0]; }
+  if(cond) setField("condition", cond, "filled", true, condProv);
 
   /* price */
-  if(/no price/.test(consumed)) setField("price", NO_PRICE_YET, "filled", true);
+  if(/no price/.test(consumed)) setField("price", NO_PRICE_YET, "filled", true, "no price");
   else {
     var priceText = consumed
       .replace(/\b(vt|vx|vy|vz|ve|vf)\b/g, " ")
@@ -1488,7 +1586,14 @@ function matchTranscript(rawText, paint){
       priceText = priceText.split(n.toLowerCase()).join(" ");
     });
     var price = parseSpokenPrice(priceText);
-    if(price) setField("price", price, "filled", true);
+    if(price){
+      /* G4: provenance is the number words that produced the price — find
+         the digits parseSpokenPrice returned, in the price text */
+      var priceProv = price;
+      var priceM = priceText.match(new RegExp("\\b" + price.replace("$","") + "\\b\\s*(?:dollars|bucks)?"));
+      if(priceM) priceProv = priceM[0].trim();
+      setField("price", price, "filled", true, priceProv);
+    }
   }
 
   if(paint) paintWords(rawText);
@@ -2068,7 +2173,8 @@ var pendingSave = null; /* F-24: entry data kept in memory when a save fails, fo
 
 function liveSaveData(){
   var snapshot = {};
-  FIELD_ORDER.forEach(function(k){ if(fields[k]) snapshot[k] = { value: fields[k].value, state: fields[k].state }; });
+  /* G4 (Phase D): provenance travels with the field into the saved entry */
+  FIELD_ORDER.forEach(function(k){ if(fields[k]) snapshot[k] = { value: fields[k].value, state: fields[k].state, prov: fields[k].prov }; });
   return {
     snapshot: snapshot,
     transcript: state.transcriptWords.slice(),
@@ -2187,12 +2293,19 @@ function saveEntry(keeperUrl, spareUrl, audioBlob, sharpPct, provisionalId, save
       "Save failed");
   });
 }
+/* B4 (Phase C, 10 Dec 2026): long sheet titles step down a size (see
+   .sheet h3.long) — the NOT SAVED title exceeds ~28 chars. */
+function setSavedTitle(text){
+  var t = $("savedTitle");
+  t.textContent = text;
+  t.classList.toggle("long", text.length > 28);
+}
 /* F-24: the loud NOT SAVED state — keep this phone, tell the desk. The entry
    data is held in pendingSave; Retry re-runs saveEntry with the same data. */
 function showNotSavedSheet(retryData, reason){
   pendingSave = retryData || null;
   var snap = (retryData && retryData.data && retryData.data.snapshot) || {};
-  $("savedTitle").textContent = "NOT SAVED — KEEP THIS PHONE, TELL THE DESK";
+  setSavedTitle("NOT SAVED — KEEP THIS PHONE, TELL THE DESK");
   $("savedTick").classList.add("draft");
   $("savedSummary").textContent = (snap.part ? snap.part.value : "Unnamed part") +
     (snap.vehicle ? " — " + snap.vehicle.value : "");
@@ -2261,7 +2374,7 @@ function showSavedSheet(entry){
   $("viewListBtn").style.display = "";
   var complete = entry.status === "complete";
   var missing = FIELD_ORDER.filter(function(k){ return !(entry.fields[k] && entry.fields[k].value && entry.fields[k].state === "filled"); });
-  $("savedTitle").textContent = complete ? "ENTRY SAVED" : "SAVED AS DRAFT";
+  setSavedTitle(complete ? "ENTRY SAVED" : "SAVED AS DRAFT");
   $("savedTick").classList.toggle("draft", !complete);
   $("savedSummary").textContent = (entry.fields.part ? entry.fields.part.value : "Unnamed part") +
     (entry.fields.vehicle ? " — " + entry.fields.vehicle.value : "");
@@ -2275,7 +2388,10 @@ function showSavedSheet(entry){
   }else{ missEl.hidden = true; missEl.textContent = ""; }
   $("savedStock").textContent = "STOCK № " + entry.stockNo + " · ADDED TO YARD LIST";
   $("savedPhotoRow").hidden = !(entry.photoBlob || entry.spareBlob);
-  $("swapPhotoBtn").style.display = entry.spareBlob ? "" : "none";
+  /* B3 (Phase C, 10 Dec 2026): both photo buttons stay visible — the
+     inapplicable one is disabled, never hidden, so "Retake photo" never
+     sits alone stretched full-width. */
+  $("swapPhotoBtn").disabled = !entry.spareBlob;
   openSheet($("savedSheet"));
 }
 
@@ -2317,7 +2433,7 @@ function closeSheets(keepScrim){
      same sandbox pattern aiTranscribeEntry uses */
   if(!keepScrim && panelStash){
     FIELD_ORDER.forEach(function(k){
-      if(panelStash[k]) fields[k] = { value: panelStash[k].value, state: panelStash[k].state };
+      if(panelStash[k]) fields[k] = { value: panelStash[k].value, state: panelStash[k].state, prov: panelStash[k].prov };
       else delete fields[k];
       renderField(k);
     });
@@ -2740,6 +2856,7 @@ renderAiToggle();
 var editingKey = null;
 var editingEntryId = null; /* when set, edits apply to a saved entry (from the list) */
 var editingTranscript = ""; /* transcript line shown in the fix sheet for this value */
+var editingEntryPhotoUrl = null; /* G3: saved entry's photo blob URL for the sheet thumbnail */
 var panelStash = null; /* F-30: live panel fields stashed while a list entry is edited */
 function onFieldTap(key){
   /* P0 §2.4 (G2): a suggested field NEVER confirms on tap — one tap must
@@ -2747,17 +2864,31 @@ function onFieldTap(key){
      sheet instead; the suggestion is pre-selected there (.sel class in
      openEditSheet) and the sheet's explicit Confirm button is the only
      confirm path. */
-  editingKey = key; editingEntryId = null; editingTranscript = "";
+  editingKey = key; editingEntryId = null; editingTranscript = ""; editingEntryPhotoUrl = null;
   openEditSheet(key, fields[key] ? fields[key].value : null);
 }
 function openEditSheet(key, currentValue){
   $("editTitle").textContent = "Fix · " + FIELD_NAMES[key] + (currentValue ? " — now: " + currentValue : " — not set yet");
-  /* Standards 6c: the transcript line that produced the value — the saved
-     entry's line for a list edit, the live hold's words otherwise */
-  var heard = editingTranscript || state.transcriptWords.map(function(w){ return w.word; }).join(" ");
+  /* G4 (Phase D): per-field provenance — when the field's value carries the
+     transcript words that produced it, the sheet shows THE line for that
+     value. Without provenance the old whole-hold line is shown, labelled
+     honestly as "Heard this hold" so it never claims to be the line that
+     produced the value. */
+  var prov = fields[key] && fields[key].prov;
+  var wholeHeard = editingTranscript || state.transcriptWords.map(function(w){ return w.word; }).join(" ");
   var hl = $("editHeard");
-  if(heard){ hl.hidden = false; hl.textContent = "Heard: “" + heard + "”"; }
+  if(prov){ hl.hidden = false; hl.textContent = "Heard for this value: “" + prov + "”"; }
+  else if(wholeHeard){ hl.hidden = false; hl.textContent = "Heard this hold: “" + wholeHeard + "”"; }
   else hl.hidden = true;
+  /* G3 (Phase D): the entry's photo thumbnail in the fix sheet — the saved
+     entry's blob URL, or the live capture's current photo. currentPhoto()
+     is the right live source (manual shot beats keeper, §3.4): a
+     photo-first entry has a manualUrl but no keeperUrl, so keeperUrl alone
+     would show no thumbnail for it. */
+  var thumb = $("editThumb");
+  var photoUrl = editingEntryId ? editingEntryPhotoUrl : currentPhoto();
+  if(photoUrl){ thumb.src = photoUrl; thumb.hidden = false; }
+  else { thumb.hidden = true; thumb.removeAttribute("src"); }
   /* P0 §2.4: the explicit Confirm row appears only while the field being
      fixed is still suggested — it is the only confirm path for a
      suggestion. (Its [hidden] is honoured by the §2.2 author rules.) */
@@ -2768,7 +2899,28 @@ function openEditSheet(key, currentValue){
   box.innerHTML = "";
   var opts = [];
   var locRest = []; /* Standards 6c: full location list, behind the toggle */
-  if(key === "part") opts = PART_OPTIONS.slice();
+  var partRest = []; /* G6 (Phase D): the rest of the Part list, behind the toggle */
+  var lastLocationGone = false; /* G8 (Phase D): last location left the yard map */
+  if(key === "part"){
+    /* G6 (Phase D): cap the Part sheet — recents + most-used first (max 8),
+       the rest behind an "All parts" toggle like Location's. The old code
+       dumped all 131 PART_OPTIONS up front; finding one part in 131 buttons
+       is slow at 5pm. A typed part name is not in PART_OPTIONS, so
+       recents/most-used are also how a manual entry surfaces again — the
+       "match" half of manual entry (see notePartUsed). */
+    var seen = {};
+    var rec = recentParts();
+    var counts = partUseCounts();
+    var most = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; });
+    rec.forEach(function(r){ if(!seen[r]){ opts.push(r); seen[r] = 1; } });
+    most.forEach(function(m){ if(!seen[m] && opts.length < 8){ opts.push(m); seen[m] = 1; } });
+    if(!opts.length) PART_OPTIONS.slice(0,8).forEach(function(p){ opts.push(p); seen[p] = 1; });
+    /* the rest: every known part not already shown — the full preset list
+       plus any typed recents/most-used that are not in it */
+    var allKnown = PART_OPTIONS.slice();
+    rec.concat(most).forEach(function(v){ if(allKnown.indexOf(v) < 0) allKnown.push(v); });
+    partRest = allKnown.filter(function(n){ return !seen[n]; });
+  }
   else if(key === "vehicle") opts = VEHICLE_MODELS.slice();
   else if(key === "fitment") opts = FITMENT_OPTIONS.slice();
   else if(key === "condition") opts = CONDITION_OPTIONS.slice();
@@ -2780,6 +2932,9 @@ function openEditSheet(key, currentValue){
     /* wiring 5.3: only offer "Same as last part" if the location still
        exists in the live map — a deleted/renamed one is dropped, not offered */
     if(last && allLocationNames().indexOf(last) >= 0) { opts.push("Same as last part — " + last); seen[last] = 1; }
+    /* G8 (Phase D): a last location that left the map is not offered — but
+       the sheet says so in one line instead of silently dropping it */
+    if(last && allLocationNames().indexOf(last) < 0) lastLocationGone = true;
     rec.forEach(function(r){ if(!seen[r]){ opts.push(r); seen[r] = 1; } });
     /* Standards 6c: recents stay visible up top; the rest of the yard hides
        behind the "All locations" toggle below */
@@ -2790,6 +2945,39 @@ function openEditSheet(key, currentValue){
     var rh = document.createElement("p");
     rh.className = "opt-title"; rh.textContent = "Recent"; rh.style.margin = "0 0 8px";
     box.appendChild(rh);
+  }
+  /* G6 (Phase D): the capped Part list sits under its own heading, like Location's */
+  if(key === "part" && opts.length){
+    var ph = document.createElement("p");
+    ph.className = "opt-title"; ph.textContent = "Recent & most used"; ph.style.margin = "0 0 8px";
+    box.appendChild(ph);
+  }
+  /* G8 (Phase D): one line when the last location is no longer in the map */
+  if(key === "location" && lastLocationGone){
+    var gn = document.createElement("p");
+    gn.className = "edit-note"; gn.textContent = "Last location no longer in the yard map";
+    box.appendChild(gn);
+  }
+  if(key === "price"){
+    /* G5 (Phase D): +/− stepper around the current value — the round
+       suggestions jump in big steps; the stepper nudges by $10/$50. It
+       applies immediately but keeps the sheet open (applyFieldEdit stay),
+       so the operator can tap it several times; the title updates each tap. */
+    var stepper = document.createElement("div");
+    stepper.className = "stepper";
+    [["- $50", -50], ["- $10", -10], ["+ $10", 10], ["+ $50", 50]].forEach(function(s){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = s[0];
+      b.addEventListener("click", function(){
+        var cur = currentEditValue(key);
+        var base = cur ? parseInt(String(cur).replace(/[^0-9]/g, ""), 10) : 0;
+        if(isNaN(base)) base = 0;
+        var next = Math.max(0, base + s[1]);
+        applyFieldEdit(key, BRAND.currency + next, true);
+      });
+      stepper.appendChild(b);
+    });
+    box.appendChild(stepper);
   }
   opts.forEach(function(opt){
     var b = document.createElement("button");
@@ -2802,6 +2990,28 @@ function openEditSheet(key, currentValue){
     });
     box.appendChild(b);
   });
+  if(key === "part" && partRest.length){
+    /* G6: "All parts" toggle — collapsed by default, same pattern as
+       Location's "All locations" toggle below */
+    var ptog = document.createElement("button");
+    ptog.type = "button"; ptog.classList.add("wide");
+    var pexpanded = [], pshowAll = false;
+    var psetTog = function(){ ptog.textContent = pshowAll ? "Hide all parts ▴" : "All parts (" + partRest.length + ") ▾"; };
+    psetTog();
+    ptog.addEventListener("click", function(){
+      pshowAll = !pshowAll; psetTog();
+      pexpanded.forEach(function(b){ b.style.display = pshowAll ? "" : "none"; });
+    });
+    box.appendChild(ptog);
+    partRest.forEach(function(n){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = n; b.style.display = "none";
+      if(currentValue && n === currentValue) b.classList.add("sel");
+      b.addEventListener("click", function(){ applyFieldEdit(key, n); });
+      box.appendChild(b);
+      pexpanded.push(b);
+    });
+  }
   if(key === "location"){
     /* Standards 6c: "All locations" toggle — collapsed by default */
     if(locRest.length){
@@ -2861,9 +3071,29 @@ function currentEditValue(key){
      refine (V6/V8/Sedan/Wagon/Ute) works on saved entries too. */
   return fields[key] ? fields[key].value : null;
 }
-function applyFieldEdit(key, val){
+function applyFieldEdit(key, val, stay){
   if(editingEntryId){
     var id = editingEntryId;
+    /* Phase D: the saved-entry branch bypasses setField, so record part use
+       here too — a part fixed on a saved entry still feeds recents/most-used */
+    if(key === "part") notePartUsed(val);
+    /* Phase D (match half): a new typed location on a saved entry joins
+       yard-map group 0 exactly like the live path — the old saved branch
+       never ran the group-0 add, so the entry carried a spot the map did
+       not know and it could never be matched later. */
+    if(key === "location"){
+      var isNew = $("editTypeInput").dataset.newLocation === "1";
+      if(isNew && !locationNameTaken(val)){
+        locations[0].spots.push(val);
+        saveLocations();
+        toast("Added to " + locations[0].group + " — move it in Yard Map if needed.", true);
+      }
+      delete $("editTypeInput").dataset.newLocation;
+    }
+    /* G5: the panel mirrors the entry while a list edit is open, so a
+       stay-open edit (stepper) reads the new value for its title/.sel */
+    fields[key] = { value: val, state: "filled" };
+    renderField(key);
     idbGet("entries", id).then(function(e){
       if(!e) return;
       e.fields[key] = { value: val, state: "filled" };
@@ -2885,13 +3115,37 @@ function applyFieldEdit(key, val){
     }
     setField(key, val, "filled", true);
   }
-  closeSheets();
+  /* G5: a stepper tap applies the value but keeps the sheet open — the
+     title shows the new value and the option buttons re-mark .sel, so the
+     operator can tap again without reopening. Every other edit closes. */
+  if(stay) refreshEditTitle(key);
+  else closeSheets();
+}
+/* G5: refresh the fix-sheet title + .sel marks after a stay-open edit,
+   without rebuilding the sheet (the typed value and the scroll stay put). */
+function refreshEditTitle(key){
+  var cur = currentEditValue(key);
+  $("editTitle").textContent = "Fix · " + FIELD_NAMES[key] + (cur ? " — now: " + cur : " — not set yet");
+  Array.from($("editOpts").querySelectorAll("button")).forEach(function(b){
+    b.classList.toggle("sel", !!cur && b.textContent === cur);
+  });
 }
 $("editTypeBtn").addEventListener("click", function(){
   if(!editingKey) return;
   var v = $("editTypeInput").value.trim();
   if(!v) return;
   if(editingKey === "price" && v !== NO_PRICE_YET && v.charAt(0) !== BRAND.currency && /^\d+$/.test(v)) v = BRAND.currency + v;
+  if(editingKey === "location"){
+    /* Phase D (match half): ANY location typed in the box joins the yard map
+       when it is not already there — the old code only added it when the
+       operator had first tapped "+ New location" (dataset.newLocation), so
+       a directly typed new spot set the field but never became matchable.
+       An existing name (any case) is canonicalised to the map's spelling
+       instead of adding a duplicate. */
+    var taken = locationNameTaken(v);
+    if(taken) v = taken;
+    else $("editTypeInput").dataset.newLocation = "1";
+  }
   applyFieldEdit(editingKey, v);
 });
 /* P0 §2.4: explicit Confirm — keeps the current (suggested) value as-is.
@@ -2919,31 +3173,103 @@ $("editClear").addEventListener("click", function(){
   }
   closeSheets();
 });
+/* G7 (Phase D): after a re-say the sheet comes back — for a saved entry the
+   entry is re-fetched and openEditSheetForEntry reopens it (editingEntryId
+   preserved); for the live panel the sheet reopens on the live fields. The
+   old code only reopened on the no-SR path, and via onFieldTapResume, which
+   drops editingEntryId — a re-say on a saved entry reopened the sheet
+   against the live panel. */
+function resumeEditSheet(key, entryId){
+  if(entryId){
+    idbGet("entries", entryId).then(function(e){
+      if(!e){ onFieldTapResume(key); return; }
+      editingKey = key; editingEntryId = e.id;
+      openEditSheetForEntry(key, e);
+    });
+  }else{
+    onFieldTapResume(key);
+  }
+}
 $("editResay").addEventListener("click", function(){
   var key = editingKey;
+  var entryId = editingEntryId;
   closeSheets();
   if(!SR){
     toast("This phone's browser has no live speech-to-text — type it, or use Transcribe with AI on the saved entry.");
-    setTimeout(function(){ onFieldTapResume(key); }, 60);
+    setTimeout(function(){ resumeEditSheet(key, entryId); }, 60);
     return;
   }
+  /* G7 (Phase D): the re-say is scoped to the field being fixed. Snapshot
+     the live panel now (closeSheets has just restored it) so the result can
+     be applied to editingKey only — the old code ran matchTranscript
+     unscoped, so saying "door, left" while re-saying Part could also
+     change Fitment. */
+  var resaySnapshot = {};
+  FIELD_ORDER.forEach(function(k){
+    if(fields[k]) resaySnapshot[k] = { value: fields[k].value, state: fields[k].state, prov: fields[k].prov };
+  });
+  var resayDone = false;
   toast("Listening for " + FIELD_NAMES[key] + " — say it now…");
   setStatus("listening", "RE-SAY");
+  var finishResay = function(matched){
+    /* re-open the sheet either way, so the operator sees what changed and
+       can correct it — the old code dropped the user on the panel with
+       only a toast on no-match/error */
+    setStatus("", "IDLE");
+    if(!matched) toast("Didn't hear a " + FIELD_NAMES[key].toLowerCase() + " — try again, or pick from the list.");
+    resumeEditSheet(key, entryId);
+  };
+  var applyResay = function(txt){
+    var beforeObj = fields[key];
+    /* paint only on the live panel — a re-say on a saved entry must not
+       spill its words into the live panel's transcript */
+    matchTranscript(txt, !entryId);
+    /* setField replaces the field object, so a changed reference means the
+       matcher touched this key — even if it heard the same value again */
+    var matched = fields[key] && fields[key] !== beforeObj;
+    var newVal = matched ? fields[key].value : null;
+    var newProv = matched ? fields[key].prov : null;
+    /* restore every field from the snapshot — only editingKey may change */
+    FIELD_ORDER.forEach(function(k){
+      if(resaySnapshot[k]) fields[k] = { value: resaySnapshot[k].value, state: resaySnapshot[k].state, prov: resaySnapshot[k].prov };
+      else delete fields[k];
+      renderField(k);
+    });
+    if(matched){
+      if(entryId){
+        idbGet("entries", entryId).then(function(e){
+          if(!e){ finishResay(true); return; }
+          e.fields[key] = { value: newVal, state: "filled", prov: newProv };
+          e.status = isCompleteFor(e.fields) ? "complete" : "draft";
+          idbPut("entries", e).then(function(){ refreshList(); finishResay(true); });
+        });
+      }else{
+        setField(key, newVal, "filled", true, newProv);
+        finishResay(true);
+      }
+    }else{
+      finishResay(false);
+    }
+  };
   try{
     var r = new SR();
     r.continuous = false; r.interimResults = false; r.lang = "en-AU";
     r.onresult = function(ev){
+      resayDone = true;
       var txt = ev.results[0][0].transcript;
-      matchTranscript(txt, true);
-      setStatus("", "IDLE");
+      applyResay(txt);
     };
-    r.onerror = function(){ setStatus("", "IDLE"); toast("Didn't catch that — tap the field and pick from the list."); };
-    r.onend = function(){ if($("statusText").textContent === "RE-SAY") setStatus("", "IDLE"); };
+    r.onerror = function(){ resayDone = true; finishResay(false); };
+    r.onend = function(){
+      if($("statusText").textContent === "RE-SAY") setStatus("", "IDLE");
+      /* recognition ended with no result — a no-match, not a silent drop */
+      if(!resayDone){ resayDone = true; finishResay(false); }
+    };
     r.start();
-  }catch(e){ setStatus("", "IDLE"); }
+  }catch(e){ if(!resayDone){ resayDone = true; finishResay(false); } }
 });
 function onFieldTapResume(key){
-  editingKey = key; editingEntryId = null; editingTranscript = "";
+  editingKey = key; editingEntryId = null; editingTranscript = ""; editingEntryPhotoUrl = null;
   openEditSheet(key, fields[key] ? fields[key].value : null);
   setTimeout(function(){ $("editTypeInput").focus(); }, 350);
 }
@@ -3070,7 +3396,12 @@ function entryRow(e, fresh){
     acts.appendChild(fb);
     if(f && f.value && f.state === "suggested"){
       var sb = document.createElement("button"); sb.type = "button"; sb.className = "ai";
-      sb.textContent = "Confirm " + FIELD_NAMES[k] + ": " + f.value;
+      /* C2 (Phase C, 10 Dec 2026): the value in the label is capped at ~18
+         chars — a long value used to wrap the button to 2–3 lines and the
+         row heights went ragged. The full value is still in the sheet
+         when the operator taps Fix; Confirm only needs to identify it. */
+      sb.textContent = "Confirm " + FIELD_NAMES[k] + ": " +
+        (f.value.length > 18 ? f.value.slice(0, 18) + "…" : f.value);
       sb.addEventListener("click", function(){
         idbGet("entries", e.id).then(function(en){
           if(!en) return;
@@ -3090,7 +3421,11 @@ function entryRow(e, fresh){
   /* Wiring 3.4: local playback of the recorded voice — object URL via the
      existing blobUrl helper. Costs nothing; makes the no-STT/no-key path real. */
   if(e.audioBlob){
-    var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.textContent = "▶ Play voice";
+    /* C3 (Phase C, 10 Dec 2026): the play button keeps the .play-voice
+       width reservation (see CSS) — relabelling to "■ Stop voice" mid-play
+       used to change the button's width and reflow the row. The label
+       still changes; the width no longer does. */
+    var playBtn = document.createElement("button"); playBtn.type = "button"; playBtn.className = "play-voice"; playBtn.textContent = "▶ Play voice";
     playBtn.addEventListener("click", function(){
       /* F-09: the toggle talks to the one shared player, not a per-row
          closure — press once to play, again to stop, again to play. */
@@ -3141,13 +3476,15 @@ function openEditSheetForEntry(key, entry){
      closeSheets restores them when the list edit closes */
   panelStash = {};
   FIELD_ORDER.forEach(function(k){
-    if(fields[k]) panelStash[k] = { value: fields[k].value, state: fields[k].state };
+    if(fields[k]) panelStash[k] = { value: fields[k].value, state: fields[k].state, prov: fields[k].prov };
   });
   /* Standards 6c: the fix sheet shows the transcript line that produced the value */
   editingTranscript = (entry.transcript || []).map(function(w){ return w.word; }).join(" ");
+  /* G3 (Phase D): the saved entry's photo for the sheet thumbnail */
+  editingEntryPhotoUrl = entry.photoBlob ? blobUrl(entry.photoBlob, entry.id + "-photo") : null;
   /* load the entry's fields into the scanner panel so the sheet edits in context */
   FIELD_ORDER.forEach(function(k){
-    if(entry.fields[k]) fields[k] = { value: entry.fields[k].value, state: entry.fields[k].state };
+    if(entry.fields[k]) fields[k] = { value: entry.fields[k].value, state: entry.fields[k].state, prov: entry.fields[k].prov };
     else delete fields[k];
     renderField(k);
   });
@@ -3617,15 +3954,15 @@ function aiTranscribeEntry(id, btn){
            swap in this entry's fields, match, then restore the panel */
         var savedFields = {};
         FIELD_ORDER.forEach(function(k){
-          if(fields[k]) savedFields[k] = { value: fields[k].value, state: fields[k].state };
+          if(fields[k]) savedFields[k] = { value: fields[k].value, state: fields[k].state, prov: fields[k].prov };
         });
         FIELD_ORDER.forEach(function(k){
-          if(en.fields[k]) fields[k] = { value: en.fields[k].value, state: en.fields[k].state };
+          if(en.fields[k]) fields[k] = { value: en.fields[k].value, state: en.fields[k].state, prov: en.fields[k].prov };
           else delete fields[k];
         });
         matchTranscript(txt, false);
         FIELD_ORDER.forEach(function(k){
-          if(fields[k] && fields[k].value) en.fields[k] = { value: fields[k].value, state: fields[k].state };
+          if(fields[k] && fields[k].value) en.fields[k] = { value: fields[k].value, state: fields[k].state, prov: fields[k].prov };
         });
         FIELD_ORDER.forEach(function(k){
           if(savedFields[k]) fields[k] = savedFields[k];
