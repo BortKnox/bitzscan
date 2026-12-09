@@ -216,9 +216,13 @@
   .panel .p-head h2{
     margin:0;font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;
     letter-spacing:.14em;color:#e8eae8;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    flex:none;
   }
-  .progress-dots{display:flex;gap:4px;margin-left:2px;flex:none;}
-  .progress-dots i{width:7px;height:7px;border-radius:50%;background:#2c3138;transition:background .3s;}
+  /* 10 Dec 2026 discoverability fix: the section title never shrinks —
+     "PART ENTRY" must read whole in every pill state. The pill keeps its
+     ellipsis as a safety net, but the title is not the thing that gives. */
+  .progress-dots{display:flex;gap:3px;margin-left:2px;flex:none;}
+  .progress-dots i{width:6px;height:6px;border-radius:50%;background:#2c3138;transition:background .3s;}
   .progress-dots i.on{background:var(--b-green);}
   .progress-dots i.sug{background:var(--b-amber);}
   .status-pill{
@@ -232,6 +236,11 @@
   .status-pill.ready{background:rgba(53,194,110,.16);color:#9fe8bb;border-color:rgba(53,194,110,.6);}
   .status-pill.ready .sd{background:var(--b-green);animation:none;}
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  /* 10 Dec 2026 discoverability fix: the manual type box lives in the fix
+     sheet and the main screen gave no sign it existed, so Bort never found
+     it. One hint line under the pills says where typing lives. It is not a
+     surface, a page, or a flow — one line, always visible. */
+  .panel-hint{margin:8px 2px 0;font-size:12px;line-height:1.3;color:#8b9299;text-align:center;letter-spacing:.02em;}
   .field{
     position:relative;text-align:left;width:100%;min-width:0;
     background:var(--b-field);border:1.5px solid #2a2f36;border-radius:12px;
@@ -586,6 +595,24 @@
   .spot-row input{flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:8px;color:#f2f3f1;font-size:15px;padding:7px 9px;min-height:38px;}
   .spot-row button{background:#22262c;border:1px solid #333a42;color:#c8cdd2;border-radius:8px;width:44px;height:44px;min-height:44px;padding:0;font-size:14px;flex:none;display:flex;align-items:center;justify-content:center;}
   .spot-row button.del{color:#ff9d94;}
+  .spot-row button:active{transform:scale(.96);}
+  /* Phase E (10 Dec 2026): Lists & setups page. Entry rows reuse
+     .spot-row (44px delete buttons, Skill 18); these are the new bits.
+     One authored motion only (Skill 16/18): the 250–400ms page/sheet
+     transitions the page already has — no new animation invented here. */
+  .tag-custom{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7fe0a8;border:1.5px solid rgba(53,194,110,.55);border-radius:20px;padding:3px 8px;}
+  .list-count{margin-left:auto;color:#8b9299;font-size:12.5px;font-weight:600;white-space:nowrap;}
+  .list-reset-btn{width:100%;margin-top:2px;min-height:44px;border-radius:11px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;font-size:14px;font-weight:700;}
+  .list-reset-btn:active{transform:scale(.97);}
+  .profile-row{display:flex;align-items:center;gap:8px;background:#16191d;border:1px solid #262b31;border-radius:11px;padding:6px 6px 6px 12px;margin-bottom:6px;}
+  .profile-row.active{border-color:rgba(53,194,110,.6);}
+  .profile-row .nm{flex:1;font-size:15px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .profile-row .tag-inuse{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7fe0a8;}
+  .profile-row button{flex:none;min-height:44px;border-radius:9px;background:#22262c;border:1.5px solid #333a42;color:#e8eae8;font-size:13.5px;font-weight:700;padding:0 13px;}
+  .profile-row button.del{color:#ff9d94;}
+  .profile-row button:disabled{opacity:.45;}
+  .setup-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .setup-actions button{flex:1;min-height:44px;border-radius:11px;font-size:14px;font-weight:700;white-space:nowrap;}
   .add-row{display:flex;gap:7px;margin:2px 0 12px;}
   .add-row input{flex:1;min-width:0;background:#101216;border:1.5px solid #333a42;border-radius:11px;color:#f2f3f1;font-size:15px;padding:9px 12px;min-height:44px;}
   .add-row button{border-radius:11px;padding:0 15px;font-size:14px;font-weight:700;min-height:44px;}
@@ -686,6 +713,13 @@
   .screen.sunlight .seg button.sel{border-color:#0a7a3d;background:#eefaf2;}
   .screen.sunlight .seg button small{color:#444;}
   .screen.sunlight .spot-row button{background:#fff;border-color:#000;color:#000;}
+  /* Phase E (10 Dec 2026): sunlight for the Lists & setups bits above */
+  .screen.sunlight .tag-custom{color:#0a7a3d;border-color:#0a7a3d;}
+  .screen.sunlight .list-count{color:#444;}
+  .screen.sunlight .list-reset-btn,.screen.sunlight .profile-row button{background:#fff;border-color:#000;color:#000;}
+  .screen.sunlight .profile-row{background:#fff;border-color:#999;}
+  .screen.sunlight .profile-row.active{border-color:#0a7a3d;}
+  .screen.sunlight .profile-row .tag-inuse{color:#0a7a3d;}
   .screen.sunlight .key-status{background:#fff;border-color:#000;color:#000;}
   .screen.sunlight .key-status.set{background:#d7f5e1;color:#000;}
   .screen.sunlight .empty-note{border-color:#999;color:#444;}
@@ -780,6 +814,7 @@
           <span class="status-pill" id="statusPill"><span class="sd"></span><span id="statusText">IDLE</span></span>
         </div>
         <div class="fields" id="fields"></div>
+        <p class="panel-hint">Tap a field to type it</p>
       </section>
 
       <!-- THE ONE BIG HOLD BUTTON -->
@@ -849,7 +884,30 @@
               <button class="btn-primary" id="addGroupBtn" type="button">Add</button>
             </div>
           </div>
+          <!-- Phase E (10 Dec 2026): the Lists & setups page lives behind
+               this one button — lists are yard curation, so the Yard page
+               is their home (Skill 71: one place for lists, one for
+               profiles, no sprawl; the Yard page already owns locations). -->
+          <div class="card">
+            <h4>LISTS &amp; SETUPS</h4>
+            <p style="margin-bottom:0;">The words BitzScan offers when you tap a field — parts, vehicles, fitment, condition, locations, prices. Add your own, remove ones you never use, reset any list, and save the whole setup for a different job.</p>
+            <div class="foot-actions" style="margin-top:11px;">
+              <button class="btn-ghost" id="manageListsBtn" type="button">Manage lists &amp; setups</button>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- LISTS & SETUPS PAGE (Phase E, 10 Dec 2026) — one place for lists,
+           one for profiles (Skill 71). Built by renderLists(); the scroll
+           container is emptied and rebuilt on every open. -->
+      <div class="page" id="listsPage">
+        <div class="lp-head">
+          <button class="back-btn" data-close-page type="button" aria-label="Back to scanner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h3>Lists &amp; setups</h3>
+          <span class="lp-sub">your lists,<br />your way</span>
+        </div>
+        <div class="scroll" id="listsWrap"></div>
       </div>
 
       <!-- SETTINGS PAGE -->
@@ -916,8 +974,12 @@
             <h4>CLEARING BROWSER DATA DELETES SCANS</h4>
             <p style="margin-bottom:0;">Scans live only on this phone. Clearing Safari's website data (or this browser's site data) deletes them — export for the desk first.</p>
           </div>
+          <div class="card">
+            <h4>LISTS &amp; SETUPS</h4>
+            <p style="margin-bottom:0;">Your part, vehicle, fitment, condition, location and price lists live under Yard map → “Manage lists &amp; setups”. Add your own words, remove defaults you never use (BitzScan asks first), reset any list, and export a setup to switch it for a different job.</p>
+          </div>
           <!-- Version line (DIRECTIVE-v1.1 Phase B): keep in step with sw.js CACHE_NAME on every deploy — bump the cache and this line together. -->
-          <p style="text-align:center; opacity:.55; font-size:12px; margin:6px 0 2px;">BitzScan v1.1 · cache v5</p>
+          <p style="text-align:center; opacity:.55; font-size:12px; margin:6px 0 2px;">BitzScan v1.1 · cache v6</p>
         </div>
       </div>
 
@@ -1002,6 +1064,8 @@
         </div>
       </div>
       <input type="file" id="fileInput" accept="image/*" capture="environment" hidden />
+      <!-- Phase E (10 Dec 2026): setup import — JSON only, read as text, never auto-applied (see importSetupText). -->
+      <input type="file" id="setupFileInput" accept=".json,application/json" hidden />
 
     </div>
 
@@ -1203,7 +1267,15 @@ var DEFAULT_LOCATIONS = [
 ];
 var locations = lsGet("bitzscan.locations", null);
 if(!locations || !locations.length){ locations = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS)); lsSet("bitzscan.locations", locations); }
-function saveLocations(){ lsSet("bitzscan.locations", locations); }
+function saveLocations(){
+  lsSet("bitzscan.locations", locations);
+  /* Phase E: the yard map is part of the active setup — every map change
+     is written through to the active profile, so switching setups never
+     silently drops a spot the yard just added. Guarded: persistActiveProfile
+     is a hoisted declaration below, but this also runs before profiles
+     exist on a fresh phone. */
+  if(typeof persistActiveProfile === "function") persistActiveProfile();
+}
 function allLocationNames(){
   var out = [];
   locations.forEach(function(g){ g.spots.forEach(function(s){ out.push(s); }); });
@@ -1255,6 +1327,594 @@ function notePartUsed(value){
   var counts = lsGet("bitzscan.partUseCount", {});
   counts[value] = (counts[value] || 0) + 1;
   lsSet("bitzscan.partUseCount", counts);
+}
+
+/* =====================================================================
+   PHASE E (10 Dec 2026) — per-field list management + settings
+   export/import/profiles. Bort 08:52 AEDT: every field's list gets the
+   same custom-entry treatment Location has; Jay can remove defaults
+   (with a confirmation that names the entry and the list); each list
+   resets to default; setups export/import as named profiles.
+
+   OVERRIDE SHAPE (localStorage "bitzscan.listOverrides"):
+     { <listKey>: { added: [...], removed: [...] }, ... }
+   The hardcoded arrays (PART_OPTIONS etc.) stay the source of truth and
+   are NEVER mutated: effective = defaults minus removed, plus added, in
+   that order. Reset = delete the key. Location is the one exception:
+   its live store IS the yard map ("bitzscan.locations"), so location
+   overrides live in the map itself and location reset restores
+   DEFAULT_LOCATIONS. Voice matching is untouched: matchTranscript still
+   matches preset vocabulary only — a typed/custom value surfaces via
+   tap list + recents, never via voice (per §6.4, no reason to change it).
+   ===================================================================== */
+var LIST_DEFS = [
+  { key:"part",      label:"Part",                 defaults:function(){ return PART_OPTIONS; } },
+  { key:"vehicle",   label:"Vehicle models",       defaults:function(){ return VEHICLE_MODELS; } },
+  { key:"refine",    label:"Vehicle refinements",  defaults:function(){ return VEHICLE_REFINEMENTS; } },
+  { key:"fitment",   label:"Fitment",              defaults:function(){ return FITMENT_OPTIONS; } },
+  { key:"condition", label:"Condition",            defaults:function(){ return CONDITION_OPTIONS; } },
+  { key:"location",  label:"Locations",            defaults:function(){ var out = []; DEFAULT_LOCATIONS.forEach(function(g){ g.spots.forEach(function(s){ out.push(s); }); }); return out; } },
+  { key:"price",     label:"Price",                defaults:function(){ return PRICE_OPTIONS; } }
+];
+function listDef(key){
+  for(var i=0; i<LIST_DEFS.length; i++) if(LIST_DEFS[i].key === key) return LIST_DEFS[i];
+  return null;
+}
+function defaultList(key){
+  var d = listDef(key);
+  return d ? d.defaults() : [];
+}
+/* the override store: one key, normalised on read so a hand-edited or
+   older file can never hand the app a non-array */
+function getOverrides(){
+  var o = lsGet("bitzscan.listOverrides", {});
+  if(!o || typeof o !== "object") o = {};
+  LIST_DEFS.forEach(function(d){
+    if(d.key === "location") return; /* location lives in the map, not here */
+    var e = o[d.key];
+    if(!e || !Array.isArray(e.added) || !Array.isArray(e.removed)) o[d.key] = { added: [], removed: [] };
+    o[d.key].added = o[d.key].added.filter(function(v){ return typeof v === "string" && v.trim(); });
+    o[d.key].removed = o[d.key].removed.filter(function(v){ return typeof v === "string" && v.trim(); });
+  });
+  return o;
+}
+var listOverrides = getOverrides();
+function saveListOverrides(){
+  lsSet("bitzscan.listOverrides", listOverrides);
+  if(typeof persistActiveProfile === "function") persistActiveProfile();
+}
+/* effective list: defaults minus removed, plus added. Location reads the
+   live map (which already holds defaults + customs + removals). */
+function effectiveList(key){
+  if(key === "location") return allLocationNames();
+  var defs = defaultList(key), o = listOverrides[key] || { added: [], removed: [] };
+  var removed = {};
+  o.removed.forEach(function(v){ removed[v.toLowerCase()] = 1; });
+  var out = defs.filter(function(v){ return !removed[v.toLowerCase()]; });
+  o.added.forEach(function(v){ out.push(v); });
+  return out;
+}
+/* case-insensitive membership, returning the list's own spelling (the
+   canonical form) or null — typed "bay 2" joins as "Bay 2", never as a dup */
+function listContains(key, value){
+  var want = String(value).toLowerCase();
+  var found = null;
+  effectiveList(key).forEach(function(v){ if(v.toLowerCase() === want) found = v; });
+  return found;
+}
+function isDefaultEntry(key, value){
+  var want = String(value).toLowerCase();
+  return defaultList(key).some(function(v){ return v.toLowerCase() === want; });
+}
+/* Add a custom entry. Returns {status, canonical}:
+   added — new to the list; restored — it was a removed default, now back;
+   exists — already offered; invalid — empty, or a refined vehicle value
+   ("VE Commodore · V6" is a composition, not a model — the sheet's refine
+   buttons build those, the list never stores them). */
+function addCustomEntry(key, value){
+  var v = String(value == null ? "" : value).trim();
+  if(!v) return { status:"invalid", canonical:v };
+  if(key === "price" && /^\d+$/.test(v)) v = BRAND.currency + v;
+  if(key === "vehicle" && v.indexOf(" · ") >= 0) return { status:"invalid", canonical:v };
+  var already = listContains(key, v);
+  if(already) return { status:"exists", canonical:already };
+  if(key === "location"){
+    /* Location's custom entry joins group 0, exactly like the fix sheet's
+       "+ New location" path (F-11) — one rule, one place. */
+    if(!locations.length) locations.push({ group:"Locations", spots:[] });
+    locations[0].spots.push(v);
+    saveLocations();
+    return { status:"added", canonical:v };
+  }
+  var o = listOverrides[key];
+  if(!o){ o = listOverrides[key] = { added:[], removed:[] }; }
+  var li = -1;
+  o.removed.forEach(function(r, i){ if(r.toLowerCase() === v.toLowerCase()) li = i; });
+  if(li >= 0){
+    o.removed.splice(li, 1);
+    saveListOverrides();
+    return { status:"restored", canonical:v };
+  }
+  o.added.push(v);
+  saveListOverrides();
+  return { status:"added", canonical:v };
+}
+/* Remove. A custom entry goes freely (it is the yard's own — no warning).
+   A default entry is only ever removed by removeDefaultEntry, and its
+   caller must have shown the warning first. Saved entries are untouched
+   by either: they keep their value, it just stops being offered. */
+function removeCustomEntry(key, value){
+  if(key === "location"){ removeLocationSpot(value); return true; }
+  var o = listOverrides[key];
+  if(!o) return false;
+  var before = o.added.length;
+  o.added = o.added.filter(function(v){ return v.toLowerCase() !== String(value).toLowerCase(); });
+  if(o.added.length !== before){ saveListOverrides(); return true; }
+  return false;
+}
+function removeDefaultEntry(key, value){
+  if(key === "location"){ removeLocationSpot(value); return true; }
+  var o = listOverrides[key];
+  if(!o){ o = listOverrides[key] = { added:[], removed:[] }; }
+  var want = String(value).toLowerCase();
+  if(!o.removed.some(function(v){ return v.toLowerCase() === want; })) o.removed.push(String(value));
+  saveListOverrides();
+  return true;
+}
+function removeLocationSpot(value){
+  var want = String(value).toLowerCase(), done = false;
+  locations.forEach(function(g){
+    g.spots = g.spots.filter(function(s){
+      if(s.toLowerCase() === want){ done = true; return false; }
+      return true;
+    });
+  });
+  if(done) saveLocations();
+  return done;
+}
+function isDefaultLocation(value){
+  var want = String(value).toLowerCase();
+  return defaultList("location").some(function(v){ return v.toLowerCase() === want; });
+}
+/* Reset ONE list to how BitzScan shipped it. Other lists untouched. */
+function resetList(key){
+  if(key === "location"){
+    locations = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+    saveLocations();
+    return effectiveList("location").length;
+  }
+  delete listOverrides[key];
+  listOverrides[key] = { added:[], removed:[] };
+  saveListOverrides();
+  return effectiveList(key).length;
+}
+/* Phase E wordings (Bort: the warning must name the entry AND the list,
+   with a clear back-out; the reset is the way back when someone went too
+   far). Recorded verbatim in DIRECTIVE-v1.1.md. */
+function removeDefaultWarning(listLabel, entry){
+  return "Remove “" + entry + "” from the " + listLabel + " list? It came with BitzScan, so it will stop being offered when you tap or type. Saved entries that already say “" + entry + "” keep it — nothing already saved changes. You can get it back any time with “Reset " + listLabel + " to defaults”.";
+}
+function resetWarning(listLabel){
+  if(listLabel === "Locations")
+    return "Reset Locations back to the yard's original map (Bays, Bins, Shelves)? Your added spots and groups go away and the removed spots come back. Saved entries keep their old location names.";
+  return "Reset the " + listLabel + " list back to how BitzScan shipped it? Your added entries go away and the defaults you removed come back. Only this list changes — your other lists stay exactly as they are.";
+}
+/* A typed value joins its field's list (the type-box path in the fix
+   sheet). Defaults and already-listed values are untouched; a refined
+   vehicle value is a composition, not a model, so it is not learned. */
+function learnTypedValue(key, v){
+  var r = addCustomEntry(key, v);
+  if(r.status === "added") toast("Added “" + r.canonical + "” to your " + listDef(key).label + " list.", true);
+  else if(r.status === "restored") toast("“" + r.canonical + "” is back in your " + listDef(key).label + " list.", true);
+  return r;
+}
+
+/* ---------- setups (profiles) + export / import ---------- */
+/* A setup is everything a yard would want to keep or swap per job:
+   every list (overrides + the full yard map) and the AI preferences.
+   NEVER in a setup: the Gemini API key (stays only on this phone),
+   saved entries/scans, recents + use counts (they rebuild from use),
+   AI call counts, the stock counter. */
+var SETUP_FORMAT = "bitzscan-setup";
+var SETUP_VERSION = 1;
+function currentSetupData(){
+  var prefs = {
+    modelSel: lsGetRaw("bitzscan.modelSel") || "lite",
+    modelCustom: lsGetRaw("bitzscan.modelCustom") || "",
+    aiOn: lsGet("bitzscan.aiOn", true) !== false
+  };
+  return {
+    overrides: JSON.parse(JSON.stringify(getOverrides())),
+    locations: JSON.parse(JSON.stringify(locations)),
+    preferences: prefs
+  };
+}
+function cleanSetupData(d){
+  /* Validate + sanitise an imported setup. Returns cleaned data or null.
+     Junk is dropped, never trusted: strings only, capped lengths/counts,
+     unknown lists ignored, location groups must be {group, spots[]}. */
+  if(!d || typeof d !== "object" || !d.lists || typeof d.lists !== "object") return null;
+  var overrides = {};
+  ["part","vehicle","refine","fitment","condition","price"].forEach(function(k){
+    var e = d.lists[k] || {};
+    var clean = function(a){
+      if(!Array.isArray(a)) return [];
+      return a.filter(function(v){ return typeof v === "string" && v.trim() && v.length <= 120; }).slice(0, 500);
+    };
+    overrides[k] = { added: clean(e.added), removed: clean(e.removed) };
+  });
+  var groups = [];
+  if(d.lists.location && Array.isArray(d.lists.location.groups)){
+    d.lists.location.groups.forEach(function(g){
+      if(!g || typeof g.group !== "string" || !g.group.trim()) return;
+      var spots = Array.isArray(g.spots) ? g.spots.filter(function(s){ return typeof s === "string" && s.trim() && s.length <= 120; }).slice(0, 200) : [];
+      groups.push({ group: g.group.trim().slice(0, 80), spots: spots });
+    });
+  }
+  if(!groups.length) groups = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+  var prefs = d.preferences || {};
+  return {
+    overrides: overrides,
+    locations: groups,
+    preferences: {
+      modelSel: (typeof prefs.modelSel === "string" && prefs.modelSel) ? prefs.modelSel : "lite",
+      modelCustom: (typeof prefs.modelCustom === "string") ? prefs.modelCustom.slice(0, 120) : "",
+      aiOn: prefs.aiOn !== false
+    }
+  };
+}
+var profilesStore = lsGet("bitzscan.profiles", null);
+function ensureProfiles(){
+  if(!profilesStore || !Array.isArray(profilesStore.profiles) || !profilesStore.profiles.length){
+    var first = { id: uuid(), name: "Everyday", createdAt: Date.now(), data: currentSetupData() };
+    profilesStore = { activeId: first.id, profiles: [first] };
+    lsSet("bitzscan.profiles", profilesStore);
+  }
+  return profilesStore;
+}
+function saveProfiles(){ lsSet("bitzscan.profiles", profilesStore); }
+function activeProfile(){
+  ensureProfiles();
+  for(var i=0; i<profilesStore.profiles.length; i++)
+    if(profilesStore.profiles[i].id === profilesStore.activeId) return profilesStore.profiles[i];
+  return profilesStore.profiles[0];
+}
+function profileById(id){
+  ensureProfiles();
+  for(var i=0; i<profilesStore.profiles.length; i++)
+    if(profilesStore.profiles[i].id === id) return profilesStore.profiles[i];
+  return null;
+}
+/* Write the live state into the active profile. Called on every list /
+   map / preference change (via saveLocations, saveListOverrides and the
+   settings handlers) so switching setups never drops the yard's work. */
+function persistActiveProfile(){
+  if(!profilesStore || !profilesStore.activeId) return;
+  var p = null;
+  profilesStore.profiles.forEach(function(x){ if(x.id === profilesStore.activeId) p = x; });
+  if(!p) return;
+  p.data = currentSetupData();
+  lsSet("bitzscan.profiles", profilesStore);
+}
+function applySetupData(data){
+  listOverrides = JSON.parse(JSON.stringify(data.overrides));
+  lsSet("bitzscan.listOverrides", listOverrides);
+  locations = JSON.parse(JSON.stringify(data.locations));
+  saveLocations(); /* persists into the (already switched) active profile — same data */
+  var prefs = data.preferences || {};
+  if(prefs.modelCustom) lsSetRaw("bitzscan.modelCustom", prefs.modelCustom); else lsDel("bitzscan.modelCustom");
+  lsSetRaw("bitzscan.modelSel", prefs.modelSel || "lite");
+  lsSet("bitzscan.aiOn", prefs.aiOn !== false);
+  if(typeof state !== "undefined" && state) state.aiOn = prefs.aiOn !== false;
+  if(typeof renderAiToggle === "function") renderAiToggle();
+  if(typeof renderSettings === "function") renderSettings();
+}
+/* Switching never destroys anything: the live state is saved into the
+   old profile first, then the new profile's data is loaded. */
+function switchProfile(id){
+  var target = profileById(id);
+  if(!target || target.id === profilesStore.activeId) return false;
+  persistActiveProfile();
+  profilesStore.activeId = target.id;
+  saveProfiles();
+  applySetupData(target.data);
+  renderLists();
+  toast("Switched to the “" + target.name + "” setup.", true);
+  return true;
+}
+function dedupeProfileName(name){
+  var names = {};
+  profilesStore.profiles.forEach(function(p){ names[p.name.toLowerCase()] = 1; });
+  if(!names[String(name).toLowerCase()]) return name;
+  var n = 2;
+  while(names[(name + " " + n).toLowerCase()]) n++;
+  return name + " " + n;
+}
+function createProfile(name){
+  ensureProfiles();
+  var clean = String(name || "").trim().slice(0, 80) || "New setup";
+  var p = { id: uuid(), name: dedupeProfileName(clean), createdAt: Date.now(), data: currentSetupData() };
+  profilesStore.profiles.push(p);
+  profilesStore.activeId = p.id; /* a new setup starts as a copy of the current one, and is live at once */
+  saveProfiles();
+  renderLists();
+  toast("New setup “" + p.name + "” created from your current lists — switch back any time.", true);
+  return p;
+}
+function deleteProfile(id){
+  ensureProfiles();
+  if(profilesStore.profiles.length <= 1){ toast("That's your only setup — make another one first."); return false; }
+  if(id === profilesStore.activeId){ toast("Switch to another setup first, then delete this one."); return false; }
+  var p = profileById(id);
+  if(!p) return false;
+  askConfirm("Delete the “" + p.name + "” setup? That setup's lists and preferences go away. Your current setup is not affected.", "Delete setup", "Keep it").then(function(ok){
+    if(!ok) return;
+    profilesStore.profiles = profilesStore.profiles.filter(function(x){ return x.id !== id; });
+    saveProfiles();
+    renderLists();
+    toast("Deleted the “" + p.name + "” setup.");
+  });
+  return true;
+}
+/* ---------- export / import ---------- */
+/* Format (JSON — human-readable, editable in a text editor, same shape
+   of thinking as the entries export, no server involved):
+     { format:"bitzscan-setup", version:1, name, exportedAt, app:"BitzScan",
+       lists:{ part/vehicle/refine/fitment/condition/price:{added,removed},
+               location:{groups:[{group,spots}] } },
+       preferences:{ modelSel, modelCustom, aiOn } }
+   JSON over any binary/encoded form: the yard can open it, read it, fix
+   a typo in it, and hand it to another phone. Versioned so a future
+   BitzScan can migrate old files instead of refusing them. */
+function exportSetupData(){
+  var p = activeProfile();
+  return {
+    format: SETUP_FORMAT,
+    version: SETUP_VERSION,
+    name: p.name,
+    exportedAt: new Date().toISOString(),
+    app: "BitzScan",
+    lists: (function(){
+      var out = {};
+      ["part","vehicle","refine","fitment","condition","price"].forEach(function(k){
+        var o = getOverrides()[k] || { added:[], removed:[] };
+        out[k] = { added: o.added.slice(), removed: o.removed.slice() };
+      });
+      out.location = { groups: JSON.parse(JSON.stringify(locations)) };
+      return out;
+    })(),
+    preferences: currentSetupData().preferences
+  };
+}
+function setupFileName(name){
+  var slug = String(name || "setup").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "setup";
+  var d = new Date();
+  var ymd = d.getFullYear() + ("0" + (d.getMonth()+1)).slice(-2) + ("0" + d.getDate()).slice(-2);
+  return "bitzscan-setup-" + slug + "-" + ymd + ".json";
+}
+function downloadSetup(){
+  var data = exportSetupData();
+  download(setupFileName(data.name), JSON.stringify(data, null, 2), "application/json");
+  toast("Setup “" + data.name + "” exported — keep the file, import it on any phone.", true);
+}
+function canShareSetup(){
+  /* Skill 72: Web Share with files where the phone offers it (iOS share
+     sheet / Android share); download everywhere else. Checked at render
+     time so the Share button only appears where it can work. */
+  try{
+    if(!navigator.share || !navigator.canShare) return false;
+    var f = new File(["x"], "probe.json", { type:"application/json" });
+    return navigator.canShare({ files:[f] });
+  }catch(e){ return false; }
+}
+function shareSetup(){
+  var data = exportSetupData();
+  var file = new File([JSON.stringify(data, null, 2)], setupFileName(data.name), { type:"application/json" });
+  if(navigator.share){
+    navigator.share({ files:[file], title:"BitzScan setup — " + data.name }).then(function(){
+      toast("Setup “" + data.name + "” shared.", true);
+    }).catch(function(){
+      /* share sheet dismissed (or refused) — fall back to a download
+         instead of leaving the yard with nothing */
+      downloadSetup();
+    });
+  }else downloadSetup();
+}
+/* Import NEVER overwrites the live setup: a valid file always lands as a
+   NEW profile, and the current setup stays exactly as it is. A bad file
+   changes nothing. */
+function importSetupText(text){
+  var parsed;
+  try{ parsed = JSON.parse(text); }catch(e){ toast("That file isn't a BitzScan setup — nothing changed."); return false; }
+  if(!parsed || parsed.format !== SETUP_FORMAT || parsed.version !== SETUP_VERSION){
+    toast("That file isn't a BitzScan setup (wrong format or version) — nothing changed.");
+    return false;
+  }
+  var data = cleanSetupData(parsed);
+  if(!data){ toast("That setup file is missing its lists — nothing changed."); return false; }
+  ensureProfiles();
+  var base = String(parsed.name || "Imported setup").trim().slice(0, 80) || "Imported setup";
+  var name = dedupeProfileName(base);
+  /* a same-named import gets "(imported)" so the yard can tell it apart */
+  if(name === base && profilesStore.profiles.some(function(p){ return p.name.toLowerCase() === base.toLowerCase(); }))
+    name = dedupeProfileName(base + " (imported)");
+  profilesStore.profiles.push({ id: uuid(), name: name, createdAt: Date.now(), data: data });
+  saveProfiles();
+  renderLists();
+  toast("Imported “" + name + "” as a new setup — your current setup is untouched. Tap it to switch.", true);
+  return true;
+}
+
+/* ---------- the Lists & setups page ---------- */
+/* Skill 71: one place for lists, one for profiles, no sprawl. Both live
+   on this one page, reached from the Yard page (lists are yard curation).
+   The Yard page keeps owning the map itself — this page never fights it:
+   location rows here edit the same map, and the map re-renders on open. */
+function renderLists(){
+  ensureProfiles();
+  var wrap = $("listsWrap");
+  wrap.innerHTML = "";
+  var intro = document.createElement("div");
+  intro.className = "card";
+  intro.innerHTML = "<h4>YOUR LISTS, YOUR WORDS</h4><p style=\"margin-bottom:0;\">These are the words BitzScan offers when you tap a field. Add your own — they join the list everywhere, in the fix sheet and on the next scan. Take out defaults you never use — BitzScan asks first, and names what is going. Went too far? <b>Reset</b> puts one list back to how it shipped, and your other lists stay as they are.</p>";
+  wrap.appendChild(intro);
+  LIST_DEFS.forEach(function(def){
+    var card = document.createElement("div");
+    card.className = "card loc-group";
+    card.setAttribute("data-list-card", def.key);
+    var head = document.createElement("div");
+    head.className = "lg-head";
+    var b = document.createElement("b"); b.textContent = def.label;
+    var cnt = document.createElement("span"); cnt.className = "list-count";
+    var eff = effectiveList(def.key);
+    cnt.textContent = eff.length + " entr" + (eff.length === 1 ? "y" : "ies");
+    head.appendChild(b); head.appendChild(cnt);
+    card.appendChild(head);
+    eff.forEach(function(entry){
+      var row = document.createElement("div");
+      row.className = "spot-row";
+      row.setAttribute("data-list", def.key);
+      row.setAttribute("data-value", entry);
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = entry;
+      row.appendChild(nm);
+      if(!isDefaultEntry(def.key, entry)){
+        var tag = document.createElement("span"); tag.className = "tag-custom"; tag.textContent = "Yours";
+        row.appendChild(tag);
+      }
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.innerHTML = ICON_X;
+      del.setAttribute("aria-label", "Remove " + entry + " from " + def.label + " list");
+      del.addEventListener("click", function(){
+        /* Phase E removal rule: yours goes freely; a BitzScan default
+           asks first, naming the entry and the list, with "Keep it" as
+           the way out. Either way saved entries keep their value. */
+        if(!isDefaultEntry(def.key, entry)){
+          removeCustomEntry(def.key, entry);
+          renderLists();
+          toast("Removed “" + entry + "” from the " + def.label + " list — it was one of yours.", true);
+          return;
+        }
+        askConfirm(removeDefaultWarning(def.label, entry), "Remove", "Keep it").then(function(ok){
+          if(!ok) return;
+          removeDefaultEntry(def.key, entry);
+          renderLists();
+          toast("Removed “" + entry + "” from the " + def.label + " list — saved entries keep it. Reset brings it back.");
+        });
+      });
+      row.appendChild(del);
+      card.appendChild(row);
+    });
+    var addRow = document.createElement("div");
+    addRow.className = "add-row"; addRow.style.marginBottom = "0";
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "Add to " + def.label + " list…";
+    inp.setAttribute("aria-label", "New entry for " + def.label + " list");
+    inp.setAttribute("data-add-input", def.key);
+    var addBtn = document.createElement("button");
+    addBtn.type = "button"; addBtn.className = "btn-primary"; addBtn.textContent = "Add";
+    addBtn.setAttribute("data-add-list", def.key);
+    var doAdd = function(){
+      var v = inp.value.trim();
+      if(!v) return;
+      var r = addCustomEntry(def.key, v);
+      if(r.status === "invalid" && def.key === "vehicle") toast("Use the model on its own here — refinements (V6, V8, Sedan…) are added from the Vehicle fix sheet.");
+      else if(r.status === "invalid") toast("Type the new entry first.");
+      else if(r.status === "exists") toast("“" + r.canonical + "” is already in the " + def.label + " list.");
+      else if(r.status === "restored") toast("“" + r.canonical + "” is back in the " + def.label + " list.", true);
+      else toast("Added “" + r.canonical + "” to the " + def.label + " list.", true);
+      inp.value = "";
+      renderLists();
+    };
+    addBtn.addEventListener("click", doAdd);
+    inp.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); doAdd(); } });
+    addRow.appendChild(inp); addRow.appendChild(addBtn);
+    card.appendChild(addRow);
+    var resetBtn = document.createElement("button");
+    resetBtn.type = "button"; resetBtn.className = "list-reset-btn";
+    resetBtn.setAttribute("data-reset-list", def.key);
+    resetBtn.textContent = "Reset " + def.label + " to defaults";
+    resetBtn.addEventListener("click", function(){
+      askConfirm(resetWarning(def.label), "Reset list", "Keep my list").then(function(ok){
+        if(!ok) return;
+        var n = resetList(def.key);
+        renderLists();
+        toast(def.label + " list reset to defaults — " + n + " entries.", true);
+      });
+    });
+    card.appendChild(resetBtn);
+    wrap.appendChild(card);
+  });
+  /* --- setups (profiles) --- */
+  var profCard = document.createElement("div");
+  profCard.className = "card";
+  profCard.innerHTML = "<h4>SETUPS — ONE YARD, MANY JOBS</h4><p>Your everyday setup, and one for today's job. Each setup holds all seven lists plus the AI preferences — never the Gemini key, which stays only on this phone. Export one to keep it, import one to add it; importing never overwrites the setup you are on.</p>";
+  var acts = document.createElement("div");
+  acts.className = "setup-actions";
+  var expBtn = document.createElement("button");
+  expBtn.type = "button"; expBtn.className = "btn-primary"; expBtn.id = "exportSetupBtn"; expBtn.textContent = "Export setup";
+  expBtn.addEventListener("click", downloadSetup);
+  acts.appendChild(expBtn);
+  if(canShareSetup()){
+    var shareBtn = document.createElement("button");
+    shareBtn.type = "button"; shareBtn.className = "btn-ghost"; shareBtn.id = "shareSetupBtn"; shareBtn.textContent = "Share setup";
+    shareBtn.addEventListener("click", shareSetup);
+    acts.appendChild(shareBtn);
+  }
+  var impBtn = document.createElement("button");
+  impBtn.type = "button"; impBtn.className = "btn-ghost"; impBtn.id = "importSetupBtn"; impBtn.textContent = "Import setup";
+  impBtn.addEventListener("click", function(){ $("setupFileInput").click(); });
+  acts.appendChild(impBtn);
+  profCard.appendChild(acts);
+  var note = document.createElement("p");
+  note.className = "meter";
+  note.style.marginTop = "11px";
+  note.textContent = "Export downloads a .json file for this setup. Import adds it as a new setup — your current one stays untouched.";
+  profCard.appendChild(note);
+  wrap.appendChild(profCard);
+  profilesStore.profiles.forEach(function(p){
+    var row = document.createElement("div");
+    row.className = "profile-row" + (p.id === profilesStore.activeId ? " active" : "");
+    row.setAttribute("data-profile", p.id);
+    var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.name;
+    row.appendChild(nm);
+    if(p.id === profilesStore.activeId){
+      var tag = document.createElement("span"); tag.className = "tag-inuse"; tag.textContent = "In use";
+      row.appendChild(tag);
+    }else{
+      var sw = document.createElement("button");
+      sw.type = "button"; sw.textContent = "Switch";
+      sw.setAttribute("data-switch-profile", p.id);
+      sw.setAttribute("aria-label", "Switch to setup " + p.name);
+      sw.addEventListener("click", function(){ switchProfile(p.id); });
+      row.appendChild(sw);
+    }
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "del"; del.textContent = "Delete";
+    del.setAttribute("data-delete-profile", p.id);
+    del.setAttribute("aria-label", "Delete setup " + p.name);
+    del.disabled = profilesStore.profiles.length <= 1;
+    del.addEventListener("click", function(){ deleteProfile(p.id); });
+    row.appendChild(del);
+    wrap.appendChild(row);
+  });
+  var createRow = document.createElement("div");
+  createRow.className = "add-row";
+  var cInp = document.createElement("input");
+  cInp.type = "text"; cInp.id = "newProfileName"; cInp.placeholder = "New setup name, e.g. Today's job";
+  cInp.setAttribute("aria-label", "New setup name");
+  var cBtn = document.createElement("button");
+  cBtn.type = "button"; cBtn.className = "btn-primary"; cBtn.id = "createProfileBtn"; cBtn.textContent = "New setup";
+  var doCreate = function(){
+    var v = cInp.value.trim();
+    if(!v){ toast("Name the new setup first — e.g. “Today's job”."); return; }
+    cInp.value = "";
+    createProfile(v);
+  };
+  cBtn.addEventListener("click", doCreate);
+  cInp.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); doCreate(); } });
+  createRow.appendChild(cInp); createRow.appendChild(cBtn);
+  wrap.appendChild(createRow);
 }
 
 /* ---------- app state ---------- */
@@ -1324,9 +1984,9 @@ function renderProgress(){
   }
   var complete = isComplete();
   $("panel").classList.toggle("ready", complete);
-  if(complete) setStatus("ready", "READY — TAP ACCEPT TO SAVE");
+  if(complete) setStatus("ready", "READY");
   else if(state.holding) setStatus("listening", "LISTENING");
-  else if(state.entryActive) setStatus("", "REVIEW — NOT SAVED");
+  else if(state.entryActive) setStatus("", "NOT SAVED");
   updateAcceptBtn();
 }
 function setField(key, value, st, pulse, prov){
@@ -2094,7 +2754,7 @@ function endHold(){
     if(audioBlob) pendingCapture.audioBlob = audioBlob;
     updateAcceptBtn();
     if(state.entryActive){
-      setStatus("", "REVIEW — NOT SAVED");
+      setStatus("", "NOT SAVED");
       $("tLabel").textContent = noVoice
         ? "No voice heard — hold again"
         : "Paused — hold again to add or fix words, tap a field to correct it, Accept saves the entry";
@@ -2441,19 +3101,22 @@ function closeSheets(keepScrim){
   }
 }
 $("scrim").addEventListener("click", function(){ closeSheets(); });
-/* F-29 guard, in-page: askConfirm(message, actionLabel) -> Promise<boolean>.
-   Replaces the native confirm dialog, which sandboxed frames block silently. */
+/* F-29 guard, in-page: askConfirm(message, actionLabel, cancelLabel) -> Promise<boolean>.
+   Replaces the native confirm dialog, which sandboxed frames block silently.
+   Phase E: the cancel label is settable ("Keep it" / "Keep my list") so the
+   safe choice reads as a choice, not a dismissal (Skill 21). */
 var confirmResolve = null;
 function settleConfirm(ok){
   var r = confirmResolve; confirmResolve = null;
   closeSheets();
   if(r) r(ok);
 }
-function askConfirm(msg, label){
+function askConfirm(msg, label, noLabel){
   return new Promise(function(resolve){
     confirmResolve = resolve;
     $("confirmMsg").textContent = msg;
     $("confirmYes").textContent = label || "Delete";
+    $("confirmNo").textContent = noLabel || "Cancel";
     openSheet($("confirmSheet"));
   });
 }
@@ -2488,6 +3151,7 @@ $("nextPartBtn").addEventListener("click", function(){
   window.scrollTo(0,0);
 });
 $("navYard").addEventListener("click", function(){ renderYard(); openPage($("yardPage")); });
+$("manageListsBtn").addEventListener("click", function(){ renderLists(); openPage($("listsPage")); });
 $("navSettings").addEventListener("click", function(){ renderSettings(); openPage($("settingsPage")); });
 $("navHelp").addEventListener("click", function(){ openPage($("helpPage")); });
 $("permHelpBtn").addEventListener("click", function(){ openPage($("helpPage")); });
@@ -2539,7 +3203,7 @@ $("fileInput").addEventListener("change", function(){
     manualToastShown = true; /* thumbnail already introduced by this photo */
     updateAcceptBtn();
     updateThumb(true);
-    setStatus("", "REVIEW — NOT SAVED");
+    setStatus("", "NOT SAVED");
     toast("Photo loaded — fill the fields by tap or talk, then tap Accept to save the entry.", true);
   };
   reader.onerror = function(){ toast("That photo couldn't be read — try another one."); };
@@ -2677,7 +3341,7 @@ function takeManualPhoto(){
     manualToastShown = true;
     toast("Photo captured — tap the thumbnail to check it.");
   }
-  if(!state.holding) setStatus("", "REVIEW — NOT SAVED");
+  if(!state.holding) setStatus("", "NOT SAVED");
 }
 $("shutterBtn").addEventListener("pointerdown", function(e){
   e.preventDefault();
@@ -2843,6 +3507,7 @@ $("aiToggle").addEventListener("click", function(){
   state.aiOn = !state.aiOn;
   lsSet("bitzscan.aiOn", state.aiOn);
   renderAiToggle();
+  persistActiveProfile(); /* Phase E: the AI switch is part of the active setup */
   refreshList(); /* re-render the entry rows so their AI buttons enable/disable now */
   toast(state.aiOn
     ? "AI is ON — the AI buttons on entries are live."
@@ -2917,14 +3582,14 @@ function openEditSheet(key, currentValue){
     if(!opts.length) PART_OPTIONS.slice(0,8).forEach(function(p){ opts.push(p); seen[p] = 1; });
     /* the rest: every known part not already shown — the full preset list
        plus any typed recents/most-used that are not in it */
-    var allKnown = PART_OPTIONS.slice();
+    var allKnown = effectiveList("part");
     rec.concat(most).forEach(function(v){ if(allKnown.indexOf(v) < 0) allKnown.push(v); });
     partRest = allKnown.filter(function(n){ return !seen[n]; });
   }
-  else if(key === "vehicle") opts = VEHICLE_MODELS.slice();
-  else if(key === "fitment") opts = FITMENT_OPTIONS.slice();
-  else if(key === "condition") opts = CONDITION_OPTIONS.slice();
-  else if(key === "price") opts = PRICE_OPTIONS.slice();
+  else if(key === "vehicle") opts = effectiveList("vehicle");
+  else if(key === "fitment") opts = effectiveList("fitment");
+  else if(key === "condition") opts = effectiveList("condition");
+  else if(key === "price") opts = effectiveList("price");
   else if(key === "location"){
     var rec = recentLocations();
     var last = lsGet("bitzscan.lastLocation", null);
@@ -3050,7 +3715,9 @@ function openEditSheet(key, currentValue){
     refTitle.className = "opt-title"; refTitle.textContent = "Refine — tap to add";
     refTitle.style.margin = "0 0 8px";
     box.appendChild(refTitle);
-    VEHICLE_REFINEMENTS.forEach(function(rf){
+    /* Phase E: refinements are their own list now — same add/remove/reset
+       treatment as the models above. */
+    effectiveList("refine").forEach(function(rf){
       var b = document.createElement("button");
       b.type = "button"; b.textContent = "+ " + rf;
       b.addEventListener("click", function(){
@@ -3146,6 +3813,10 @@ $("editTypeBtn").addEventListener("click", function(){
     if(taken) v = taken;
     else $("editTypeInput").dataset.newLocation = "1";
   }
+  /* Phase E: a typed value joins its field's list — the same custom-entry
+     treatment every field gets (Location already did this via the map).
+     Voice matching is unchanged: it still matches preset vocabulary only. */
+  if(editingKey !== "location") learnTypedValue(editingKey, v);
   applyFieldEdit(editingKey, v);
 });
 /* P0 §2.4: explicit Confirm — keeps the current (suggested) value as-is.
@@ -3644,8 +4315,17 @@ function renderYard(){
       });
       var delS = document.createElement("button"); delS.type = "button"; delS.className = "del"; delS.innerHTML = ICON_X; delS.setAttribute("aria-label", "Delete " + spot);
       delS.addEventListener("click", function(){
-        /* F-29: confirm before delete (in-page sheet — see askConfirm) */
-        askConfirm("Delete “" + spot + "”? Saved entries still show “" + spot + "”.", "Delete spot").then(function(ok){
+        /* Phase E: a spot the yard added goes straight away — it is theirs,
+           no warning. A BitzScan default spot asks first, naming the spot
+           and the list, with "Keep it" as the way out. Either way saved
+           entries keep their old name (F-12). */
+        if(!isDefaultLocation(spot)){
+          g.spots.splice(si, 1);
+          saveLocations(); renderYard();
+          toast("Removed “" + spot + "” — it was one of yours. Saved entries still show “" + spot + "”.");
+          return;
+        }
+        askConfirm(removeDefaultWarning("Locations", spot), "Remove", "Keep it").then(function(ok){
           if(!ok) return;
           g.spots.splice(si, 1);
           saveLocations(); renderYard();
@@ -3767,12 +4447,25 @@ document.querySelectorAll("#modelSeg button").forEach(function(b){
     lsSetRaw("bitzscan.modelSel", b.getAttribute("data-model"));
     lsDel("bitzscan.modelCustom");
     renderSettings();
+    persistActiveProfile(); /* Phase E: the model choice is part of the active setup */
   });
 });
 $("modelCustom").addEventListener("change", function(){
   var v = this.value.trim();
   if(v) lsSetRaw("bitzscan.modelCustom", v); else lsDel("bitzscan.modelCustom");
   renderSettings();
+  persistActiveProfile(); /* Phase E: the model choice is part of the active setup */
+});
+/* Phase E: setup import — the file is read as text and validated by
+   importSetupText, which always lands it as a NEW profile. */
+$("setupFileInput").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  this.value = "";
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){ importSetupText(String(reader.result)); };
+  reader.onerror = function(){ toast("That file couldn't be read — try another one."); };
+  reader.readAsText(file);
 });
 /* ---------- the actual Gemini calls (explicit taps only) ---------- */
 function blobToBase64(blob){
